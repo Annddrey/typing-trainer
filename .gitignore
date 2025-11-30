@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.env
+.env.local
+.env.development
+.env.production
+.env.test
+.env.*.local
+tsconfig.tsbuildinfo
+*.tsbuildinfo
+*.map
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+npm-debug.log*
