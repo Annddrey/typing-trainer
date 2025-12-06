@@ -18,12 +18,12 @@ export default {
       {
         test: /\.svg$/i,
         type: 'asset',
-        resourceQuery: /url/, // *.svg?url
+        resourceQuery: /url/,
       },
       {
         test: /\.svg$/i,
         issuer: /\.[jt]sx?$/,
-        resourceQuery: { not: [/url/] }, // exclude react component if *.svg?url
+        resourceQuery: { not: [/url/] },
         use: ['@svgr/webpack'],
       },
       {
