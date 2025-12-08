@@ -17,7 +17,7 @@ export const StyledButton = styled(Link)`
   line-height: 14px;
   text-decoration: none;
   color: #ffffff;
-  background-color: #363636;
+  background-color: ${(props) => props.theme.colors.buttonDark};
   border: 2px solid #363636;
   box-sizing: border-box;
   cursor: pointer;

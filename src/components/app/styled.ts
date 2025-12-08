@@ -14,4 +14,10 @@ body {
   font-weight: 400;
   line-height: 17px;
 }
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
 `;
