@@ -1,3 +1,5 @@
 import styled from 'styled-components';
 
-export const StyledNavButton = styled.button``;
+export const StyledNavButton = styled.button`
+  display: none;
+`;

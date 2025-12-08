@@ -1,13 +1,6 @@
 import React from 'react';
 import NavButton from '@/components/ui/nav-button/nav-button';
-import {
-  StyledNav,
-  StyledUl,
-  StyledLi,
-  UserMenu,
-  UserMenuItem,
-  NavLink,
-} from './styled';
+import { StyledNav, StyledUl, StyledLi, NavLink } from './styled';
 
 function Nav() {
   return (
@@ -26,12 +19,6 @@ function Nav() {
             <NavLink>Тестирование</NavLink>
           </StyledLi>
         </StyledUl>
-
-        <UserMenu>
-          <UserMenuItem>
-            <NavLink>Вход</NavLink>
-          </UserMenuItem>
-        </UserMenu>
       </StyledNav>
     </>
   );

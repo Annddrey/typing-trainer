@@ -1,7 +1,15 @@
 import React from 'react';
 import Logo from '@/components/ui/logo/logo';
 import Nav from '@/components/layout/nav/nav';
-import { StyledHeader, HeaderWrapper } from './styled';
+import {
+  StyledHeader,
+  HeaderWrapper,
+  LogoWrapper,
+  NavWrapper,
+  UserMenu,
+  UserMenuItem,
+  UserMenuLink,
+} from './styled';
 import SectionWrapper from '../section-wrapper/section-wrapper';
 
 function Header() {
@@ -9,8 +17,18 @@ function Header() {
     <StyledHeader>
       <SectionWrapper>
         <HeaderWrapper>
-          <Logo />
-          <Nav />
+          <LogoWrapper>
+            <Logo />
+          </LogoWrapper>
+          <NavWrapper>
+            <Nav />
+          </NavWrapper>
+
+          <UserMenu>
+            <UserMenuItem>
+              <UserMenuLink>Вход</UserMenuLink>
+            </UserMenuItem>
+          </UserMenu>
         </HeaderWrapper>
       </SectionWrapper>
     </StyledHeader>
