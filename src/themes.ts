@@ -43,4 +43,20 @@ export const theme = {
     ],
     thumb: '#E0E0E0',
   },
+
+  mixsins: {
+    flexCenter: `
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    `,
+    flexCenterH: `
+      display: flex;
+      align-items: center;
+    `,
+    flexCenterV: `
+      display: flex;
+      justify-content: center;
+    `,
+  },
 };

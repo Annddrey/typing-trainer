@@ -1,8 +1,10 @@
 import React from 'react';
 import { StyledNavButton } from './styled';
-
-function NavButton() {
-  return <StyledNavButton>=</StyledNavButton>;
+interface Props {
+  onClick: () => void;
+}
+function NavButton({ onClick }: Props) {
+  return <StyledNavButton onClick={onClick}>=</StyledNavButton>;
 }
 
 export default NavButton;

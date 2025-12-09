@@ -4,11 +4,11 @@ import { Breakpoints } from '@/consts';
 const SectionWrapper = styled.div`
   padding: 0 20px;
 
-  @media (min-width: ${Breakpoints.tablet}) {
+  @media (min-width: ${Breakpoints.Tablet}) {
     margin: 0 20px;
   }
 
-  @media (min-width: ${Breakpoints.desktop}) {
+  @media (min-width: ${Breakpoints.Desktop}) {
     max-width: 1200px;
     margin: 0 auto;
   }

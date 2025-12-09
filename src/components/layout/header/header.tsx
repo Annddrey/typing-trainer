@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useState } from 'react';
 import Logo from '@/components/ui/logo/logo';
 import Nav from '@/components/layout/nav/nav';
+import NavButton from '@/components/ui/nav-button/nav-button';
 import {
   StyledHeader,
   HeaderWrapper,
@@ -9,28 +10,40 @@ import {
   UserMenu,
   UserMenuItem,
   UserMenuLink,
+  HeaderInner,
+  NavButtonWrapper,
 } from './styled';
-import SectionWrapper from '../section-wrapper/section-wrapper';
 
 function Header() {
+  const [state, setState] = useState(false);
   return (
     <StyledHeader>
-      <SectionWrapper>
-        <HeaderWrapper>
+      <HeaderWrapper>
+        <HeaderInner>
           <LogoWrapper>
             <Logo />
           </LogoWrapper>
-          <NavWrapper>
+
+          <NavButtonWrapper>
+            <NavButton
+              onClick={() => {
+                setState(!state);
+                console.log(state);
+              }}
+            />
+          </NavButtonWrapper>
+
+          <NavWrapper $isActive={state}>
             <Nav />
           </NavWrapper>
 
-          <UserMenu>
+          <UserMenu $isActive={state}>
             <UserMenuItem>
               <UserMenuLink>Вход</UserMenuLink>
             </UserMenuItem>
           </UserMenu>
-        </HeaderWrapper>
-      </SectionWrapper>
+        </HeaderInner>
+      </HeaderWrapper>
     </StyledHeader>
   );
 }

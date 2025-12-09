@@ -1,10 +1,9 @@
 import styled from 'styled-components';
 import { Link } from 'react-router-dom';
+import { Breakpoints } from '@/consts';
 
 export const StyledButton = styled(Link)`
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  ${(props) => props.theme.mixsins.flexCenter}
   min-width: 110px;
   max-width: 300px;
   min-height: 34px;
@@ -35,7 +34,7 @@ export const StyledButton = styled(Link)`
     color: inherit;
   }
 
-  @media (min-width: 1440px) {
+  @media (min-width: ${Breakpoints.Desktop}) {
     padding: 11px 18px;
     font-size: 16px;
   }

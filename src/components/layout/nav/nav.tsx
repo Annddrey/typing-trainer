@@ -1,13 +1,10 @@
 import React from 'react';
-import NavButton from '@/components/ui/nav-button/nav-button';
 import { StyledNav, StyledUl, StyledLi, NavLink } from './styled';
 
 function Nav() {
   return (
     <>
       <StyledNav>
-        <NavButton />
-
         <StyledUl>
           <StyledLi>
             <NavLink>Обучение</NavLink>

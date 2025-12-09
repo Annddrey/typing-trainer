@@ -4,7 +4,8 @@ export const AppRoute = {
 } as const;
 
 export const Breakpoints = {
-  mobile: '340px',
-  tablet: '768px',
-  desktop: '1440px',
+  Mobile: '340px',
+  Tablet: '768px',
+  Desktop: '1440px',
+  OnlyMobile: '767px',
 } as const;

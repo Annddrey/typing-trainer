@@ -36,5 +36,11 @@ declare module 'styled-components' {
       finger: string[];
       thumb: string;
     };
+
+    mixsins: {
+      flexCenter: string;
+      flexCenterH: string;
+      flexCenterV: string;
+    };
   }
 }
