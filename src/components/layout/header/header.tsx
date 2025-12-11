@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import Logo from '@/components/ui/logo/logo';
 import Nav from '@/components/layout/nav/nav';
 import NavButton from '@/components/ui/nav-button/nav-button';
+import LogInImg from '@/assets/log-in.svg';
 import {
   StyledHeader,
   HeaderWrapper,
@@ -12,13 +13,14 @@ import {
   UserMenuLink,
   HeaderInner,
   NavButtonWrapper,
+  LinkImgWrapper,
 } from './styled';
 
 function Header() {
-  const [state, setState] = useState(false);
+  const [stateMenu, setStateMenu] = useState(false);
   return (
     <StyledHeader>
-      <HeaderWrapper>
+      <HeaderWrapper $isActive={stateMenu}>
         <HeaderInner>
           <LogoWrapper>
             <Logo />
@@ -26,20 +28,23 @@ function Header() {
 
           <NavButtonWrapper>
             <NavButton
-              onClick={() => {
-                setState(!state);
-                console.log(state);
-              }}
+              onClick={() => setStateMenu(!stateMenu)}
+              $isClosed={!stateMenu}
             />
           </NavButtonWrapper>
 
-          <NavWrapper $isActive={state}>
+          <NavWrapper $isActive={stateMenu}>
             <Nav />
           </NavWrapper>
 
-          <UserMenu $isActive={state}>
+          <UserMenu $isActive={stateMenu}>
             <UserMenuItem>
-              <UserMenuLink>Вход</UserMenuLink>
+              <UserMenuLink to={'#'}>
+                <LinkImgWrapper>
+                  <LogInImg />
+                </LinkImgWrapper>
+                Вход
+              </UserMenuLink>
             </UserMenuItem>
           </UserMenu>
         </HeaderInner>

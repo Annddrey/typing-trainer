@@ -1,19 +1,23 @@
 import React from 'react';
 import { StyledNav, StyledUl, StyledLi, NavLink } from './styled';
 
+interface Props {
+  $isCurrentPage?: boolean;
+}
+
 function Nav() {
   return (
     <>
       <StyledNav>
         <StyledUl>
-          <StyledLi>
-            <NavLink>Обучение</NavLink>
+          <StyledLi $isCurrentPage={true}>
+            <NavLink to={'#'}>Обучение</NavLink>
           </StyledLi>
           <StyledLi>
-            <NavLink>Тренажоры</NavLink>
+            <NavLink to={'#'}>Тренажоры</NavLink>
           </StyledLi>
           <StyledLi>
-            <NavLink>Тестирование</NavLink>
+            <NavLink to={'#'}>Тестирование</NavLink>
           </StyledLi>
         </StyledUl>
       </StyledNav>

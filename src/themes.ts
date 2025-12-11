@@ -50,11 +50,11 @@ export const theme = {
       justify-content: center;
       align-items: center;
     `,
-    flexCenterH: `
+    flexCenterV: `
       display: flex;
       align-items: center;
     `,
-    flexCenterV: `
+    flexCenterH: `
       display: flex;
       justify-content: center;
     `,
