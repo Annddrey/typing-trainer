@@ -5,7 +5,7 @@ import { StyledButton, SpanForArrow } from './stylded';
 interface Props {
   isWithArrow: boolean;
   to: string;
-  children: string;
+  children?: React.ReactNode;
 }
 
 function Button({ isWithArrow = false, to, children }: Props) {

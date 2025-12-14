@@ -11,6 +11,8 @@ export const StyledHeader = styled.header`
   flex-direction: column;
   justify-content: center;
   min-height: 58px;
+  color: ${(props) => props.theme.colors.textPrimary};
+  background-color: ${(props) => props.theme.colors.surface};
   box-shadow: 0 2px 4px #00000012;
 
   @media (min-width: ${Breakpoints.Desktop}) {
@@ -45,7 +47,8 @@ export const HeaderInner = styled.div`
     right: 0;
     grid-template-columns: 1fr;
     height: auto;
-    background-color: #ffffff;
+    box-shadow: 0 2px 4px #00000012;
+    background-color: ${(props) => props.theme.colors.surface};
   }
 `;
 
@@ -98,15 +101,15 @@ export const UserMenuItem = styled(Li)`
   box-sizing: border-box;
 
   &:hover {
-    border-color: #15803d;
+    border-color: ${(props) => props.theme.colors.primaryHover};
   }
 
   &:active {
-    border-color: #dcfce7;
+    border-color: ${(props) => props.theme.colors.primaryLight};
   }
 
   @media (max-width: ${Breakpoints.OnlyMobile}) {
-    border-bottom: 1px solid #e5e7eb;
+    border-bottom: 1px solid ${(props) => props.theme.colors.borderStrong};
   }
 
   @media (min-width: ${Breakpoints.Tablet}) {
@@ -121,20 +124,20 @@ export const UserMenuLink = styled(A)`
   line-height: 1;
 
   &:hover {
-    color: #15803d;
-    border-color: #15803d;
+    color: ${(props) => props.theme.colors.primaryHover};
+    border-color: ${(props) => props.theme.colors.primaryHover};
   }
 
   &:active {
-    color: #dcfce7;
-    border-color: #dcfce7;
+    color: ${(props) => props.theme.colors.primaryLight};
+    border-color: ${(props) => props.theme.colors.primaryLight};
   }
 
   @media (min-width: ${Breakpoints.Tablet}) {
     padding: 8px 16px;
     border-radius: 25px;
-    color: #16a34a;
-    border: 2px solid #16a34a;
+    color: ${(props) => props.theme.colors.primary};
+    border: 2px solid ${(props) => props.theme.colors.primary};
   }
 
   @media (min-width: ${Breakpoints.Desktop}) {

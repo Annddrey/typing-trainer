@@ -5,6 +5,6 @@ export const StyledLink = styled(Link)`
   font-size: 20px;
   font-height: 24px;
   font-weight: 700;
-  color: #171717;
+  color: inherit;
   text-decoration: none;
 `;

@@ -14,10 +14,10 @@ const BurgerStyles = css`
     right: 5px;
     height: 2px;
     border-radius: 2px;
-    background-color: #171717;
+    background-color: ${(props) => props.theme.colors.textPrimary};
     box-shadow:
-      0 8px 0 #171717,
-      0 16px 0 #171717;
+      0 8px 0 ${(props) => props.theme.colors.textPrimary},
+      0 16px 0 ${(props) => props.theme.colors.textPrimary};
   }
 `;
 const XStyles = css`
@@ -30,7 +30,7 @@ const XStyles = css`
     height: 2px;
     border-radius: 2px;
     transform: rotate(45deg);
-    background-color: #171717;
+    background-color: ${(props) => props.theme.colors.textPrimary};
   }
 
   &::after {
@@ -42,7 +42,7 @@ const XStyles = css`
     height: 2px;
     border-radius: 2px;
     transform: rotate(-45deg);
-    background-color: #171717;
+    background-color: ${(props) => props.theme.colors.textPrimary};
   }
 `;
 

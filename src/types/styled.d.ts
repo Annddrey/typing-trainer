@@ -37,6 +37,36 @@ declare module 'styled-components' {
       thumb: string;
     };
 
+    typography: {
+      titleSizes: {
+        big: string;
+        medium: string;
+        small: string;
+        verySmall: string;
+      };
+
+      titleMultipliers: {
+        tablet: number;
+        desktop: number;
+      };
+
+      fontSizes: {
+        xs: string;
+        sm: string;
+        md: string;
+        lg: string;
+        xl: string;
+      };
+    };
+
+    spacing: {
+      xs: string;
+      sm: string;
+      md: string;
+      lg: string;
+      xl: string;
+    };
+
     mixsins: {
       flexCenter: string;
       flexCenterH: string;

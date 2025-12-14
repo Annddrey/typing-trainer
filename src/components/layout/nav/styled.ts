@@ -18,7 +18,7 @@ const CurrentPageNavLine = css`
       bottom: 0;
       height: 2px;
       border-radius: 2px;
-      background-color: #16a34a;
+      background-color: ${(props) => props.theme.colors.primary};
     }
   }
 
@@ -44,30 +44,31 @@ export const StyledUl = styled(Ul)`
 export const StyledLi = styled(Li)<Props>`
   text-align: center;
   box-sizing: border-box;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid ${(props) => props.theme.colors.borderStrong};
 
   &:hover {
-    color: #15803d;
-    border-color: #15803d;
+    color: ${(props) => props.theme.colors.primaryHover};
+    border-color: ${(props) => props.theme.colors.primaryHover};
   }
 
   &:active {
-    color: #dcfce7;
-    border-color: #dcfce7;
+    color: ${(props) => props.theme.colors.primaryLight};
+    border-color: ${(props) => props.theme.colors.primaryLight};
   }
 
   &:hover::before {
-    background-color: #15803d;
+    background-color: ${(props) => props.theme.colors.primaryHover};
   }
 
   &:active::before {
-    background-color: #dcfce7;
+    background-color: ${(props) => props.theme.colors.primaryLight};
   }
 
   @media (max-width: ${Breakpoints.OnlyMobile}) {
-    color: ${(props) => (props.$isCurrentPage ? '#16A34A' : '')};
+    color: ${(props) =>
+      props.$isCurrentPage ? props.theme.colors.primary : ''};
     &:first-child {
-      border-top: 1px solid #e5e7eb;
+      border-top: 1px solid ${(props) => props.theme.colors.borderStrong};
     }
   }
 

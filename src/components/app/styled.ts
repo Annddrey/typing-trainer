@@ -1,6 +1,9 @@
 import { createGlobalStyle } from 'styled-components';
 
 export const GlobalStyle = createGlobalStyle`
+html {
+  font-size: 16px;
+}
 html, body, #root {
   height: 100%;
   margin: 0;
@@ -10,9 +13,11 @@ html, body, #root {
 body {
   min-height: 100vh;
   font-family: 'Roboto', sans-serif;
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 400;
-  line-height: 17px;
+  line-height: 1.2;
+  color: ${(props) => props.theme.colors.textSecondary};
+  background-color: ${(props) => props.theme.colors.bg};
 }
 
 #root {

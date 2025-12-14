@@ -44,6 +44,36 @@ export const theme = {
     thumb: '#E0E0E0',
   },
 
+  typography: {
+    titleSizes: {
+      big: '1.875rem',
+      medium: '1.5625rem',
+      small: '1.25rem',
+      verySmall: '0.9375rem',
+    },
+
+    titleMultipliers: {
+      tablet: 1.2,
+      desktop: 1.8,
+    },
+
+    fontSizes: {
+      xs: '0.5rem',
+      sm: '0.875rem',
+      md: '1.5rem',
+      lg: '2rem',
+      xl: '2.5rem',
+    },
+  },
+
+  spacing: {
+    xs: '0.5rem', // ~8px
+    sm: '1rem', // ~16px
+    md: '1.5rem', // ~24px
+    lg: '2rem', // ~32px
+    xl: '2.8125rem', // ~45px
+  },
+
   mixsins: {
     flexCenter: `
       display: flex;
