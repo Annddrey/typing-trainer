@@ -13,19 +13,19 @@ const CurrentPageNavLine = css`
     &::before {
       content: '';
       position: absolute;
-      left: 12px;
-      right: 12px;
+      left: 0.75rem;
+      right: 0.75rem;
       bottom: 0;
-      height: 2px;
-      border-radius: 2px;
+      height: 0.125rem;
+      border-radius: 0.125rem;
       background-color: ${(props) => props.theme.colors.primary};
     }
   }
 
   @media (min-width: ${Breakpoints.Desktop}) {
     &::before {
-      left: 22px;
-      right: 22px;
+      left: 1.5rem;
+      right: 1.5rem;
     }
   }
 `;
@@ -44,7 +44,7 @@ export const StyledUl = styled(Ul)`
 export const StyledLi = styled(Li)<Props>`
   text-align: center;
   box-sizing: border-box;
-  border-bottom: 1px solid ${(props) => props.theme.colors.borderStrong};
+  border-bottom: 0.063rem solid ${(props) => props.theme.colors.borderStrong};
 
   &:hover {
     color: ${(props) => props.theme.colors.primaryHover};
@@ -68,7 +68,7 @@ export const StyledLi = styled(Li)<Props>`
     color: ${(props) =>
       props.$isCurrentPage ? props.theme.colors.primary : ''};
     &:first-child {
-      border-top: 1px solid ${(props) => props.theme.colors.borderStrong};
+      border-top: 0.063rem solid ${(props) => props.theme.colors.borderStrong};
     }
   }
 
@@ -81,15 +81,17 @@ export const StyledLi = styled(Li)<Props>`
 
 export const NavLink = styled(A)<Props>`
   display: block;
-  padding: 12px;
+  padding: ${({ theme }) => theme.spacing.sm};
   line-height: 1;
 
   @media (min-width: ${Breakpoints.Tablet}) {
-    padding: 10px 12px;
+    padding: ${({ theme }) => theme.spacing.xs}
+      ${({ theme }) => theme.spacing.xsm};
   }
 
   @media (min-width: ${Breakpoints.Desktop}) {
-    padding: 13px 22px;
-    font-size: 16px;
+    padding: ${({ theme }) => theme.spacing.xsm}
+      ${({ theme }) => theme.spacing.md};
+    font-size: ${({ theme }) => theme.spacing.sm};
   }
 `;

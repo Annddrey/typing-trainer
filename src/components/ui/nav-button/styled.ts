@@ -9,15 +9,15 @@ const BurgerStyles = css`
   &::before {
     content: '';
     position: absolute;
-    top: 5px;
-    left: 5px;
-    right: 5px;
-    height: 2px;
-    border-radius: 2px;
+    top: 0.3125rem;
+    left: 0.3125rem;
+    right: 0.3125rem;
+    height: 0.125rem;
+    border-radius: 0.125rem;
     background-color: ${(props) => props.theme.colors.textPrimary};
     box-shadow:
-      0 8px 0 ${(props) => props.theme.colors.textPrimary},
-      0 16px 0 ${(props) => props.theme.colors.textPrimary};
+      0 0.5rem 0 ${(props) => props.theme.colors.textPrimary},
+      0 1rem 0 ${(props) => props.theme.colors.textPrimary};
   }
 `;
 const XStyles = css`
@@ -25,10 +25,10 @@ const XStyles = css`
     content: '';
     position: absolute;
     top: 50%;
-    left: 5px;
-    right: 5px;
-    height: 2px;
-    border-radius: 2px;
+    left: 0.3125rem;
+    right: 0.3125rem;
+    height: 0.125rem;
+    border-radius: 0.125rem;
     transform: rotate(45deg);
     background-color: ${(props) => props.theme.colors.textPrimary};
   }
@@ -37,10 +37,10 @@ const XStyles = css`
     content: '';
     position: absolute;
     top: 50%;
-    left: 5px;
-    right: 5px;
-    height: 2px;
-    border-radius: 2px;
+    left: 0.3125rem;
+    right: 0.3125rem;
+    height: 0.125rem;
+    border-radius: 0.125rem;
     transform: rotate(-45deg);
     background-color: ${(props) => props.theme.colors.textPrimary};
   }
@@ -49,10 +49,10 @@ const XStyles = css`
 export const StyledNavButton = styled.button<Props>`
   position: relative;
   display: none;
-  width: 24px;
-  height: 18px;
+  width: 1.5rem;
+  height: 1.125rem;
   border: none;
-  padding: 5px;
+  padding: 0.3125rem;
   cursor: pointer;
   box-sizing: content-box;
   background-color: #ffffff00;

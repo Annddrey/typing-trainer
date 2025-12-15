@@ -59,16 +59,25 @@ export const theme = {
 
     fontSizes: {
       xs: '0.5rem',
-      sm: '0.875rem',
+      xsm: '0.875rem',
+      sm: '1rem',
       md: '1.5rem',
       lg: '2rem',
       xl: '2.5rem',
     },
   },
 
+  pageSpacing: {
+    basic: '20px',
+    tabletMargin: '20px',
+    maxWidth: '75rem',
+  },
+
   spacing: {
     xs: '0.5rem', // ~8px
+    xsm: '0.75rem', // ~12px
     sm: '1rem', // ~16px
+    smd: '1.25rem', // ~20px
     md: '1.5rem', // ~24px
     lg: '2rem', // ~32px
     xl: '2.8125rem', // ~45px

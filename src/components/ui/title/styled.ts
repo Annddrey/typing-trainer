@@ -8,7 +8,9 @@ interface Props {
 export const StyledTitle = styled.h1<Props>`
   font-size: ${({ theme, size }) => theme.typography.titleSizes[size]};
   line-height: 1;
+  text-align: center;
   color: ${({ theme }) => theme.colors.textPrimary};
+  margin: 0;
 
   @media (min-width: ${Breakpoints.Tablet}) {
     font-size: ${({ theme, size }) =>

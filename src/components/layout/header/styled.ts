@@ -10,26 +10,28 @@ export const StyledHeader = styled.header`
   display: flex;
   flex-direction: column;
   justify-content: center;
-  min-height: 58px;
   color: ${(props) => props.theme.colors.textPrimary};
   background-color: ${(props) => props.theme.colors.surface};
   box-shadow: 0 2px 4px #00000012;
+  z-index: 1;
 
-  @media (min-width: ${Breakpoints.Desktop}) {
-    min-height: 80px;
+  @media (max-width: ${Breakpoints.OnlyMobile}) {
+    min-height: 3.125rem;
   }
 `;
 
 export const HeaderWrapper = styled.div<Props>`
   position: relative;
   min-height: inherit;
-  padding: 0 20px;
+  padding: ${({ theme }) => theme.spacing.xs}
+    ${({ theme }) => theme.pageSpacing.basic};
+  box-sizing: border-box;
 
   @media (min-width: ${Breakpoints.Tablet}) {
-    margin: 0 20px;
+    margin: 0 ${({ theme }) => theme.pageSpacing.tabletMargin};
   }
   @media (min-width: ${Breakpoints.Desktop}) {
-    max-width: 1200px;
+    max-width: 77.5rem;
     margin: 0 auto;
     width: 100%;
   }
@@ -57,18 +59,18 @@ export const LogoWrapper = styled.div`
 
   @media (max-width: ${Breakpoints.OnlyMobile}) {
     position: absolute;
-    top: -29px;
-    left: 20px;
+    top: -1.5625rem;
+    left: 1.25rem;
     transform: translateY(-50%);
   }
 `;
 export const NavButtonWrapper = styled.div`
   @media (max-width: ${Breakpoints.OnlyMobile}) {
     position: absolute;
-    top: -29px;
-    right: 20px;
+    top: -1.5625rem;
+    right: 1.25rem;
     transform: translateY(-50%);
-    margin-right: -5px;
+    margin-right: -0.3125rem;
   }
 `;
 
@@ -109,7 +111,7 @@ export const UserMenuItem = styled(Li)`
   }
 
   @media (max-width: ${Breakpoints.OnlyMobile}) {
-    border-bottom: 1px solid ${(props) => props.theme.colors.borderStrong};
+    border-bottom: 0.063rem solid ${(props) => props.theme.colors.borderStrong};
   }
 
   @media (min-width: ${Breakpoints.Tablet}) {
@@ -120,7 +122,7 @@ export const UserMenuItem = styled(Li)`
 
 export const UserMenuLink = styled(A)`
   ${(props) => props.theme.mixsins.flexCenter}
-  padding: 12px;
+  padding: ${({ theme }) => theme.spacing.sm};
   line-height: 1;
 
   &:hover {
@@ -134,15 +136,18 @@ export const UserMenuLink = styled(A)`
   }
 
   @media (min-width: ${Breakpoints.Tablet}) {
-    padding: 8px 16px;
-    border-radius: 25px;
+    padding: ${({ theme }) => theme.spacing.xs}
+      ${({ theme }) => theme.spacing.sm};
+    border-radius: 1.25rem;
     color: ${(props) => props.theme.colors.primary};
-    border: 2px solid ${(props) => props.theme.colors.primary};
+    border: 0.125rem solid ${(props) => props.theme.colors.primary};
   }
 
   @media (min-width: ${Breakpoints.Desktop}) {
-    padding: 11px 20px;
-    font-size: 16px;
+    padding: ${({ theme }) => theme.spacing.xsm}
+      ${({ theme }) => theme.spacing.smd};
+    font-size: ${({ theme }) => theme.spacing.sm};
+    border-radius: 1.5rem;
   }
 `;
 

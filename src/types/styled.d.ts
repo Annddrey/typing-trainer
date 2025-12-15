@@ -52,6 +52,7 @@ declare module 'styled-components' {
 
       fontSizes: {
         xs: string;
+        xsm: string;
         sm: string;
         md: string;
         lg: string;
@@ -59,9 +60,17 @@ declare module 'styled-components' {
       };
     };
 
+    pageSpacing: {
+      basic: string;
+      tabletMargin: string;
+      maxWidth: string;
+    };
+
     spacing: {
       xs: string;
+      xsm: string;
       sm: string;
+      smd: string;
       md: string;
       lg: string;
       xl: string;
