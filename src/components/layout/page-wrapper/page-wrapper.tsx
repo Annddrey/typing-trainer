@@ -3,6 +3,8 @@ import Header from '@/components/layout/header/header';
 import Footer from '@/components/layout/footer/footer';
 import Promo from '@/components/blocks/promo/promo';
 import { StyledMain } from './styled';
+import benefits from '@/components/mocks/benefits-cards';
+import Benefits from '@/components/blocks/benefits/benefits';
 
 function PageWrapper() {
   return (
@@ -10,6 +12,7 @@ function PageWrapper() {
       <Header />
       <StyledMain>
         <Promo />
+        <Benefits benefits={benefits} />
       </StyledMain>
       <Footer />
     </>

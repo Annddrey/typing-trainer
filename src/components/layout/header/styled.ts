@@ -1,5 +1,5 @@
 import styled from 'styled-components';
-import { Ul, Li, A } from '@/components/styled';
+import { Ul, Li, DefaultLink } from '@/components/styled';
 import { Breakpoints } from '@/consts';
 
 interface Props {
@@ -120,7 +120,7 @@ export const UserMenuItem = styled(Li)`
   }
 `;
 
-export const UserMenuLink = styled(A)`
+export const UserMenuLink = styled(DefaultLink)`
   ${(props) => props.theme.mixsins.flexCenter}
   padding: ${({ theme }) => theme.spacing.sm};
   line-height: 1;

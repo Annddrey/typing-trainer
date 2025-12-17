@@ -1,5 +1,5 @@
 import styled, { css } from 'styled-components';
-import { Ul, Li, A } from '@/components/styled';
+import { Ul, Li, DefaultLink } from '@/components/styled';
 import { Breakpoints } from '@/consts';
 
 interface Props {
@@ -79,7 +79,7 @@ export const StyledLi = styled(Li)<Props>`
   ${(props) => (props.$isCurrentPage ? CurrentPageNavLine : '')}
 `;
 
-export const NavLink = styled(A)<Props>`
+export const NavLink = styled(DefaultLink)<Props>`
   display: block;
   padding: ${({ theme }) => theme.spacing.sm};
   line-height: 1;

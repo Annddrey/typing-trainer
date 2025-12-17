@@ -1,33 +1,28 @@
 import styled from 'styled-components';
-import { Link } from 'react-router-dom';
 import { Breakpoints } from '@/consts';
+import { DefaultLink } from '@/components/styled';
 
-export const StyledButton = styled(Link)`
+export const StyledButton = styled(DefaultLink)`
   ${(props) => props.theme.mixsins.flexCenter}
-  min-width: 110px;
-  max-width: 300px;
-  min-height: 34px;
+  min-width: 6.875rem;
+  max-width: 18.75rem;
+  min-height: 2.125rem;
   width: fit-content;
-  padding: 8px 13px;
-  border-radius: 92px;
-  font-family: 'Roboto', sans-serif;
-  font-size: 14px;
+  border-radius: 1.5625rem;
   font-weight: 700;
-  line-height: 14px;
-  text-decoration: none;
-  color: #ffffff;
+  line-height: 1;
+  padding: ${(props) => props.theme.spacing.xsm}
+    ${(props) => props.theme.spacing.sm};
+  color: ${(props) => props.theme.colors.textButtonDark};
   background-color: ${(props) => props.theme.colors.buttonDark};
-  border: 2px solid #363636;
   box-sizing: border-box;
-  cursor: pointer;
 
   &:hover {
-    background-color: #9d9d9d;
+    background-color: ${(props) => props.theme.colors.primary};
   }
 
   &:active {
-    color: #000000;
-    background-color: #ffffff;
+    background-color: ${(props) => props.theme.colors.primaryHover};
   }
 
   &:hover > span {
@@ -35,21 +30,22 @@ export const StyledButton = styled(Link)`
   }
 
   @media (min-width: ${Breakpoints.Desktop}) {
-    padding: 11px 18px;
-    font-size: 16px;
+    padding: ${(props) => props.theme.spacing.sm}
+      ${(props) => props.theme.spacing.smd};
+    font-size: 1rem;
   }
 `;
 
 export const SpanForArrow = styled.span`
   display: flex;
-  width: 16px;
-  height 8px;
-  margin-left: 15px;
-  color: #b2ff00;
+  width: 1rem;
+  height 0.5rem;
+  margin-left: 1rem;
+  color: ${(props) => props.theme.colors.primary};
 
   @media (min-width: 1440px) {
-    width: 20px;
-    height: 10px;
-    margin-left: 18px;
+    width: 1.25rem;
+    height: 0.625rem;
+    margin-left: 1.125rem;
   }
 `;
