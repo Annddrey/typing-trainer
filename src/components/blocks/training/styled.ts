@@ -14,7 +14,7 @@ export const SectionInner = styled.div`
 `;
 export const TitleWrapper = styled.div`
   max-width: 21.875rem;
-  margin-bottom: ${({ theme }) => theme.spacing.lg};
+  margin-bottom: ${({ theme }) => theme.spacing.sm};
 
   & > ${StyledTitle} {
     text-align: start;
@@ -22,6 +22,7 @@ export const TitleWrapper = styled.div`
 
   @media (min-width: ${Breakpoints.Tablet}) {
     max-width: 33.75rem;
+    margin-bottom: ${({ theme }) => theme.spacing.smd};
 
     & > ${StyledTitle} {
       text-align: center;
@@ -45,9 +46,9 @@ export const Description = styled(P)`
 `;
 
 export const ButtonWrapper = styled.div`
-  margin-top: ${({ theme }) => theme.spacing.lg};
+  margin-top: ${({ theme }) => theme.spacing.sm};
 
-  @media (min-width: ${Breakpoints.Desktop}) {
-    margin-top: ${({ theme }) => theme.spacing.xl};
+  @media (min-width: ${Breakpoints.Tablet}) {
+    margin-top: ${({ theme }) => theme.spacing.smd};
   }
 `;

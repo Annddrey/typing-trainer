@@ -29,7 +29,7 @@ function Training() {
           </Description>
 
           <ButtonWrapper>
-            <Button isWithArrow to={''}>
+            <Button isWithArrow to={'#'}>
               Перейти к тренажёрам
             </Button>
           </ButtonWrapper>

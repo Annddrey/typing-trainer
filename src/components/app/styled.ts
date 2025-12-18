@@ -15,7 +15,7 @@ body {
   font-family: 'Roboto', sans-serif;
   font-size: 0.875rem;
   font-weight: 400;
-  line-height: 1.2;
+  line-height: 1.25;
   color: ${(props) => props.theme.colors.textSecondary};
   background-color: ${(props) => props.theme.colors.bg};
 }

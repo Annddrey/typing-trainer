@@ -3,14 +3,14 @@ import { Ul, Li, DefaultLink } from '@/components/styled';
 import { Breakpoints } from '@/consts';
 
 interface Props {
-  $isActive: boolean;
+  isActive: boolean;
 }
 
 export const StyledHeader = styled.header`
   display: flex;
   flex-direction: column;
   justify-content: center;
-  color: ${(props) => props.theme.colors.textPrimary};
+  color: ${({ theme }) => theme.colors.textPrimary};
   background-color: ${(props) => props.theme.colors.surface};
   box-shadow: 0 2px 4px #00000012;
   z-index: 1;
@@ -50,12 +50,12 @@ export const HeaderInner = styled.div`
     grid-template-columns: 1fr;
     height: auto;
     box-shadow: 0 2px 4px #00000012;
-    background-color: ${(props) => props.theme.colors.surface};
+    background-color: ${({ theme }) => theme.colors.surface};
   }
 `;
 
 export const LogoWrapper = styled.div`
-  ${(props) => props.theme.mixsins.flexCenterV}
+  ${({ theme }) => theme.mixsins.flexCenterV}
 
   @media (max-width: ${Breakpoints.OnlyMobile}) {
     position: absolute;
@@ -75,24 +75,24 @@ export const NavButtonWrapper = styled.div`
 `;
 
 export const NavWrapper = styled.div<Props>`
-  ${(props) => props.theme.mixsins.flexCenter}
+  ${({ theme }) => theme.mixsins.flexCenter}
 
   @media (max-width: ${Breakpoints.OnlyMobile}) {
-    display: ${(porps) => (porps.$isActive ? 'block' : 'none')};
+    display: ${({ isActive }) => (isActive ? 'block' : 'none')};
   }
 `;
 
 export const UserMenu = styled(Ul)<Props>`
-  display: flex;
+  display: flex;y;
   flex-direction: column;
 
   @media (max-width: ${Breakpoints.OnlyMobile}) {
     flex-direction: column;
-    display: ${(porps) => (porps.$isActive ? 'flex' : 'none')};
+    display: ${({ isActive }) => (isActive ? 'flex' : 'none')};
   }
 
   @media (min-width: ${Breakpoints.Tablet}) {
-    ${(props) => props.theme.mixsins.flexCenterV}
+    ${({ theme }) => theme.mixsins.flexCenterV}
     justify-content: end;
     flex-direction: row;
   }
@@ -103,15 +103,15 @@ export const UserMenuItem = styled(Li)`
   box-sizing: border-box;
 
   &:hover {
-    border-color: ${(props) => props.theme.colors.primaryHover};
+    border-color: ${({ theme }) => theme.colors.primaryHover};
   }
 
   &:active {
-    border-color: ${(props) => props.theme.colors.primaryLight};
+    border-color: ${({ theme }) => theme.colors.primaryLight};
   }
 
   @media (max-width: ${Breakpoints.OnlyMobile}) {
-    border-bottom: 0.063rem solid ${(props) => props.theme.colors.borderStrong};
+    border-bottom: 0.063rem solid ${({ theme }) => theme.colors.borderStrong};
   }
 
   @media (min-width: ${Breakpoints.Tablet}) {
@@ -121,26 +121,26 @@ export const UserMenuItem = styled(Li)`
 `;
 
 export const UserMenuLink = styled(DefaultLink)`
-  ${(props) => props.theme.mixsins.flexCenter}
+  ${({ theme }) => theme.mixsins.flexCenter}
   padding: ${({ theme }) => theme.spacing.sm};
   line-height: 1;
 
   &:hover {
-    color: ${(props) => props.theme.colors.primaryHover};
-    border-color: ${(props) => props.theme.colors.primaryHover};
+    color: ${({ theme }) => theme.colors.primaryHover};
+    border-color: ${({ theme }) => theme.colors.primaryHover};
   }
 
   &:active {
-    color: ${(props) => props.theme.colors.primaryLight};
-    border-color: ${(props) => props.theme.colors.primaryLight};
+    color: ${({ theme }) => theme.colors.primaryLight};
+    border-color: ${({ theme }) => theme.colors.primaryLight};
   }
 
   @media (min-width: ${Breakpoints.Tablet}) {
     padding: ${({ theme }) => theme.spacing.xs}
       ${({ theme }) => theme.spacing.sm};
     border-radius: 1.25rem;
-    color: ${(props) => props.theme.colors.primary};
-    border: 0.125rem solid ${(props) => props.theme.colors.primary};
+    color: ${({ theme }) => theme.colors.primary};
+    border: 0.125rem solid ${({ theme }) => theme.colors.primary};
   }
 
   @media (min-width: ${Breakpoints.Desktop}) {

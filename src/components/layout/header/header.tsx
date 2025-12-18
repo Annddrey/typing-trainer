@@ -20,7 +20,7 @@ function Header() {
   const [stateMenu, setStateMenu] = useState(false);
   return (
     <StyledHeader>
-      <HeaderWrapper $isActive={stateMenu}>
+      <HeaderWrapper isActive={stateMenu}>
         <HeaderInner>
           <LogoWrapper>
             <Logo />
@@ -33,11 +33,11 @@ function Header() {
             />
           </NavButtonWrapper>
 
-          <NavWrapper $isActive={stateMenu}>
+          <NavWrapper isActive={stateMenu}>
             <Nav />
           </NavWrapper>
 
-          <UserMenu $isActive={stateMenu}>
+          <UserMenu isActive={stateMenu}>
             <UserMenuItem>
               <UserMenuLink to={'#'}>
                 <LinkImgWrapper>
