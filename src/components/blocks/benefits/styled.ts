@@ -21,12 +21,15 @@ export const SectionInner = styled.div`
 `;
 
 export const TitleWrapper = styled.div`
+  max-width: 22.1875rem;
   margin-bottom: ${({ theme }) => theme.spacing.md};
 
   @media (min-width: ${Breakpoints.Tablet}) {
     margin-bottom: ${({ theme }) => theme.spacing.lg};
   }
+
   @media (min-width: ${Breakpoints.Desktop}) {
+    max-width: 37.5rem;
     margin-bottom: ${({ theme }) => theme.spacing.xl};
   }
 `;
@@ -35,6 +38,7 @@ export const StyledUl = styled(Ul)`
   display: grid;
   grid-template-columns: 1fr;
   row-gap: ${({ theme }) => theme.spacing.md};
+  width: 100%;
 
   @media (min-width: ${Breakpoints.Tablet}) {
     grid-template-columns: 1fr 1fr;

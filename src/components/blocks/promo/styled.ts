@@ -32,7 +32,7 @@ export const TitleWrapper = styled.div`
   margin: 0 auto 16px;
 
   @media (min-width: ${Breakpoints.Tablet}) {
-    max-width: 49rem;
+    max-width: 42.5rem;
     margin-bottom: 32px;
   }
 

@@ -5,6 +5,7 @@ import Promo from '@/components/blocks/promo/promo';
 import { StyledMain } from './styled';
 import benefits from '@/components/mocks/benefits-cards';
 import Benefits from '@/components/blocks/benefits/benefits';
+import Training from '@/components/blocks/training/training';
 
 function PageWrapper() {
   return (
@@ -13,6 +14,7 @@ function PageWrapper() {
       <StyledMain>
         <Promo />
         <Benefits benefits={benefits} />
+        <Training />
       </StyledMain>
       <Footer />
     </>

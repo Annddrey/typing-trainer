@@ -30,6 +30,9 @@ export const StyledImg = styled.img`
   font-size: 0.5rem;
 
   @media (min-width: ${Breakpoints.Tablet}) {
+    width: 3.4375rem;
+  }
+  @media (min-width: ${Breakpoints.Desktop}) {
     width: 4rem;
     margin-bottom: ${({ theme }) => theme.spacing.md};
   }

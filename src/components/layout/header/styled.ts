@@ -60,7 +60,7 @@ export const LogoWrapper = styled.div`
   @media (max-width: ${Breakpoints.OnlyMobile}) {
     position: absolute;
     top: -1.5625rem;
-    left: 1.25rem;
+    left: ${({ theme }) => theme.pageSpacing.basic};
     transform: translateY(-50%);
   }
 `;
@@ -68,7 +68,7 @@ export const NavButtonWrapper = styled.div`
   @media (max-width: ${Breakpoints.OnlyMobile}) {
     position: absolute;
     top: -1.5625rem;
-    right: 1.25rem;
+    right: ${({ theme }) => theme.pageSpacing.basic};
     transform: translateY(-50%);
     margin-right: -0.3125rem;
   }
