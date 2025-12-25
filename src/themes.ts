@@ -10,8 +10,8 @@ export const theme = {
     primaryHover: '#15803D',
     primaryLight: '#DCFCE7',
 
-    secondary: '#2563EB',
-    secondaryHover: '#1D4ED8',
+    secondary: '#D0D0D0',
+    secondaryHover: '#F4F4F4',
     secondaryLight: '#EBF4FF',
 
     textPrimary: '#171717',
@@ -83,6 +83,8 @@ export const theme = {
     lg: '2rem', // ~32px
     xl: '2.8125rem', // ~45px
   },
+
+  oneRem: 16,
 
   mixsins: {
     flexCenter: `

@@ -77,6 +77,8 @@ declare module 'styled-components' {
       xl: string;
     };
 
+    oneRem: number;
+
     mixsins: {
       flexCenter: string;
       flexCenterH: string;

@@ -1,8 +1,9 @@
+import { theme } from '@/themes';
 import { createGlobalStyle } from 'styled-components';
 
 export const GlobalStyle = createGlobalStyle`
 html {
-  font-size: 16px;
+  font-size: ${({ theme }) => theme.oneRem}px;
 }
 html, body, #root {
   height: 100%;
