@@ -9,6 +9,7 @@ import {
   ButtonWrapper,
   SectionInner,
 } from './styled';
+import { AppRoute } from '@/consts';
 
 function Training() {
   return (
@@ -29,7 +30,7 @@ function Training() {
           </Description>
 
           <ButtonWrapper>
-            <Button isWithArrow to={'#'}>
+            <Button isWithArrow to={AppRoute.PROGRAM}>
               Перейти к тренажёрам
             </Button>
           </ButtonWrapper>

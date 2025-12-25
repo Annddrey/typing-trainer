@@ -10,7 +10,7 @@ export const SectionInner = styled.div`
     column-gap: ${({ theme }) => theme.spacing.sm};
     row-gap: ${({ theme }) => theme.spacing.smd};
   }
-  @media (min-width: ${Breakpoints.Tablet}) {
+  @media (min-width: ${Breakpoints.Desktop}) {
     column-gap: ${({ theme }) => theme.spacing.xl};
   }
 `;

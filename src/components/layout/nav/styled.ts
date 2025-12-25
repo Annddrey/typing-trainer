@@ -3,7 +3,7 @@ import { Ul, Li, DefaultLink } from '@/components/styled';
 import { Breakpoints } from '@/consts';
 
 interface Props {
-  $isCurrentPage?: boolean;
+  isCurrentPage?: boolean;
 }
 
 const CurrentPageNavLine = css`
@@ -18,7 +18,8 @@ const CurrentPageNavLine = css`
       bottom: 0;
       height: 0.125rem;
       border-radius: 0.125rem;
-      background-color: ${(props) => props.theme.colors.primary};
+      background-color: ${({ theme }) => theme.colors.primary};
+      transition: all 0.15s ease-in-out;
     }
   }
 
@@ -44,31 +45,31 @@ export const StyledUl = styled(Ul)`
 export const StyledLi = styled(Li)<Props>`
   text-align: center;
   box-sizing: border-box;
-  border-bottom: 0.063rem solid ${(props) => props.theme.colors.borderStrong};
+  border-bottom: 0.063rem solid ${({ theme }) => theme.colors.borderStrong};
 
   &:hover {
-    color: ${(props) => props.theme.colors.primaryHover};
-    border-color: ${(props) => props.theme.colors.primaryHover};
+    color: ${({ theme }) => theme.colors.primaryHover};
+    border-color: ${({ theme }) => theme.colors.primaryHover};
   }
 
   &:active {
-    color: ${(props) => props.theme.colors.primaryLight};
-    border-color: ${(props) => props.theme.colors.primaryLight};
+    color: ${({ theme }) => theme.colors.primaryLight};
+    border-color: ${({ theme }) => theme.colors.primaryLight};
   }
 
   &:hover::before {
-    background-color: ${(props) => props.theme.colors.primaryHover};
+    background-color: ${({ theme }) => theme.colors.primaryHover};
   }
 
   &:active::before {
-    background-color: ${(props) => props.theme.colors.primaryLight};
+    background-color: ${({ theme }) => theme.colors.primaryLight};
   }
 
   @media (max-width: ${Breakpoints.OnlyMobile}) {
-    color: ${(props) =>
-      props.$isCurrentPage ? props.theme.colors.primary : ''};
+    color: ${({ theme, isCurrentPage }) =>
+      isCurrentPage ? theme.colors.primary : ''};
     &:first-child {
-      border-top: 0.063rem solid ${(props) => props.theme.colors.borderStrong};
+      border-top: 0.063rem solid ${({ theme }) => theme.colors.borderStrong};
     }
   }
 
@@ -76,13 +77,14 @@ export const StyledLi = styled(Li)<Props>`
     border: none;
   }
 
-  ${(props) => (props.$isCurrentPage ? CurrentPageNavLine : '')}
+  ${({ isCurrentPage }) => (isCurrentPage ? CurrentPageNavLine : '')}
 `;
 
 export const NavLink = styled(DefaultLink)<Props>`
   display: block;
   padding: ${({ theme }) => theme.spacing.sm};
   line-height: 1;
+  transition: all 0.15s ease-in-out;
 
   @media (min-width: ${Breakpoints.Tablet}) {
     padding: ${({ theme }) => theme.spacing.xs}

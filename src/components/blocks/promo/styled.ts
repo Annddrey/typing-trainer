@@ -63,18 +63,19 @@ export const StyledDescription = styled(P)`
 `;
 
 export const StyledKeyboard = styled(KeyBoardImg)`
-  width: 18.75rem;
+  width: 300px;
   height: auto;
   margin: 30px auto 0;
 
   @media (min-width: ${Breakpoints.Tablet}) {
-    width: 40.425rem;
+    width: 650px;
     margin-top: 40px;
   }
 
   @media (min-width: ${Breakpoints.Desktop}) {
-    width: 36.875rem;
+    width: 590px;
     margin: 0;
+    margin-left: auto;
     grid-column: 1 / 2;
     grid-row: 2 / 3;
     align-self: start;

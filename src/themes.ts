@@ -3,8 +3,8 @@ export const theme = {
     bg: '#FAFAFA',
     surface: '#FFFFFF',
 
-    surfaceAlt1: '#DCFCE7',
-    surfaceAlt2: '#EBF4FF',
+    surfaceAlt1: '#D8FFE5',
+    surfaceAlt2: '#E2F5FF',
 
     primary: '#16A34A',
     primaryHover: '#15803D',

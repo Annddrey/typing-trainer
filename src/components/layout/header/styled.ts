@@ -7,12 +7,9 @@ interface Props {
 }
 
 export const StyledHeader = styled.header`
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
   color: ${({ theme }) => theme.colors.textPrimary};
-  background-color: ${(props) => props.theme.colors.surface};
-  box-shadow: 0 2px 4px #00000012;
+  background-color: ${({ theme }) => theme.colors.surface};
+  box-shadow: 0 0.125rem 0.25rem #00000012;
   z-index: 1;
 
   @media (max-width: ${Breakpoints.OnlyMobile}) {
@@ -22,7 +19,7 @@ export const StyledHeader = styled.header`
 
 export const HeaderWrapper = styled.div<Props>`
   position: relative;
-  min-height: inherit;
+  height: 100%;
   padding: ${({ theme }) => theme.spacing.xs}
     ${({ theme }) => theme.pageSpacing.basic};
   box-sizing: border-box;
@@ -124,6 +121,7 @@ export const UserMenuLink = styled(DefaultLink)`
   ${({ theme }) => theme.mixsins.flexCenter}
   padding: ${({ theme }) => theme.spacing.sm};
   line-height: 1;
+  transition: all 0.15s ease-in-out;
 
   &:hover {
     color: ${({ theme }) => theme.colors.primaryHover};
@@ -152,9 +150,11 @@ export const UserMenuLink = styled(DefaultLink)`
 `;
 
 export const LinkImgWrapper = styled.div`
-  margin-right: 8px;
+  width: 0.625rem;
+  height: auto;
+  margin-right: 0.5rem;
 
-  @media (min-width: ${Breakpoints.Tablet}) {
-    display: none;
+  @media (min-width: ${Breakpoints.Desktop}) {
+    width: 0.75rem;
   }
 `;

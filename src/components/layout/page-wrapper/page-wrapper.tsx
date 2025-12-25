@@ -7,16 +7,14 @@ import benefits from '@/components/mocks/benefits-cards';
 import Benefits from '@/components/blocks/benefits/benefits';
 import Training from '@/components/blocks/training/training';
 import Progress from '@/components/blocks/progress/progress';
+import { Outlet } from 'react-router-dom';
 
 function PageWrapper() {
   return (
     <>
       <Header />
       <StyledMain>
-        <Promo />
-        <Benefits benefits={benefits} />
-        <Training />
-        <Progress />
+        <Outlet />
       </StyledMain>
       <Footer />
     </>

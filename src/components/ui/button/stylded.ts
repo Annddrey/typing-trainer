@@ -2,6 +2,21 @@ import styled from 'styled-components';
 import { Breakpoints } from '@/consts';
 import { DefaultLink } from '@/components/styled';
 
+export const SpanForArrow = styled.span`
+  display: flex;
+  width: 1rem;
+  height 0.5rem;
+  margin-left: 1rem;
+  color: ${(props) => props.theme.colors.primary};
+  transition: all 0.18s ease-in-out;
+
+  @media (min-width: 1440px) {
+    width: 1.25rem;
+    height: 0.625rem;
+    margin-left: 1.125rem;
+  }
+`;
+
 export const StyledButton = styled(DefaultLink)`
   ${(props) => props.theme.mixsins.flexCenter}
   min-width: 6.875rem;
@@ -16,6 +31,7 @@ export const StyledButton = styled(DefaultLink)`
   color: ${(props) => props.theme.colors.textButtonDark};
   background-color: ${(props) => props.theme.colors.buttonDark};
   box-sizing: border-box;
+  transition: all 0.18s ease-in-out;
 
   &:hover {
     background-color: ${(props) => props.theme.colors.primary};
@@ -25,27 +41,14 @@ export const StyledButton = styled(DefaultLink)`
     background-color: ${(props) => props.theme.colors.primaryHover};
   }
 
-  &:hover > span {
+  &:hover > ${SpanForArrow} {
     color: inherit;
+    transition: all 0.18s ease-in-out;
   }
 
   @media (min-width: ${Breakpoints.Desktop}) {
     padding: ${(props) => props.theme.spacing.sm}
       ${(props) => props.theme.spacing.smd};
     font-size: 1rem;
-  }
-`;
-
-export const SpanForArrow = styled.span`
-  display: flex;
-  width: 1rem;
-  height 0.5rem;
-  margin-left: 1rem;
-  color: ${(props) => props.theme.colors.primary};
-
-  @media (min-width: 1440px) {
-    width: 1.25rem;
-    height: 0.625rem;
-    margin-left: 1.125rem;
   }
 `;
