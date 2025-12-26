@@ -3,7 +3,7 @@ import { Ul, Li, DefaultLink } from '@/components/styled';
 import { Breakpoints } from '@/consts';
 
 interface Props {
-  isActive: boolean;
+  $isActive: boolean;
 }
 
 export const StyledHeader = styled.header`
@@ -75,7 +75,7 @@ export const NavWrapper = styled.div<Props>`
   ${({ theme }) => theme.mixsins.flexCenter}
 
   @media (max-width: ${Breakpoints.OnlyMobile}) {
-    display: ${({ isActive }) => (isActive ? 'block' : 'none')};
+    display: ${({ $isActive }) => ($isActive ? 'block' : 'none')};
   }
 `;
 
@@ -85,7 +85,7 @@ export const UserMenu = styled(Ul)<Props>`
 
   @media (max-width: ${Breakpoints.OnlyMobile}) {
     flex-direction: column;
-    display: ${({ isActive }) => (isActive ? 'flex' : 'none')};
+    display: ${({ $isActive }) => ($isActive ? 'flex' : 'none')};
   }
 
   @media (min-width: ${Breakpoints.Tablet}) {

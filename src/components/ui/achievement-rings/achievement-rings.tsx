@@ -16,9 +16,9 @@ function AchievementRings({
 }: AchievementRingsProps) {
   return (
     <RingsWrapper size={size}>
-      <OneRing oneRing={oneRing} />
-      <TwoRing twoRing={twoRing} />
-      <ThreeRing threeRing={threeRing} />
+      <OneRing $oneRing={oneRing} />
+      <TwoRing $twoRing={twoRing} />
+      <ThreeRing $threeRing={threeRing} />
     </RingsWrapper>
   );
 }

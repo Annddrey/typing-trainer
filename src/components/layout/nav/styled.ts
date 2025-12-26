@@ -3,7 +3,7 @@ import { Ul, Li, DefaultLink } from '@/components/styled';
 import { Breakpoints } from '@/consts';
 
 interface Props {
-  isCurrentPage?: boolean;
+  $isCurrentPage?: boolean;
 }
 
 const CurrentPageNavLine = css`
@@ -66,8 +66,8 @@ export const StyledLi = styled(Li)<Props>`
   }
 
   @media (max-width: ${Breakpoints.OnlyMobile}) {
-    color: ${({ theme, isCurrentPage }) =>
-      isCurrentPage ? theme.colors.primary : ''};
+    color: ${({ theme, $isCurrentPage }) =>
+      $isCurrentPage ? theme.colors.primary : ''};
     &:first-child {
       border-top: 0.063rem solid ${({ theme }) => theme.colors.borderStrong};
     }
@@ -77,7 +77,7 @@ export const StyledLi = styled(Li)<Props>`
     border: none;
   }
 
-  ${({ isCurrentPage }) => (isCurrentPage ? CurrentPageNavLine : '')}
+  ${({ $isCurrentPage }) => ($isCurrentPage ? CurrentPageNavLine : '')}
 `;
 
 export const NavLink = styled(DefaultLink)<Props>`

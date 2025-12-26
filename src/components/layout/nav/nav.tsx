@@ -7,7 +7,7 @@ function Nav() {
     <>
       <StyledNav>
         <StyledUl>
-          <StyledLi isCurrentPage={true}>
+          <StyledLi $isCurrentPage={true}>
             <NavLink to={'#'}>Обучение</NavLink>
           </StyledLi>
           <StyledLi>
