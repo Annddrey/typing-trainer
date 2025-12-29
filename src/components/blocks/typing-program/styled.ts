@@ -35,5 +35,6 @@ export const DropdownListSubsection = styled(DropdownList)`
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-wrap: wrap;
   gap: 2rem;
 `;
