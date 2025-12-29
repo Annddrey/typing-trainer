@@ -3,7 +3,7 @@ import Promo from '@/components/blocks/promo/promo';
 import Benefits from '@/components/blocks/benefits/benefits';
 import Training from '@/components/blocks/training/training';
 import Progress from '@/components/blocks/progress/progress';
-import benefits from '@/components/mocks/benefits-cards';
+import benefits from '@/mocks/benefits-cards';
 
 function MainPage() {
   return (

@@ -9,6 +9,7 @@ interface DropdownListProps {
 interface DropdownListWrapperProps {
   $bgColor?: string;
   height?: number;
+  $isShadow?: boolean;
 }
 
 const defaultHeight = 55;
@@ -21,7 +22,8 @@ export const DropdownListWrapper = styled.div<DropdownListWrapperProps>`
   min-height: ${({ theme, height }) =>
     (height ?? defaultHeight) / theme.oneRem}rem;
   background-color: ${({ $bgColor }) => $bgColor || '#ffffff'};
-  box-shadow: 0 0 0.625rem #d3d3d3;
+  box-shadow: ${({ theme, $isShadow }) =>
+    $isShadow ? '0 0 0.625rem #d3d3d3' : 'none'};
   z-index: 0;
 `;
 
@@ -40,7 +42,6 @@ export const TitleWrapper = styled.div<DropdownListWrapperProps>`
   background-color: ${({ theme }) => theme.colors.secondary};
   border-radius: ${({ theme, height }) =>
     ((height ?? defaultHeight) * 0.5) / theme.oneRem}rem;
-  box-shadow: 0 0 0.625rem #d3d3d3;
   box-sizing: border-box;
   overflow: hidden;
   z-index: 1;
@@ -67,32 +68,50 @@ export const TitleWrapper = styled.div<DropdownListWrapperProps>`
   }
 `;
 
-export const StyledDropdownList = styled.ol.attrs(() => ({
-  role: 'list',
-}))<DropdownListProps>`
-  list-style-type: none;
-  padding: 0;
-  margin: 0;
+export const ListWrapper = styled.div<DropdownListProps>`
   z-index: 0;
   display: grid;
   grid-template-rows: 0fr;
   transition: grid-template-rows 0.2s ease-out;
   overflow: hidden;
 
+  ${({ $isOpen }) =>
+    $isOpen &&
+    `
+      grid-template-rows: 1fr;
+      padding: 0;
+    `}
+`;
+
+export const StyledDropdownList = styled.ol.attrs(() => ({
+  role: 'list',
+}))<DropdownListProps>`
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  overflow: hidden;
+  transition: padding 0.2s ease-out;
+
   ${({ theme, height, $isOpen }) =>
     $isOpen
       ? `
-    grid-template-rows: 1fr;
-    & > div {
-     padding: ${((height ?? defaultHeight) * 0.4) / theme.oneRem}rem;
-     padding-top: ${((height ?? defaultHeight) * 0.3 + (height ?? defaultHeight)) / theme.oneRem}rem;
-    }
+    padding: ${((height ?? defaultHeight) * 0.4) / theme.oneRem}rem;
+    padding-top: ${((height ?? defaultHeight) * 0.3 + (height ?? defaultHeight)) / theme.oneRem}rem;
   `
-      : `padding: 0;`}
+      : ''}
+`;
 
-  & > div {
-    min-height: 0;
-    overflow: hidden;
-    transition: padding 0.2s ease-out;
-  }
+export const DropdownButton = styled.button<DropdownListProps>`
+  border: 0;
+  padding: 0.3rem;
+  background: none;
+  color: #ffffff;
+  width: ${({ theme, height }) =>
+    ((height ?? defaultHeight) * 0.15) / theme.oneRem}rem;
+  height: auto;
+  box-sizing: content-box;
+  transition: transform 0.2s ease-out;
+
+  ${({ $isOpen }) => $isOpen && 'transform: rotate(90deg)'}
 `;

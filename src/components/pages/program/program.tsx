@@ -3,19 +3,14 @@ import AchievementRings from '@/components/ui/achievement-rings/achievement-ring
 import DropdownList from '@/components/ui/dropdown-list/dropdown-list';
 import SectionWrapper from '@/components/layout/section-wrapper/section-wrapper';
 import { theme } from '@/themes';
+import TypingProgram from '@/components/blocks/typing-program/typing-program';
+import typingProgram from '@/mocks/typing-program';
 
 function Program() {
   return (
-    <SectionWrapper>
-      <DropdownList title={'Средний ряд'} height={60}>
-        <DropdownList
-          title="F"
-          height={40}
-          bgColor={theme.colors.secondaryHover}
-        ></DropdownList>
-      </DropdownList>
-      <AchievementRings oneRing twoRing threeRing />
-    </SectionWrapper>
+    <>
+      <TypingProgram program={typingProgram} />
+    </>
   );
 }
 
