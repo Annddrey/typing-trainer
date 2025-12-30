@@ -1,4 +1,3 @@
-import { Li } from '@/components/styled';
 import DropdownList from '@/components/ui/dropdown-list/dropdown-list';
 import { Breakpoints } from '@/consts';
 import styled from 'styled-components';
