@@ -11,6 +11,7 @@ const SectionWrapper = styled.div`
   @media (min-width: ${Breakpoints.Desktop}) {
     max-width: ${({ theme }) => theme.pageSpacing.maxWidth};
     margin: 0 auto;
+    width: 100%;
   }
 `;
 

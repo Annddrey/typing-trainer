@@ -1,14 +1,12 @@
 import React from 'react';
-import AchievementRings from '@/components/ui/achievement-rings/achievement-rings';
-import DropdownList from '@/components/ui/dropdown-list/dropdown-list';
-import SectionWrapper from '@/components/layout/section-wrapper/section-wrapper';
-import { theme } from '@/themes';
 import TypingProgram from '@/components/blocks/typing-program/typing-program';
 import typingProgram from '@/mocks/typing-program';
+import ProgramHeader from '@/components/blocks/program-header/program-header';
 
 function Program() {
   return (
     <>
+      <ProgramHeader />
       <TypingProgram program={typingProgram} />
     </>
   );
