@@ -23,11 +23,17 @@ function TypingProgram({ program }: TypingProgramProps) {
           {program.sections &&
             program.sections.map((section) => (
               <Li key={section.id}>
-                <DropdownListSection title={section.name} height={65} isShadow>
+                <DropdownListSection
+                  titleLevel={2}
+                  title={section.name}
+                  height={65}
+                  isShadow
+                >
                   {section.subsections &&
                     section.subsections.map((subsection) => (
                       <Li key={subsection.id}>
                         <DropdownListSubsection
+                          titleLevel={3}
                           title={subsection.name}
                           height={40}
                           bgColor={theme.colors.secondaryHover}

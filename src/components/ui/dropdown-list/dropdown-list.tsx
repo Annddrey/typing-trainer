@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import DropdownButtonImg from '@/assets/dropdown-button.svg';
-import Title from '@/components/ui/title/title';
+import Title, { HeadingTag } from '@/components/ui/title/title';
 import {
   DropdownButton,
   DropdownListWrapper,
@@ -11,6 +11,7 @@ import {
 
 interface DropdownListProps {
   title?: string;
+  titleLevel: HeadingTag;
   height?: number;
   bgColor?: string;
   children?: React.ReactNode;
@@ -20,6 +21,7 @@ interface DropdownListProps {
 
 function DropdownList({
   title,
+  titleLevel,
   height = 40,
   isShadow,
   bgColor,
@@ -35,7 +37,7 @@ function DropdownList({
       $bgColor={bgColor}
     >
       <TitleWrapper height={height}>
-        <Title size={'verySmall'} level={2}>
+        <Title size={'verySmall'} level={titleLevel}>
           {title}
         </Title>
 

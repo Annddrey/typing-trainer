@@ -2,7 +2,7 @@ import React from 'react';
 import { StyledTitle } from './styled';
 import { theme } from '@/themes';
 
-type HeadingTag = 1 | 2 | 3 | 4 | 5 | 6;
+export type HeadingTag = 1 | 2 | 3 | 4 | 5 | 6;
 
 export type TitleSize = keyof typeof theme.typography.titleSizes;
 
