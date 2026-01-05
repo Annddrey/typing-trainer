@@ -91,7 +91,7 @@ export const StyledDropdownList = styled.ol.attrs(() => ({
   padding: 0;
   margin: 0;
   overflow: hidden;
-  overflow: hidden;
+  visibility: hidden;
   transition: padding 0.2s ease-out;
 
   ${({ theme, $height, $isOpen }) =>
@@ -99,6 +99,7 @@ export const StyledDropdownList = styled.ol.attrs(() => ({
       ? `
     padding: ${(($height ?? defaultHeight) * 0.7) / theme.oneRem}rem;
     padding-top: ${(($height ?? defaultHeight) * 0.54 + ($height ?? defaultHeight)) / theme.oneRem}rem;
+    visibility: visible;
   `
       : ''}
 `;

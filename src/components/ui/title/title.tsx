@@ -10,11 +10,12 @@ interface TitleProps {
   level: HeadingTag;
   size?: TitleSize;
   children: React.ReactNode;
+  id?: string;
 }
 
-function Title({ level, size = 'medium', children }: TitleProps) {
+function Title({ level, size = 'medium', children, id }: TitleProps) {
   return (
-    <StyledTitle size={size} as={`h${level}`}>
+    <StyledTitle size={size} as={`h${level}`} id={id}>
       {children}
     </StyledTitle>
   );

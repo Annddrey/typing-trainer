@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useId } from 'react';
 import DropdownButtonImg from '@/assets/dropdown-button.svg';
 import Title, { HeadingTag } from '@/components/ui/title/title';
 import {
@@ -30,14 +30,20 @@ function DropdownList({
 }: DropdownListProps) {
   const [listState, SetState] = useState(false);
 
+  const baseId = useId();
+  const titleId = `${baseId}-title`;
+  const contentId = `${baseId}-content`;
+
   return (
     <DropdownListWrapper
       $height={height}
       $isShadow={isShadow}
       $bgColor={bgColor}
+      role="region"
+      aria-label="Выпадающий список"
     >
       <TitleWrapper $height={height}>
-        <Title size={'verySmall'} level={titleLevel}>
+        <Title id={titleId} size={'verySmall'} level={titleLevel}>
           {title}
         </Title>
 
@@ -45,8 +51,12 @@ function DropdownList({
           $height={height}
           onClick={() => SetState(!listState)}
           $isOpen={listState}
+          aria-expanded={listState}
+          aria-controls={contentId}
+          aria-labelledby={titleId}
+          aria-label={listState ? 'Свернуть список' : 'Развернуть список'}
         >
-          <DropdownButtonImg />
+          <DropdownButtonImg aria-hidden="true" focusable="false" />
         </DropdownButton>
       </TitleWrapper>
 
@@ -55,6 +65,10 @@ function DropdownList({
           className={className}
           $height={height}
           $isOpen={listState}
+          id={contentId}
+          role="listbox"
+          aria-labelledby={titleId}
+          aria-hidden={!listState}
         >
           {children}
         </StyledDropdownList>
