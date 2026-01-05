@@ -13,9 +13,9 @@ export const StyledArticle = styled.article`
     padding: ${({ theme }) => theme.spacing.smd};
     align-items: start;
     border: none;
-    border-radius: 1.52rem;
+    border-radius: 2.5rem;
     background-color: ${({ theme }) => theme.colors.surface};
-    box-shadow: -0.125rem 0.125rem 0.25rem ${({ theme }) => theme.colors.border};
+    box-shadow: -0.15rem 0.15rem 0.375rem ${({ theme }) => theme.colors.shadow};
   }
 
   @media (min-width: ${Breakpoints.Desktop}) {

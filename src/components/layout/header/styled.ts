@@ -9,7 +9,7 @@ interface Props {
 export const StyledHeader = styled.header`
   color: ${({ theme }) => theme.colors.textPrimary};
   background-color: ${({ theme }) => theme.colors.surface};
-  box-shadow: 0 0.125rem 0.25rem #00000012;
+  box-shadow: 0 0.125rem 0.25rem ${({ theme }) => theme.colors.shadow};
   z-index: 1;
 
   @media (max-width: ${Breakpoints.OnlyMobile}) {

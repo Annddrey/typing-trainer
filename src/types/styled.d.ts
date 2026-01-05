@@ -21,6 +21,8 @@ declare module 'styled-components' {
       textMuted: string;
       textButtonDark: string;
 
+      shadow: string;
+
       border: string;
       borderStrong: string;
 

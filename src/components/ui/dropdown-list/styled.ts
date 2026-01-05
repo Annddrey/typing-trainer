@@ -2,13 +2,13 @@ import styled from 'styled-components';
 import { StyledTitle } from '../title/styled';
 
 interface DropdownListProps {
-  height?: number;
+  $height?: number;
   $isOpen: boolean;
 }
 
 interface DropdownListWrapperProps {
   $bgColor?: string;
-  height?: number;
+  $height?: number;
   $isShadow?: boolean;
 }
 
@@ -17,13 +17,13 @@ const defaultHeight = 55;
 export const DropdownListWrapper = styled.div<DropdownListWrapperProps>`
   position: relative;
   overflow: hidden;
-  border-radius: ${({ theme, height }) =>
+  border-radius: ${({ theme, $height: height }) =>
     ((height ?? defaultHeight) * 0.5) / theme.oneRem}rem;
-  min-height: ${({ theme, height }) =>
+  min-height: ${({ theme, $height: height }) =>
     (height ?? defaultHeight) / theme.oneRem}rem;
   background-color: ${({ $bgColor }) => $bgColor || '#ffffff'};
   box-shadow: ${({ theme, $isShadow }) =>
-    $isShadow ? '0 0 0.625rem #d3d3d3' : 'none'};
+    $isShadow ? `0 0 0.625rem ${theme.colors.shadow}` : 'none'};
   z-index: 0;
 `;
 
@@ -35,12 +35,13 @@ export const TitleWrapper = styled.div<DropdownListWrapperProps>`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: ${({ theme, height }) => (height ?? defaultHeight) / theme.oneRem}rem;
+  height: ${({ theme, $height: height }) =>
+    (height ?? defaultHeight) / theme.oneRem}rem;
   padding: 0.6rem
-    ${({ theme, height }) =>
+    ${({ theme, $height: height }) =>
       ((height ?? defaultHeight) * 0.45) / theme.oneRem}rem;
   background-color: ${({ theme }) => theme.colors.secondary};
-  border-radius: ${({ theme, height }) =>
+  border-radius: ${({ theme, $height: height }) =>
     ((height ?? defaultHeight) * 0.5) / theme.oneRem}rem;
   box-sizing: border-box;
   overflow: hidden;
@@ -53,7 +54,7 @@ export const TitleWrapper = styled.div<DropdownListWrapperProps>`
     right: 50%;
     bottom: 0;
     left: 0%;
-    border-radius: ${({ theme, height }) =>
+    border-radius: ${({ theme, $height: height }) =>
       ((height ?? defaultHeight) * 0.5) / theme.oneRem}rem;
     background-color: ${({ theme }) => theme.colors.primary};
     overflow: hidden;
@@ -61,7 +62,7 @@ export const TitleWrapper = styled.div<DropdownListWrapperProps>`
   }
 
   & > ${StyledTitle} {
-    font-size: ${({ theme, height }) =>
+    font-size: ${({ theme, $height: height }) =>
       ((height ?? defaultHeight) * 0.4) / theme.oneRem}rem;
     color: #ffffff;
     z-index: 0;
@@ -93,11 +94,11 @@ export const StyledDropdownList = styled.ol.attrs(() => ({
   overflow: hidden;
   transition: padding 0.2s ease-out;
 
-  ${({ theme, height, $isOpen }) =>
+  ${({ theme, $height, $isOpen }) =>
     $isOpen
       ? `
-    padding: ${((height ?? defaultHeight) * 0.7) / theme.oneRem}rem;
-    padding-top: ${((height ?? defaultHeight) * 0.54 + (height ?? defaultHeight)) / theme.oneRem}rem;
+    padding: ${(($height ?? defaultHeight) * 0.7) / theme.oneRem}rem;
+    padding-top: ${(($height ?? defaultHeight) * 0.54 + ($height ?? defaultHeight)) / theme.oneRem}rem;
   `
       : ''}
 `;
@@ -108,8 +109,8 @@ export const DropdownButton = styled.button<DropdownListProps>`
   margin-right: -0.3rem;
   background: none;
   color: #ffffff;
-  width: ${({ theme, height }) =>
-    ((height ?? defaultHeight) * 0.15) / theme.oneRem}rem;
+  width: ${({ theme, $height }) =>
+    (($height ?? defaultHeight) * 0.15) / theme.oneRem}rem;
   height: auto;
   box-sizing: content-box;
   transition: transform 0.2s ease-out;

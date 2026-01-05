@@ -19,6 +19,8 @@ export const theme = {
     textMuted: '#737373',
     textButtonDark: '#FFFFFF',
 
+    shadow: '#00000012',
+
     border: '#E5E7EB',
     borderStrong: '#D1D5DB',
 

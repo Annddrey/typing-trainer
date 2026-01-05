@@ -32,17 +32,17 @@ function DropdownList({
 
   return (
     <DropdownListWrapper
-      height={height}
+      $height={height}
       $isShadow={isShadow}
       $bgColor={bgColor}
     >
-      <TitleWrapper height={height}>
+      <TitleWrapper $height={height}>
         <Title size={'verySmall'} level={titleLevel}>
           {title}
         </Title>
 
         <DropdownButton
-          height={height}
+          $height={height}
           onClick={() => SetState(!listState)}
           $isOpen={listState}
         >
@@ -50,10 +50,10 @@ function DropdownList({
         </DropdownButton>
       </TitleWrapper>
 
-      <ListWrapper height={height} $isOpen={listState}>
+      <ListWrapper $height={height} $isOpen={listState}>
         <StyledDropdownList
           className={className}
-          height={height}
+          $height={height}
           $isOpen={listState}
         >
           {children}
