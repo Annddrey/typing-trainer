@@ -1,6 +1,6 @@
 import React from 'react';
-import { StyledTitle } from './styled';
 import type { DefaultTheme } from 'styled-components';
+import { StyledTitle } from './styled';
 
 export type HeadingTag = 1 | 2 | 3 | 4 | 5 | 6;
 export type TitleSize = keyof DefaultTheme['typography']['titleSizes'];

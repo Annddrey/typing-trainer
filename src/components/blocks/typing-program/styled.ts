@@ -1,16 +1,8 @@
 import DropdownList from '@/components/ui/dropdown-list/dropdown-list';
-import { Breakpoints } from '@/consts';
 import styled from 'styled-components';
 
 export const StyledSection = styled.div`
-  padding: 1.875rem 0;
-
-  @media (min-width: ${Breakpoints.Tablet}) {
-    padding: 2.5rem 0;
-  }
-  @media (min-width: ${Breakpoints.Desktop}) {
-    padding: 3.125rem 0;
-  }
+  padding: 0.625rem 0;
 `;
 
 export const ProgramList = styled.ol.attrs(() => ({

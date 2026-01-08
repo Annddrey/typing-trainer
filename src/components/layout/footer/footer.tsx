@@ -1,6 +1,6 @@
 import React from 'react';
-import { FooterWrapper, StyledFooter } from './styled';
 import { P } from '@/components/styled';
+import { FooterWrapper, StyledFooter } from './styled';
 
 function Footer() {
   return (

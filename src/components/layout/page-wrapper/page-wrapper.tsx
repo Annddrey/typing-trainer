@@ -1,13 +1,8 @@
 import React from 'react';
 import Header from '@/components/layout/header/header';
 import Footer from '@/components/layout/footer/footer';
-import Promo from '@/components/blocks/promo/promo';
-import { StyledMain } from './styled';
-import benefits from '@/mocks/benefits-cards';
-import Benefits from '@/components/blocks/benefits/benefits';
-import Training from '@/components/blocks/training/training';
-import Progress from '@/components/blocks/progress/progress';
 import { Outlet } from 'react-router-dom';
+import { StyledMain } from './styled';
 
 function PageWrapper() {
   return (

@@ -1,6 +1,6 @@
 import React from 'react';
-import { StyledLink } from './styled';
 import { AppRoute } from '@/consts';
+import { StyledLink } from './styled';
 
 function Logo() {
   return <StyledLink to={AppRoute.MAIN}>Лого</StyledLink>;

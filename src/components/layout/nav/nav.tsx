@@ -1,6 +1,6 @@
 import React from 'react';
-import { StyledNav, StyledUl, StyledLi, NavLink } from './styled';
 import { AppRoute } from '@/consts';
+import { StyledNav, StyledUl, StyledLi, NavLink } from './styled';
 
 function Nav() {
   return (

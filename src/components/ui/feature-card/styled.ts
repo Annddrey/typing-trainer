@@ -10,16 +10,17 @@ export const StyledArticle = styled.article`
   border-bottom: 0.0625rem solid ${({ theme }) => theme.colors.borderStrong};
 
   @media (min-width: ${Breakpoints.Tablet}) {
-    padding: ${({ theme }) => theme.spacing.smd};
     align-items: start;
+    padding: ${({ theme }) => theme.spacing.smd};
+    border-radius: 1.5rem;
     border: none;
-    border-radius: 2.5rem;
     background-color: ${({ theme }) => theme.colors.surface};
     box-shadow: -0.15rem 0.15rem 0.375rem ${({ theme }) => theme.colors.shadow};
   }
 
   @media (min-width: ${Breakpoints.Desktop}) {
     padding: ${({ theme }) => theme.spacing.xl};
+    border-radius: 2.5rem;
   }
 `;
 

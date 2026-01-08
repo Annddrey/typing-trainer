@@ -1,5 +1,4 @@
 import React from 'react';
-import { Li } from '@/components/styled';
 import Title from '@/components/ui/title/title';
 import Button from '@/components/ui/button/button';
 import FeatureCard from '@/components/ui/feature-card/feature-card';
