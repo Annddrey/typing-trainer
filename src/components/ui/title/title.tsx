@@ -1,10 +1,9 @@
 import React from 'react';
 import { StyledTitle } from './styled';
-import { theme } from '@/themes';
+import type { DefaultTheme } from 'styled-components';
 
 export type HeadingTag = 1 | 2 | 3 | 4 | 5 | 6;
-
-export type TitleSize = keyof typeof theme.typography.titleSizes;
+export type TitleSize = keyof DefaultTheme['typography']['titleSizes'];
 
 interface TitleProps {
   level: HeadingTag;

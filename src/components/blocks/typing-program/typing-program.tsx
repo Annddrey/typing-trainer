@@ -2,7 +2,7 @@ import React from 'react';
 import SectionWrapper from '@/components/layout/section-wrapper/section-wrapper';
 import typingProgram from '@/mocks/typing-program';
 import AchievementRings from '@/components/ui/achievement-rings/achievement-rings';
-import { theme } from '@/themes';
+import { useTheme } from 'styled-components';
 import { Li } from '@/components/styled';
 import {
   DropdownListSection,
@@ -16,6 +16,8 @@ interface TypingProgramProps {
 }
 
 function TypingProgram({ program }: TypingProgramProps) {
+  const theme = useTheme();
+
   return (
     <StyledSection>
       <SectionWrapper>

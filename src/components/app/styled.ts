@@ -1,4 +1,3 @@
-import { theme } from '@/themes';
 import { createGlobalStyle } from 'styled-components';
 
 export const GlobalStyle = createGlobalStyle`

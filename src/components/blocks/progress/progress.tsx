@@ -3,7 +3,7 @@ import SectionWrapper from '@/components/layout/section-wrapper/section-wrapper'
 import CardSection from '@/components/ui/card-section/card-section';
 import Title from '@/components/ui/title/title';
 import Button from '@/components/ui/button/button';
-import { theme } from '@/themes';
+import { useTheme } from 'styled-components';
 import ProgressImg from '@/assets/progress.svg?url';
 import {
   SectionInner,
@@ -14,6 +14,8 @@ import {
 } from './styled';
 
 function Progress() {
+  const theme = useTheme();
+
   return (
     <SectionWrapper>
       <CardSection color={theme.colors.surfaceAlt2}>
