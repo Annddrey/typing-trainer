@@ -10,7 +10,7 @@ export const theme = {
     primaryHover: '#15803D',
     primaryLight: '#DCFCE7',
 
-    secondary: '#D0D0D0',
+    secondary: '#DBDBDB',
     secondaryHover: '#F4F4F4',
     secondaryLight: '#EBF4FF',
 

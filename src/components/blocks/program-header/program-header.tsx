@@ -33,8 +33,10 @@ function ProgramHeader() {
     <SectionWrapper>
       <SectionInner>
         <RingWrapper>
-          <RingLoading progress={0.7}>
-            <StyledPageTitle>lol</StyledPageTitle>
+          <RingLoading progress={0.6}>
+            <StyledPageTitle title="Русская раскладка">
+              Русская раскладка
+            </StyledPageTitle>
           </RingLoading>
         </RingWrapper>
 

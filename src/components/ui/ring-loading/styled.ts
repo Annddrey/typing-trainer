@@ -15,11 +15,13 @@ const fillProgress = keyframes`
 
 export const RingLoadingWrapper = styled.span`
   position: relative;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 12.5rem;
-  height: 12.5rem;
+  padding: max(1.75rem, 12%);
+  min-width: 12.5rem;
+  min-height: 12.5rem;
+  aspect-ratio: 1 / 1;
   border-radius: 50%;
   overflow: hidden;
 
@@ -29,6 +31,7 @@ export const RingLoadingWrapper = styled.span`
     left: 0;
     right: 0;
     bottom: 0;
+    pointer-events: none;
   }
 `;
 

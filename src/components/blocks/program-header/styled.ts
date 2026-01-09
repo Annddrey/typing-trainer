@@ -8,7 +8,12 @@ export const SectionInner = styled.header`
 `;
 
 export const StyledPageTitle = styled.h1`
-  font-size: 2rem;
+  margin: 0;
+  width: min-content;
+  overflow: hidden;
+  text-align: center;
+  font-size: 1.5rem;
+  color: ${({ theme }) => theme.colors.textPrimary};
 `;
 export const RingWrapper = styled.div`
   align-self: center;

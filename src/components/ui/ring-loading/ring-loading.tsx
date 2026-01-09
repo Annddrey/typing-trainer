@@ -1,5 +1,6 @@
 import React from 'react';
 import { ProgressCircle, RingLoadingWrapper } from './styled';
+import { useTheme } from 'styled-components';
 
 interface RingLoadingProps {
   progress: number;
@@ -7,6 +8,7 @@ interface RingLoadingProps {
 }
 
 function RingLoading({ progress = 0.01, children }: RingLoadingProps) {
+  const theme = useTheme();
   if (process.env.NODE_ENV !== 'production') {
     if (progress < 0 || progress > 1) {
       console.warn(
@@ -24,7 +26,7 @@ function RingLoading({ progress = 0.01, children }: RingLoadingProps) {
           cy="50"
           r="45"
           fill="none"
-          stroke="#e0e0e0"
+          stroke={theme.colors.secondary}
           strokeWidth="10"
         />
         <ProgressCircle

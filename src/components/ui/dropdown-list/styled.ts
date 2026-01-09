@@ -109,15 +109,15 @@ export const StyledDropdownList = styled.ol.attrs(() => ({
 
 export const DropdownButton = styled.button<DropdownListProps>`
   border: 0;
-  padding: 0.3rem;
-  margin-right: -0.3rem;
+  padding: 0.5rem;
+  margin-right: -0.5rem;
   background: none;
   color: #ffffff;
   width: ${({ theme, $height }) =>
     (($height ?? defaultHeight) * 0.15) / theme.oneRem}rem;
   height: auto;
   box-sizing: content-box;
+  cursor: pointer;
   transition: transform 0.2s ease-out;
-
   ${({ $isOpen }) => $isOpen && 'transform: rotate(90deg)'}
 `;
