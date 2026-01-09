@@ -29,19 +29,26 @@ const languages: SelectOption[] = [
 ];
 
 function ProgramHeader() {
+  const [selected, setSelected] = useState(1);
+
   return (
     <SectionWrapper>
       <SectionInner>
         <RingWrapper>
           <RingLoading progress={0.6}>
-            <StyledPageTitle title="Русская раскладка">
-              Русская раскладка
+            <StyledPageTitle title={languages[selected].label}>
+              {languages[selected].label}
             </StyledPageTitle>
           </RingLoading>
         </RingWrapper>
 
         <SelectWrapper>
-          <Select options={languages} selectedOptionIndex={1} height={40} />
+          <Select
+            options={languages}
+            onSelected={setSelected}
+            selectedOptionIndex={selected}
+            height={40}
+          />
         </SelectWrapper>
       </SectionInner>
     </SectionWrapper>

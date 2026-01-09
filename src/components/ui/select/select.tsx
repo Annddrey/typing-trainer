@@ -16,6 +16,7 @@ interface SelectProps {
   options: SelectOption[];
   selectedOptionIndex?: number;
   height: number;
+  onSelected: (index: number) => void;
   disabled?: boolean;
 }
 
@@ -24,6 +25,7 @@ function Select({
   options,
   selectedOptionIndex,
   height,
+  onSelected,
   disabled = false,
 }: SelectProps) {
   const [isOpen, setStateSelect] = useState(false);
@@ -51,6 +53,7 @@ function Select({
                   selectedOptionIndex !== undefined && selectedOptionIndex === i
                 }
                 $height={height}
+                onClick={() => onSelected(i)}
               >
                 {option.label}
               </OptionItem>

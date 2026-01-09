@@ -5,7 +5,8 @@ export const SelectContainer = styled.div<{ $height: number }>`
   position: relative;
   height: ${({ theme, $height }) => $height / theme.oneRem}rem;
   width: fit-content;
-  border: 0.125rem solid ${({ theme }) => theme.colors.primary};
+  border: ${({ theme, $height }) =>
+    ($height * 0.05) / theme.oneRem + 'rem solid ' + theme.colors.primary};
   border-radius: ${({ theme, $height }) => ($height * 0.5) / theme.oneRem}rem;
   box-sizing: border-box;
   cursor: pointer;
@@ -56,7 +57,7 @@ export const OptionsList = styled(Ul)<{ $isOpen: boolean; $height: number }>`
   padding: 0;
   list-style: none;
   background-color: #ffffff;
-  border-radius: 0.5rem;
+  border-radius: ${({ theme, $height }) => ($height * 0.5) / theme.oneRem}rem;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   opacity: ${({ $isOpen }) => ($isOpen ? 1 : 0)};
   visibility: ${({ $isOpen }) => ($isOpen ? 'visible' : 'hidden')};
@@ -71,26 +72,28 @@ export const OptionsList = styled(Ul)<{ $isOpen: boolean; $height: number }>`
 `;
 
 export const OptionItem = styled(Li)<{ $isSelected: boolean; $height: number }>`
-  padding: ${({ theme, $height }) => ($height * 0.3) / theme.oneRem}rem
-    ${({ theme, $height }) => ($height * 0.45) / theme.oneRem}rem;
+  padding: ${({ theme, $height }) =>
+    ($height * 0.3) / theme.oneRem +
+    'rem ' +
+    ($height * 0.45) / theme.oneRem}rem;
   color: ${({ $isSelected, theme }) =>
     $isSelected ? theme.colors.primary : '#333333'};
-  background-color: ${({ $isSelected }) =>
+  background-color: ${({ $isSelected, theme }) =>
     $isSelected ? '#f0f0f0' : 'transparent'};
   cursor: pointer;
   font-size: ${({ theme, $height }) => ($height * 0.35) / theme.oneRem}rem;
 
   &:hover {
-    background-color: #f5f5f5;
+    background-color: ${({ theme }) => theme.colors.secondaryHover};
   }
 
   &:first-child {
-    border-top-left-radius: 8px;
-    border-top-right-radius: 8px;
+    border-top-left-radius: 0.5rem;
+    border-top-right-radius: 0.5rem;
   }
 
   &:last-child {
-    border-bottom-left-radius: 8px;
-    border-bottom-right-radius: 8px;
+    border-bottom-left-radius: 0.5rem;
+    border-bottom-right-radius: 0.5rem;
   }
 `;
