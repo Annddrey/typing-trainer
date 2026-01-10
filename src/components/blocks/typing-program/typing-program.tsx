@@ -22,7 +22,7 @@ function TypingProgram({ program }: TypingProgramProps) {
     <StyledSection>
       <SectionWrapper>
         <ProgramList>
-          {program.sections &&
+          {program.sections?.length &&
             program.sections.map((section) => (
               <Li key={section.id}>
                 <DropdownListSection

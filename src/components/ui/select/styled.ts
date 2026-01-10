@@ -1,10 +1,10 @@
-import { Li, Ul } from '@/components/styled';
 import styled from 'styled-components';
+import DropdownButtonImg from '@/assets/dropdown-button.svg';
+import { Li, Ul } from '@/components/styled';
 
 export const SelectContainer = styled.div<{ $height: number }>`
   position: relative;
   height: ${({ theme, $height }) => $height / theme.oneRem}rem;
-  width: fit-content;
   border: ${({ theme, $height }) =>
     ($height * 0.05) / theme.oneRem + 'rem solid ' + theme.colors.primary};
   border-radius: ${({ theme, $height }) => ($height * 0.5) / theme.oneRem}rem;
@@ -18,8 +18,10 @@ export const SelectTrigger = styled.button<{
 }>`
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 1.25rem;
   height: 100%;
+  width: 100%;
   padding: 0.5rem ${({ theme, $height }) => ($height * 0.45) / theme.oneRem}rem;
   border: none;
   border-radius: ${({ theme, $height }) => ($height * 0.5) / theme.oneRem}rem;
@@ -30,22 +32,26 @@ export const SelectTrigger = styled.button<{
   background-color: #ffffff00;
   cursor: pointer;
 
-  &::after {
-    content: '';
-    display: inline-block;
-    width: ${({ theme, $height }) => ($height * 0.2) / theme.oneRem}rem;
-    height: ${({ theme, $height }) => ($height * 0.2) / theme.oneRem}rem;
-    border-right: 0.125rem solid ${({ theme }) => theme.colors.primary};
-    border-bottom: 0.125rem solid ${({ theme }) => theme.colors.primary};
-    transform: rotate(${({ $isOpen }) => ($isOpen ? '45deg' : '-45deg')});
-    transition: transform 0.2s ease-out;
-    pointer-events: none;
-  }
-
   &:disabled {
     opacity: 0.5;
     cursor: not-allowed;
   }
+`;
+
+export const DropdownButton = styled(DropdownButtonImg)<{
+  $isOpen: boolean;
+  $height: number;
+}>`
+  border: 0;
+  padding: 0.5rem;
+  margin-right: -0.5rem;
+  background: none;
+  width: ${({ theme, $height }) => ($height * 0.15) / theme.oneRem}rem;
+  height: auto;
+  box-sizing: content-box;
+  cursor: pointer;
+  transition: transform 0.2s ease-out;
+  ${({ $isOpen }) => $isOpen && 'transform: rotate(90deg)'};
 `;
 
 export const OptionsList = styled(Ul)<{ $isOpen: boolean; $height: number }>`
@@ -64,10 +70,9 @@ export const OptionsList = styled(Ul)<{ $isOpen: boolean; $height: number }>`
   transform: translateY(${({ $isOpen }) => ($isOpen ? '0' : '-10px')});
   transition:
     opacity 0.2s ease-out,
-    transform 0.2s ease-out,
-    visibility 0.2s ease-out;
+    transform 0.2s ease-out;
   z-index: 10;
-  max-height: 200px;
+  max-height: 18.75rem;
   overflow-y: auto;
 `;
 

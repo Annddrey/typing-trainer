@@ -44,6 +44,7 @@ function ProgramHeader() {
 
         <SelectWrapper>
           <Select
+            name="Раcкладка"
             options={languages}
             onSelected={setSelected}
             selectedOptionIndex={selected}
