@@ -1,6 +1,7 @@
 export const AppRoute = {
   MAIN: '/',
   PROGRAM: '/program',
+  EXERCISE: '/exercise',
 } as const;
 
 export const Breakpoints = {

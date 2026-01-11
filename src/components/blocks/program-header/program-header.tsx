@@ -11,11 +11,11 @@ import Select, { SelectOption } from '@/components/ui/select/select';
 
 const languages: SelectOption[] = [
   {
-    label: 'Английская раскладка',
+    label: 'Английская',
     value: 'en',
   },
   {
-    label: 'Русская раскладка',
+    label: 'Русская',
     value: 'ru',
   },
   {
