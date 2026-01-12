@@ -7,7 +7,7 @@ function LoadingLine({ progressPercent = 0 }: { progressPercent?: number }) {
   return (
     <BackgroundLine
       role="progressbar"
-      aria-valuenow={progressPercent}
+      aria-valuenow={Math.round(progressPercent)}
       aria-valuemin={0}
       aria-valuemax={100}
       aria-labelledby="progress-label"

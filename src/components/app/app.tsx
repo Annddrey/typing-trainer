@@ -15,7 +15,12 @@ function App() {
         <Route path={AppRoute.MAIN} element={<PageWrapper />}>
           <Route index element={<MainPage />} />
           <Route path={AppRoute.PROGRAM} element={<Program />} />
-          <Route path={AppRoute.EXERCISE} element={<Exercise />} />
+          <Route
+            path={AppRoute.EXERCISE}
+            element={
+              <Exercise exerciseText="j fj jjj jfj fjff j jj fj f fj jf fjff" />
+            }
+          />
         </Route>
       </Routes>
     </BrowserRouter>
