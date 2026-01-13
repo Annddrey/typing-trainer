@@ -7,7 +7,16 @@ export const SectionInner = styled.div`
   flex-direction: column;
   align-items: center;
   padding: 2.1875rem 0;
+
+  @media (min-width: ${Breakpoints.Tablet}) {
+    padding: 2.8125rem 0;
+  }
+
+  @media (min-width: ${Breakpoints.Desktop}) {
+    padding: 5rem 0;
+  }
 `;
+
 export const LoadingLineWrapper = styled.div`
   margin-bottom: 20px;
 
@@ -56,4 +65,12 @@ export const RotatingWrapper = styled.div`
 
 export const ExerciseTextWrapper = styled.div`
   width: 100%;
+`;
+
+export const KeyboardWrapper = styled.div`
+  margin-top: 1.25rem;
+
+  @media (min-width: ${Breakpoints.Desktop}) {
+    margin-top: 2.5rem;
+  }
 `;

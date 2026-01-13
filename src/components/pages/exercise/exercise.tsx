@@ -8,12 +8,14 @@ import {
   ControlOptionsList,
   ControlOptionsListItem,
   ExerciseTextWrapper,
+  KeyboardWrapper,
   LoadingLineWrapper,
   RotatingWrapper,
   SectionInner,
 } from './styled';
 import SVGButton from '@/components/ui/svg-button/svg-button';
 import { Li } from '@/components/styled';
+import Keyboard from '@/components/ui/keyboard/keyboard';
 
 interface ExerciseProps {
   exerciseText: string;
@@ -22,7 +24,6 @@ interface ExerciseProps {
 function Exercise({ exerciseText }: ExerciseProps) {
   const [completedTextState, setCompletedText] = useState('');
   const [unfulfilledTextState, setUnfulfilledText] = useState(exerciseText);
-  const [isActive, setIsActive] = useState(true);
   const textLength = completedTextState.length + unfulfilledTextState.length;
 
   const focusBlur = () => {
@@ -87,6 +88,9 @@ function Exercise({ exerciseText }: ExerciseProps) {
             unfulfilledText={unfulfilledTextState}
           />
         </ExerciseTextWrapper>
+        <KeyboardWrapper>
+          <Keyboard isColored layout="english" />
+        </KeyboardWrapper>
       </SectionInner>
     </SectionWrapper>
   );

@@ -35,16 +35,16 @@ export const theme = {
     keyHover: '#1D4ED8',
 
     finger: [
-      '#FFB3B3',
-      '#FF9999',
+      '#FFBCBC',
+      '#B3B3FF',
       '#FFDD99',
       '#C8E6C9',
       '#B3E5FC',
+      '#FFDD99',
       '#B3B3FF',
-      '#E1BEE7',
-      '#FFCCBC',
+      '#FFBCBC',
     ],
-    thumb: '#E0E0E0',
+    thumb: '#DBDBDB',
   },
 
   typography: {

@@ -35,7 +35,7 @@ function ProgramHeader() {
     <SectionWrapper>
       <SectionInner>
         <RingWrapper>
-          <RingLoading progress={0.6}>
+          <RingLoading progress={0.33}>
             <StyledPageTitle title={languages[selected].label}>
               {languages[selected].label}
             </StyledPageTitle>
