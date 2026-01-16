@@ -26,12 +26,7 @@ interface ExerciseResultProps {
   OnClickReturn: () => void;
 }
 
-function ExerciseResult({
-  speed,
-  numberErrors,
-  achievements,
-  OnClickReturn,
-}: ExerciseResultProps) {
+function ExerciseResult({ achievements, OnClickReturn }: ExerciseResultProps) {
   return (
     <StyledResult>
       <AchievementsList>

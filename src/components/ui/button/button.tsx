@@ -22,7 +22,7 @@ export function Button<C extends React.ElementType = 'button'>({
   buttonStyle = undefined,
   as,
   ...props
-}: ButtonProps<C> & (C extends typeof Link ? { to: string } : {})) {
+}: ButtonProps<C> & (C extends typeof Link ? { to: string } : object)) {
   const Component = as || 'button';
 
   return (

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import { useTypingTracker } from '@/hooks/useTypingTracker';
 import ResetButtonImg from '@/assets/reset.svg';
 import SettingsButtonImg from '@/assets/settings.svg';
@@ -26,22 +26,17 @@ interface ExerciseProps {
 
 function Exercise({ exerciseText }: ExerciseProps) {
   const [isActivePopup, setPupupState] = useState(false);
-  const { completedText, unfulfilledText, keydownHandler, reset } =
-    useTypingTracker(exerciseText, () => setPupupState(true));
+  const { completedText, unfulfilledText, reset } = useTypingTracker(
+    exerciseText,
+    useCallback(() => setPupupState(true), [])
+  );
 
-  const resetHandler = () => {
+  const resetHandler = useCallback(() => {
     reset();
     if (document.activeElement instanceof HTMLElement) {
       document.activeElement.blur();
     }
-  };
-
-  useEffect(() => {
-    document.addEventListener('keydown', keydownHandler);
-    return () => {
-      document.removeEventListener('keydown', keydownHandler);
-    };
-  }, []);
+  }, [reset]);
 
   return (
     <>

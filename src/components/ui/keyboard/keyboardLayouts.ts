@@ -47,7 +47,7 @@ const KeyboardLayouts: KeyboardLayoutsType = {
       { label: 'K', finger: 5, flex: 0 },
       { label: 'L', finger: 6, flex: 0 },
       { label: ';', finger: 7, flex: 0 },
-      { label: "'", finger: 7, flex: 0 },
+      { label: '\'', finger: 7, flex: 0 },
       { label: 'Enter', finger: 7, flex: 1 },
     ],
     [

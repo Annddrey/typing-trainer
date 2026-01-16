@@ -10,7 +10,6 @@ import {
   NavWrapper,
   UserMenu,
   UserMenuItem,
-  UserMenuLink,
   HeaderInner,
   NavButtonWrapper,
   LinkImgWrapper,

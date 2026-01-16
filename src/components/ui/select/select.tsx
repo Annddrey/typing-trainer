@@ -46,7 +46,7 @@ function Select({
       case 'Enter':
       case 'ArrowDown':
       case 'ArrowUp':
-        e.preventDefault(); // ⭐ Важно!
+        e.preventDefault();
         if (!isOpen) {
           setStateSelect(true);
           const newIndex =

@@ -27,28 +27,28 @@ export default {
         use: ['@svgr/webpack'],
       },
       {
-      test: /\.(ts|tsx)$/,
-      exclude: /node_modules/,
-      use: [
-        {
-          loader: 'babel-loader',
-          options: {
-            presets: [
-              ['@babel/preset-env', { targets: 'defaults' }],
-              ['@babel/preset-react', { runtime: 'automatic' }],
-            ],
-            plugins: [
-              ['babel-plugin-styled-components', {
-                ssr: false,
-                displayName: true,
-                preprocess: false
-              }]
-            ],
+        test: /\.(ts|tsx)$/,
+        exclude: /node_modules/,
+        use: [
+          {
+            loader: 'babel-loader',
+            options: {
+              presets: [
+                ['@babel/preset-env', { targets: 'defaults' }],
+                ['@babel/preset-react', { runtime: 'automatic' }],
+              ],
+              plugins: [
+                ['babel-plugin-styled-components', {
+                  ssr: false,
+                  displayName: true,
+                  preprocess: false
+                }]
+              ],
+            },
           },
-        },
-        'ts-loader',
-      ],
-    },
+          'ts-loader',
+        ],
+      },
       {
         test: /\.css$/,
         use: ['style-loader', 'css-loader'],

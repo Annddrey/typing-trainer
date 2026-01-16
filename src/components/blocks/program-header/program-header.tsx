@@ -29,7 +29,7 @@ const languages: SelectOption[] = [
 ];
 
 function ProgramHeader() {
-  const [selected, setSelected] = useState(1);
+  const [selected, setSelected] = useState(0);
 
   return (
     <SectionWrapper>

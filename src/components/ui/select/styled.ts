@@ -83,7 +83,7 @@ export const OptionItem = styled(Li)<{ $isSelected: boolean; $height: number }>`
     ($height * 0.45) / theme.oneRem}rem;
   color: ${({ $isSelected, theme }) =>
     $isSelected ? theme.colors.primary : '#333333'};
-  background-color: ${({ $isSelected, theme }) =>
+  background-color: ${({ $isSelected }) =>
     $isSelected ? '#f0f0f0' : 'transparent'};
   cursor: pointer;
   font-size: ${({ theme, $height }) => ($height * 0.35) / theme.oneRem}rem;
