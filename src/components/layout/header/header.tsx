@@ -15,6 +15,7 @@ import {
   NavButtonWrapper,
   LinkImgWrapper,
 } from './styled';
+import Button from '@/components/ui/button/button';
 
 function Header() {
   const [stateMenu, setStateMenu] = useState(false);
@@ -39,12 +40,12 @@ function Header() {
 
           <UserMenu $isActive={stateMenu}>
             <UserMenuItem>
-              <UserMenuLink to={'#'}>
+              <Button type="button" buttonStyle="secondary">
                 <LinkImgWrapper>
                   <LogInImg />
                 </LinkImgWrapper>
                 Вход
-              </UserMenuLink>
+              </Button>
             </UserMenuItem>
           </UserMenu>
         </HeaderInner>

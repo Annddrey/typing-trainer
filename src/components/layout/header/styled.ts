@@ -118,7 +118,9 @@ export const UserMenuItem = styled(Li)`
 `;
 
 export const UserMenuLink = styled(DefaultLink)`
-  ${({ theme }) => theme.mixsins.flexCenter}
+  display: flex;
+  justify-content: center;
+  align-items: center;
   padding: ${({ theme }) => theme.spacing.sm};
   line-height: 1;
   transition: all 0.15s ease-in-out;

@@ -5,6 +5,7 @@ import Title from '@/components/ui/title/title';
 import Button from '@/components/ui/button/button';
 import { useTheme } from 'styled-components';
 import ProgressImg from '@/assets/progress.svg?url';
+import { DefaultLink } from '@/components/styled';
 import {
   SectionInner,
   TitleWrapper,
@@ -33,7 +34,7 @@ function Progress() {
           </Description>
           <StyledImg src={ProgressImg}></StyledImg>
           <ButtonWrapper>
-            <Button isWithArrow to={'#'}>
+            <Button as={DefaultLink} isWithArrow to={'#'}>
               Пройти тест
             </Button>
           </ButtonWrapper>

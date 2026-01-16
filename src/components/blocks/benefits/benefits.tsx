@@ -1,5 +1,6 @@
 import React from 'react';
 import Title from '@/components/ui/title/title';
+import { DefaultLink } from '@/components/styled';
 import Button from '@/components/ui/button/button';
 import FeatureCard from '@/components/ui/feature-card/feature-card';
 import SectionWrapper from '@/components/layout/section-wrapper/section-wrapper';
@@ -37,7 +38,7 @@ function Benefits({ benefits }: Props) {
           </StyledUl>
 
           <ButtonWrapper>
-            <Button isWithArrow to={'/'}>
+            <Button as={DefaultLink} isWithArrow to={'/'}>
               Узнай, как
             </Button>
           </ButtonWrapper>

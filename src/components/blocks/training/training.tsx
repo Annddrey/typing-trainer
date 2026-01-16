@@ -3,6 +3,7 @@ import Title from '@/components/ui/title/title';
 import Button from '@/components/ui/button/button';
 import CardSection from '@/components/ui/card-section/card-section';
 import SectionWrapper from '@/components/layout/section-wrapper/section-wrapper';
+import { DefaultLink } from '@/components/styled';
 import {
   TitleWrapper,
   Description,
@@ -30,7 +31,7 @@ function Training() {
           </Description>
 
           <ButtonWrapper>
-            <Button isWithArrow to={AppRoute.PROGRAM}>
+            <Button as={DefaultLink} isWithArrow to={AppRoute.PROGRAM}>
               Перейти к тренажёрам
             </Button>
           </ButtonWrapper>

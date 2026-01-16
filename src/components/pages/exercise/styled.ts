@@ -56,10 +56,10 @@ export const ControlOptionsListItem = styled(Li)`
 `;
 
 export const RotatingWrapper = styled.div`
-  transition: transform 0.2s ease-out;
+  transition: transform 0.15s ease-out;
 
   &:hover {
-    transform: rotate(-180deg);
+    transform: rotate(-90deg);
   }
 `;
 

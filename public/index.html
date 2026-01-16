@@ -20,5 +20,31 @@
   <body>
     <noscript> You need to enable JavaScript to run this app. </noscript>
     <div id="root"></div>
+    <svg style="position: absolute; width: 0; height: 0">
+      <defs>
+        <filter id="inner-shadow">
+          <feGaussianBlur in="SourceAlpha" stdDeviation="4" result="blur" />
+          <feOffset dx="0" dy="0" result="offsetblur" />
+          <feComposite
+            operator="out"
+            in="SourceGraphic"
+            in2="offsetblur"
+            result="inverse"
+          />
+          <feFlood
+            flood-color="black"
+            flood-opacity="0.5"
+            result="shadowColor"
+          />
+          <feComposite
+            operator="in"
+            in="shadowColor"
+            in2="inverse"
+            result="shadow"
+          />
+          <feComposite operator="over" in="shadow" in2="SourceGraphic" />
+        </filter>
+      </defs>
+    </svg>
   </body>
 </html>
