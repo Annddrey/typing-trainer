@@ -45,11 +45,9 @@ export const ControlOptionsList = styled(Ul)`
 
 export const ControlOptionsListItem = styled(Li)`
   width: 1.5rem;
-
   @media (min-width: ${Breakpoints.Tablet}) {
     width: 1.75rem;
   }
-
   @media (min-width: ${Breakpoints.Desktop}) {
     width: 2.75rem;
   }
@@ -57,7 +55,6 @@ export const ControlOptionsListItem = styled(Li)`
 
 export const RotatingWrapper = styled.div`
   transition: transform 0.15s ease-out;
-
   &:hover {
     transform: rotate(-90deg);
   }

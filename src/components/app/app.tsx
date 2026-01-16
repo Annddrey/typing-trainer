@@ -17,9 +17,7 @@ function App() {
           <Route path={AppRoute.PROGRAM} element={<Program />} />
           <Route
             path={AppRoute.EXERCISE}
-            element={
-              <Exercise exerciseText="aaaandrey mesch andrey mesch andrey mesch" />
-            }
+            element={<Exercise exerciseText="ffff ffff ffff" />}
           />
         </Route>
       </Routes>

@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { useTypingTracker } from '@/hooks/useTypingTracker';
 import ResetButtonImg from '@/assets/reset.svg';
 import SettingsButtonImg from '@/assets/settings.svg';
 import ExerciseResult from '@/components/blocks/exercise-result/exercise-result';
@@ -25,50 +26,15 @@ interface ExerciseProps {
 
 function Exercise({ exerciseText }: ExerciseProps) {
   const [isActivePopup, setPupupState] = useState(false);
-  const [completedTextState, setCompletedText] = useState('');
-  const [unfulfilledTextState, setUnfulfilledText] = useState(exerciseText);
-  const textLength = completedTextState.length + unfulfilledTextState.length;
+  const { completedText, unfulfilledText, keydownHandler, reset } =
+    useTypingTracker(exerciseText, () => setPupupState(true));
 
-  const statesRef = useRef({
-    completedTextState,
-    unfulfilledTextState,
-  });
-
-  const focusBlur = () => {
+  const resetHandler = () => {
+    reset();
     if (document.activeElement instanceof HTMLElement) {
       document.activeElement.blur();
     }
   };
-
-  const resetHandler = () => {
-    setCompletedText('');
-    setUnfulfilledText(exerciseText);
-    focusBlur();
-  };
-
-  const keydownHandler = (evt: KeyboardEvent) => {
-    if (evt.ctrlKey || evt.altKey || evt.metaKey) return;
-
-    const current = statesRef.current;
-
-    const pressedKey = evt.key;
-    if (pressedKey === current.unfulfilledTextState[0]) {
-      const updatedCompletedText =
-        current.completedTextState + current.unfulfilledTextState[0];
-      const updatedUnfulfilledText = current.unfulfilledTextState.slice(1);
-
-      setCompletedText(updatedCompletedText);
-      setUnfulfilledText(updatedUnfulfilledText);
-      if (updatedUnfulfilledText === '') setPupupState(true);
-    }
-  };
-
-  useEffect(() => {
-    statesRef.current = {
-      completedTextState,
-      unfulfilledTextState,
-    };
-  });
 
   useEffect(() => {
     document.addEventListener('keydown', keydownHandler);
@@ -83,7 +49,9 @@ function Exercise({ exerciseText }: ExerciseProps) {
         <SectionInner>
           <LoadingLineWrapper>
             <LoadingLine
-              progressPercent={(completedTextState.length * 100) / textLength}
+              progressPercent={
+                (completedText.length * 100) / exerciseText.length
+              }
             />
           </LoadingLineWrapper>
 
@@ -110,8 +78,8 @@ function Exercise({ exerciseText }: ExerciseProps) {
 
           <ExerciseTextWrapper>
             <ExerciseText
-              completedText={completedTextState}
-              unfulfilledText={unfulfilledTextState}
+              completedText={completedText}
+              unfulfilledText={unfulfilledText}
             />
           </ExerciseTextWrapper>
 
