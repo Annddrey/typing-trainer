@@ -16,37 +16,42 @@ import {
 import Button from '@/components/ui/button/button';
 
 interface ExerciseResultProps {
-  speed: number;
-  numberErrors: number;
-  achievements: {
-    one: boolean;
-    two: boolean;
-    three: boolean;
-  };
+  cpm: number | null;
+  numErrors: number;
+  numErrrorsForAchieving: number;
+  speedForAchieving: number;
   OnClickReturn: () => void;
 }
 
-function ExerciseResult({ achievements, OnClickReturn }: ExerciseResultProps) {
+function ExerciseResult({
+  cpm,
+  numErrors,
+  numErrrorsForAchieving,
+  speedForAchieving,
+  OnClickReturn,
+}: ExerciseResultProps) {
   return (
     <StyledResult>
       <AchievementsList>
-        <AchievementsListItem $isDone={achievements.one}>
+        <AchievementsListItem $isDone={numErrors <= numErrrorsForAchieving}>
           <Achievement>
             <StartImg aria-hidden="true" focusable="false" />
 
-            <AchievementText>3 ошибки</AchievementText>
+            <AchievementText>{numErrrorsForAchieving} ошибки</AchievementText>
           </Achievement>
         </AchievementsListItem>
-        <AchievementsListItem $isDone={achievements.two}>
+        <AchievementsListItem $isDone={numErrors === 0}>
           <Achievement>
             <ThreeStartsImg aria-hidden="true" focusable="false" />
             <AchievementText>без ошибок</AchievementText>
           </Achievement>
         </AchievementsListItem>
-        <AchievementsListItem $isDone={achievements.three}>
+        <AchievementsListItem
+          $isDone={cpm !== null && cpm >= speedForAchieving}
+        >
           <Achievement>
             <LightningImg aria-hidden="true" focusable="false" />
-            <AchievementText>100 с/м</AchievementText>
+            <AchievementText>{speedForAchieving} с/м</AchievementText>
           </Achievement>
         </AchievementsListItem>
       </AchievementsList>
@@ -55,13 +60,13 @@ function ExerciseResult({ achievements, OnClickReturn }: ExerciseResultProps) {
         <Li>
           <ResultText>
             <span>Ошибок</span>
-            <span>2</span>
+            <span>{numErrors}</span>
           </ResultText>
         </Li>
         <Li>
           <ResultText>
             <span>Скорость</span>
-            <span>89с/м</span>
+            <span>{cpm !== null ? cpm : ''}с/м</span>
           </ResultText>
         </Li>
       </ResultList>

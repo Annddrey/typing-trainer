@@ -26,7 +26,7 @@ interface ExerciseProps {
 
 function Exercise({ exerciseText }: ExerciseProps) {
   const [isActivePopup, setPupupState] = useState(false);
-  const { completedText, unfulfilledText, reset, isPressedKey } =
+  const { completedText, unfulfilledText, reset, isPressedKey, cpm } =
     useTypingTracker(
       exerciseText,
       useCallback(() => setPupupState(true), [])
@@ -89,9 +89,10 @@ function Exercise({ exerciseText }: ExerciseProps) {
       <Popup isActive={isActivePopup} onClickClose={() => setPupupState(false)}>
         <VisuallyHiddenText as={'h2'}>Результат</VisuallyHiddenText>
         <ExerciseResult
-          achievements={{ one: true, two: false, three: false }}
-          speed={89}
-          numberErrors={2}
+          cpm={cpm}
+          numErrors={0}
+          numErrrorsForAchieving={2}
+          speedForAchieving={220}
           OnClickReturn={() => {
             resetHandler();
             setPupupState(false);
