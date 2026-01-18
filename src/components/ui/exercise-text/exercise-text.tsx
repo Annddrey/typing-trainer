@@ -10,15 +10,20 @@ import {
 interface ExerciseTextProps {
   completedText: string;
   unfulfilledText: string;
+  isTextInput: boolean;
 }
 
-function ExerciseText({ completedText, unfulfilledText }: ExerciseTextProps) {
+function ExerciseText({
+  completedText,
+  unfulfilledText,
+  isTextInput,
+}: ExerciseTextProps) {
   return (
     <StyledExerciseText>
       <Text>
         <CompletedText>
           {completedText}
-          <TextCursor />
+          <TextCursor $isBlink={!isTextInput} />
         </CompletedText>
 
         <UnfulfilledText>{unfulfilledText}</UnfulfilledText>

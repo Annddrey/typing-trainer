@@ -1,6 +1,8 @@
+import styled, { keyframes } from 'styled-components';
 import { P } from '@/components/styled';
 import { Breakpoints } from '@/consts';
-import styled from 'styled-components';
+
+export const blink = keyframes``;
 
 export const StyledExerciseText = styled.div`
   padding: 0.1875rem 0.625rem;
@@ -25,16 +27,20 @@ export const Text = styled(P)`
   font-size: 0.875rem;
   line-height: 1.5rem;
   font-weight: 700;
-  letter-spacing: 5%;
-  word-spacing: 15%;
+  letter-spacing: 0.05rem;
+  word-spacing: 0.1rem;
   color: ${({ theme }) => theme.colors.textPrimary};
 
   @media (min-width: ${Breakpoints.Tablet}) {
     font-size: 1.25rem;
     line-height: 1.5;
+    letter-spacing: 0.1rem;
+    word-spacing: 0.12rem;
   }
   @media (min-width: ${Breakpoints.Desktop}) {
     font-size: 2.25rem;
+    letter-spacing: 0.15rem;
+    word-spacing: 0.15rem;
   }
 `;
 
@@ -45,21 +51,23 @@ export const CompletedText = styled.span`
 
 export const UnfulfilledText = styled.span``;
 
-export const TextCursor = styled.span`
+export const TextCursor = styled.span<{ $isBlink: boolean }>`
   position: absolute;
   left: 100%;
   top: 50%;
-  transform: translateY(-50%);
+  transform: translate(-60%, -60%);
   width: 0.0625rem;
-  height: 1.25rem;
+  height: 1rem;
   border-radius: 0.3125rem;
   background-color: #000000;
+  ${({ $isBlink }) => $isBlink && 'animation: blink 1s step-end infinite;'}
 
   @media (min-width: ${Breakpoints.Tablet}) {
-    height: 1.75rem;
-    width: 0.125rem;
+    height: 1.25rem;
+    width: 0.075rem;
   }
   @media (min-width: ${Breakpoints.Desktop}) {
-    height: 3.125rem;
+    height: 2.25rem;
+    width: 0.1rem;
   }
 `;

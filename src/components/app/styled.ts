@@ -3,7 +3,9 @@ import { createGlobalStyle } from 'styled-components';
 export const GlobalStyle = createGlobalStyle`
 html {
   font-size: ${({ theme }) => theme.oneRem}px;
+   overflow-y: scroll;
 }
+
 html, body, #root {
   height: 100%;
   margin: 0;
@@ -24,5 +26,14 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+}
+
+@keyframes blink {
+  from, to {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
 }
 `;

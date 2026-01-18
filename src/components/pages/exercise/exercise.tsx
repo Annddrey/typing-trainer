@@ -26,10 +26,11 @@ interface ExerciseProps {
 
 function Exercise({ exerciseText }: ExerciseProps) {
   const [isActivePopup, setPupupState] = useState(false);
-  const { completedText, unfulfilledText, reset } = useTypingTracker(
-    exerciseText,
-    useCallback(() => setPupupState(true), [])
-  );
+  const { completedText, unfulfilledText, reset, isPressedKey } =
+    useTypingTracker(
+      exerciseText,
+      useCallback(() => setPupupState(true), [])
+    );
 
   const resetHandler = useCallback(() => {
     reset();
@@ -75,6 +76,7 @@ function Exercise({ exerciseText }: ExerciseProps) {
             <ExerciseText
               completedText={completedText}
               unfulfilledText={unfulfilledText}
+              isTextInput={isPressedKey}
             />
           </ExerciseTextWrapper>
 

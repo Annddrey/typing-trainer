@@ -18,7 +18,7 @@ interface SelectProps {
   options: SelectOption[];
   selectedOptionIndex?: number;
   height: number;
-  onSelected: (index: number) => void;
+  onSelected: (_index: number) => void;
   disabled?: boolean;
 }
 

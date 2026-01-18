@@ -11,7 +11,7 @@ export const StyledArticle = styled.article`
 
   @media (min-width: ${Breakpoints.Tablet}) {
     align-items: start;
-    padding: ${({ theme }) => theme.spacing.smd};
+    padding: 2.25rem;
     border-radius: 1.5rem;
     border: none;
     background-color: ${({ theme }) => theme.colors.surface};
@@ -19,23 +19,25 @@ export const StyledArticle = styled.article`
   }
 
   @media (min-width: ${Breakpoints.Desktop}) {
-    padding: ${({ theme }) => theme.spacing.xl};
+    padding: 3.125rem;
     border-radius: 2.5rem;
   }
 `;
 
 export const StyledImg = styled.img`
-  margin-bottom: ${({ theme }) => theme.spacing.xsm};
+  margin-bottom: 0.625rem;
   width: 2.8125rem;
   height: auto;
   font-size: 0.5rem;
 
   @media (min-width: ${Breakpoints.Tablet}) {
+    margin-bottom: 1rem;
     width: 3.4375rem;
   }
+
   @media (min-width: ${Breakpoints.Desktop}) {
     width: 4rem;
-    margin-bottom: ${({ theme }) => theme.spacing.md};
+    margin-bottom: 1.375rem;
   }
 `;
 
@@ -46,15 +48,18 @@ export const TitleWrapper = styled.div`
 `;
 
 export const Description = styled(P)`
-  margin-top: ${({ theme }) => theme.spacing.xsm};
+  margin-top: 0.625rem;
   text-align: center;
+  line-height: 1.21;
 
   @media (min-width: ${Breakpoints.Tablet}) {
+    margin-top: 1rem;
     text-align: start;
   }
 
   @media (min-width: ${Breakpoints.Desktop}) {
-    font-size: ${({ theme }) => theme.typography.fontSizes.md};
+    font-size: 1.375rem;
     text-align: start;
+    margin-top: 1.375rem;
   }
 `;
