@@ -1,5 +1,5 @@
-import React, { useCallback, useState } from 'react';
-import { useTypingTracker } from '@/hooks/useTypingTracker';
+import React, { useCallback, useRef } from 'react';
+import { useTypingTracker } from '@/hooks/typing-tracker';
 import ResetButtonImg from '@/assets/reset.svg';
 import SettingsButtonImg from '@/assets/settings.svg';
 import ExerciseResult from '@/components/blocks/exercise-result/exercise-result';
@@ -19,18 +19,31 @@ import {
   RotatingWrapper,
   SectionInner,
 } from './styled';
+import { usePopupManagement } from '@/hooks/popup-management';
 
 interface ExerciseProps {
   exerciseText: string;
 }
 
 function Exercise({ exerciseText }: ExerciseProps) {
-  const [isActivePopup, setPupupState] = useState(false);
-  const { completedText, unfulfilledText, reset, isPressedKey, cpm } =
-    useTypingTracker(
-      exerciseText,
-      useCallback(() => setPupupState(true), [])
-    );
+  const resultsPopupRef = useRef<HTMLDialogElement>(null);
+  const { isActivePopup, setPupupState } = usePopupManagement(
+    resultsPopupRef.current
+  );
+
+  const {
+    completedText,
+    unfulfilledText,
+    numberErrors,
+    isPressedKey,
+    cpm,
+    reset,
+  } = useTypingTracker(
+    exerciseText,
+    useCallback(() => {
+      setPupupState(true);
+    }, [setPupupState])
+  );
 
   const resetHandler = useCallback(() => {
     reset();
@@ -43,6 +56,9 @@ function Exercise({ exerciseText }: ExerciseProps) {
     <>
       <SectionWrapper>
         <SectionInner>
+          <VisuallyHiddenText as={'h1'}>
+            Упражнение слепой печати
+          </VisuallyHiddenText>
           <LoadingLineWrapper>
             <LoadingLine
               progressPercent={
@@ -86,11 +102,17 @@ function Exercise({ exerciseText }: ExerciseProps) {
         </SectionInner>
       </SectionWrapper>
 
-      <Popup isActive={isActivePopup} onClickClose={() => setPupupState(false)}>
-        <VisuallyHiddenText as={'h2'}>Результат</VisuallyHiddenText>
+      <Popup
+        isActive={isActivePopup}
+        ariaLabelledby="results-title"
+        ref={resultsPopupRef}
+      >
+        <VisuallyHiddenText id="results-title" as={'h2'}>
+          Результаты
+        </VisuallyHiddenText>
         <ExerciseResult
           cpm={cpm}
-          numErrors={0}
+          numErrors={numberErrors}
           numErrrorsForAchieving={2}
           speedForAchieving={220}
           OnClickReturn={() => {

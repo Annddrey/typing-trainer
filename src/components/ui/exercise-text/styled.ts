@@ -49,7 +49,14 @@ export const CompletedText = styled.span`
   color: ${({ theme }) => theme.colors.textMuted};
 `;
 
-export const UnfulfilledText = styled.span``;
+export const UnfulfilledText = styled.span`
+  position: relative;
+  &::first-letter {
+    color: #ffffff;
+  }
+`;
+
+export const ErrorIndicator = styled.span``;
 
 export const TextCursor = styled.span<{ $isBlink: boolean }>`
   position: absolute;

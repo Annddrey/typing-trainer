@@ -1,16 +1,32 @@
 import { Breakpoints } from '@/consts';
 import styled from 'styled-components';
 
-export const PopupBackground = styled.div<{ $isActive: boolean }>`
-  position: absolute;
-  display: ${({ $isActive }) => ($isActive ? 'flex' : 'none')};
-  justify-content: center;
-  align-items: center;
-  top: 0;
-  width: 100%;
-  height: 100%;
-  background-color: #00000099;
-  z-index: 3;
+export const PopupBackground = styled.dialog`
+  border: none;
+  padding: 0;
+  background: transparent;
+  max-width: 90%;
+  max-height: 90%;
+
+  &[open] {
+    animation: dialogShow 0.2s ease-in-out;
+  }
+
+  @keyframes dialogShow {
+    from {
+      opacity: 0;
+      transform: scale(0.5) translateY(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+
+  &::backdrop {
+    background-color: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(4px);
+  }
 `;
 
 export const StyledPopup = styled.div`

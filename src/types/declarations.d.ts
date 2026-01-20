@@ -8,3 +8,8 @@ declare module '*.svg?url' {
   const content: string;
   export default content;
 }
+
+interface FocusOptions {
+  preventScroll?: boolean;
+  focusVisible?: boolean;
+}

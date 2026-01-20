@@ -5,7 +5,9 @@ import {
   TextCursor,
   Text,
   UnfulfilledText,
+  ErrorIndicator,
 } from './styled';
+import { VisuallyHiddenText } from '@/components/styled';
 
 interface ExerciseTextProps {
   completedText: string;
@@ -23,6 +25,9 @@ function ExerciseText({
       <Text>
         <CompletedText>
           {completedText}
+          <ErrorIndicator>
+            <VisuallyHiddenText>Error</VisuallyHiddenText>
+          </ErrorIndicator>
           <TextCursor $isBlink={!isTextInput} />
         </CompletedText>
 

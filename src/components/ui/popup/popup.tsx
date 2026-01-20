@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { forwardRef } from 'react';
 import CloseImg from '@/assets/close.svg';
 import SVGButton from '@/components/ui/svg-button/svg-button';
 import { CloseButtonWrapper, PopupBackground, StyledPopup } from './styled';
@@ -6,25 +6,39 @@ import { CloseButtonWrapper, PopupBackground, StyledPopup } from './styled';
 interface PopupProps {
   children: React.ReactNode;
   isActive: boolean;
-  onClickClose: () => void;
+  ariaLabelledby: string;
+  closeButtonRef?: React.RefObject<HTMLButtonElement | null>;
+  onClickClose?: () => void;
 }
 
-function Popup({ children, isActive, onClickClose }: PopupProps) {
+const Popup = forwardRef(function Popup(
+  {
+    children,
+    isActive,
+    ariaLabelledby,
+    closeButtonRef,
+    onClickClose,
+  }: PopupProps,
+  ref: React.Ref<HTMLDialogElement>
+) {
   return (
-    <PopupBackground $isActive={isActive} role="dialog" aria-modal={isActive}>
+    <PopupBackground aria-labelledby={ariaLabelledby} ref={ref}>
       <StyledPopup>
         <CloseButtonWrapper>
-          <SVGButton
-            icon={CloseImg}
-            ariaLabel="закрыть"
-            onClick={onClickClose}
-            disabled={!isActive}
-          />
+          {onClickClose && (
+            <SVGButton
+              ref={closeButtonRef}
+              icon={CloseImg}
+              ariaLabel="закрыть"
+              onClick={onClickClose}
+              disabled={!isActive}
+            />
+          )}
         </CloseButtonWrapper>
         {children}
       </StyledPopup>
     </PopupBackground>
   );
-}
+});
 
 export default Popup;

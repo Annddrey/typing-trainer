@@ -5,6 +5,7 @@ type onComplete = () => void;
 export const useTypingTracker = (text: string, onComplete: onComplete) => {
   const [unfulfilledText, setUnfulfilledText] = useState(text);
   const [completedText, setCompletedText] = useState('');
+  const [numberErrors, setNumberErrors] = useState(0);
   const [isPressedKey, setIsPressedKey] = useState(false);
   const [cpm, setCpm] = useState<number | null>(null);
   const [start, setStart] = useState(0);
@@ -13,6 +14,7 @@ export const useTypingTracker = (text: string, onComplete: onComplete) => {
   const statesRef = useRef({
     completedText,
     unfulfilledText,
+    numberErrors,
     isPressedKey,
     cpm,
     start,
@@ -22,6 +24,7 @@ export const useTypingTracker = (text: string, onComplete: onComplete) => {
     statesRef.current = {
       completedText,
       unfulfilledText,
+      numberErrors,
       isPressedKey,
       cpm,
       start,
@@ -31,6 +34,10 @@ export const useTypingTracker = (text: string, onComplete: onComplete) => {
   const keydownHandler = useCallback(
     (evt: KeyboardEvent) => {
       if (evt.ctrlKey || evt.altKey || evt.metaKey) return;
+
+      if (evt.key.length !== 1) return;
+
+      if (!/[a-zA-Z\s]/.test(evt.key)) return;
 
       const current = statesRef.current;
       const pressedKey = evt.key;
@@ -62,6 +69,11 @@ export const useTypingTracker = (text: string, onComplete: onComplete) => {
           setCpm(newCpm);
           onComplete();
         }
+      } else if (
+        current.unfulfilledText !== '' &&
+        current.completedText !== ''
+      ) {
+        setNumberErrors(current.numberErrors + 1);
       }
     },
     [onComplete]
@@ -70,6 +82,7 @@ export const useTypingTracker = (text: string, onComplete: onComplete) => {
   const reset = useCallback(() => {
     setCompletedText('');
     setUnfulfilledText(text);
+    setNumberErrors(0);
     setCpm(null);
   }, [text]);
 
@@ -83,7 +96,7 @@ export const useTypingTracker = (text: string, onComplete: onComplete) => {
   return {
     completedText,
     unfulfilledText,
-    keydownHandler,
+    numberErrors,
     reset,
     isPressedKey,
     cpm,
