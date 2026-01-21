@@ -5,9 +5,9 @@ import {
   TextCursor,
   Text,
   UnfulfilledText,
-  ErrorIndicator,
+  UnfulfilledFirstSymbol,
+  ErrorHighlight,
 } from './styled';
-import { VisuallyHiddenText } from '@/components/styled';
 
 interface ExerciseTextProps {
   completedText: string;
@@ -20,18 +20,21 @@ function ExerciseText({
   unfulfilledText,
   isTextInput,
 }: ExerciseTextProps) {
+  const unfulfilledFirstSymbol = unfulfilledText[0];
+  const remainingText = unfulfilledText.slice(1);
+
   return (
     <StyledExerciseText>
       <Text>
         <CompletedText>
           {completedText}
-          <ErrorIndicator>
-            <VisuallyHiddenText>Error</VisuallyHiddenText>
-          </ErrorIndicator>
           <TextCursor $isBlink={!isTextInput} />
         </CompletedText>
-
-        <UnfulfilledText>{unfulfilledText}</UnfulfilledText>
+        <UnfulfilledFirstSymbol>
+          {unfulfilledFirstSymbol}
+          <ErrorHighlight></ErrorHighlight>
+        </UnfulfilledFirstSymbol>
+        <UnfulfilledText>{remainingText}</UnfulfilledText>
       </Text>
     </StyledExerciseText>
   );

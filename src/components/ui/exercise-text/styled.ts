@@ -1,6 +1,7 @@
 import styled, { keyframes } from 'styled-components';
 import { P } from '@/components/styled';
 import { Breakpoints } from '@/consts';
+import { motion } from 'motion/react';
 
 export const blink = keyframes``;
 
@@ -49,14 +50,28 @@ export const CompletedText = styled.span`
   color: ${({ theme }) => theme.colors.textMuted};
 `;
 
+export const UnfulfilledFirstSymbol = styled(motion.span)`
+  position: relative;
+  color: #ffffff;
+  z-index: 0;
+`;
+
+export const ErrorHighlight = styled(motion.span)`
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: ${({ theme }) => theme.colors.error}; // Цвет из темы
+  z-index: -1; // Отправляем фон назад
+`;
+
 export const UnfulfilledText = styled.span`
   position: relative;
   &::first-letter {
     color: #ffffff;
   }
 `;
-
-export const ErrorIndicator = styled.span``;
 
 export const TextCursor = styled.span<{ $isBlink: boolean }>`
   position: absolute;
