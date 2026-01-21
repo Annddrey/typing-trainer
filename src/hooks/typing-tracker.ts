@@ -1,8 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-type onComplete = () => void;
+type Handlers = () => void;
 
-export const useTypingTracker = (text: string, onComplete: onComplete) => {
+export const useTypingTracker = (
+  text: string,
+  errorHandler: Handlers,
+  onComplete: Handlers
+) => {
   const [unfulfilledText, setUnfulfilledText] = useState(text);
   const [completedText, setCompletedText] = useState('');
   const [numberErrors, setNumberErrors] = useState(0);
@@ -74,9 +78,12 @@ export const useTypingTracker = (text: string, onComplete: onComplete) => {
         current.completedText !== ''
       ) {
         setNumberErrors(current.numberErrors + 1);
+        errorHandler();
+      } else {
+        errorHandler();
       }
     },
-    [onComplete]
+    [onComplete, errorHandler]
   );
 
   const reset = useCallback(() => {

@@ -4,7 +4,9 @@ import ResetButtonImg from '@/assets/reset.svg';
 import SettingsButtonImg from '@/assets/settings.svg';
 import ExerciseResult from '@/components/blocks/exercise-result/exercise-result';
 import SectionWrapper from '@/components/layout/section-wrapper/section-wrapper';
-import ExerciseText from '@/components/ui/exercise-text/exercise-text';
+import ExerciseText, {
+  ExerciseTextRef,
+} from '@/components/ui/exercise-text/exercise-text';
 import LoadingLine from '@/components/ui/loading-line/loading-line';
 import SVGButton from '@/components/ui/svg-button/svg-button';
 import { VisuallyHiddenText } from '@/components/styled';
@@ -26,10 +28,15 @@ interface ExerciseProps {
 }
 
 function Exercise({ exerciseText }: ExerciseProps) {
+  const errorAnimControls = useRef<ExerciseTextRef>(null);
   const resultsPopupRef = useRef<HTMLDialogElement>(null);
   const { isActivePopup, setPupupState } = usePopupManagement(
     resultsPopupRef.current
   );
+
+  const errorHandler = useCallback(() => {
+    errorAnimControls.current?.triggerErrorAnimation();
+  }, []);
 
   const {
     completedText,
@@ -40,6 +47,7 @@ function Exercise({ exerciseText }: ExerciseProps) {
     reset,
   } = useTypingTracker(
     exerciseText,
+    errorHandler,
     useCallback(() => {
       setPupupState(true);
     }, [setPupupState])
@@ -90,6 +98,7 @@ function Exercise({ exerciseText }: ExerciseProps) {
 
           <ExerciseTextWrapper>
             <ExerciseText
+              ref={errorAnimControls}
               completedText={completedText}
               unfulfilledText={unfulfilledText}
               isTextInput={isPressedKey}

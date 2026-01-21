@@ -52,26 +52,23 @@ export const CompletedText = styled.span`
 
 export const UnfulfilledFirstSymbol = styled(motion.span)`
   position: relative;
-  color: #ffffff;
   z-index: 0;
 `;
 
 export const ErrorHighlight = styled(motion.span)`
+  display: none;
   position: absolute;
   top: 0;
   left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: ${({ theme }) => theme.colors.error}; // Цвет из темы
-  z-index: -1; // Отправляем фон назад
+  right: 0;
+  bottom: 0;
+  margin-left: -10%;
+  border-radius: 0.15rem;
+  background-color: ${({ theme }) => theme.colors.error};
+  z-index: -1;
 `;
 
-export const UnfulfilledText = styled.span`
-  position: relative;
-  &::first-letter {
-    color: #ffffff;
-  }
-`;
+export const UnfulfilledText = styled.span``;
 
 export const TextCursor = styled.span<{ $isBlink: boolean }>`
   position: absolute;
