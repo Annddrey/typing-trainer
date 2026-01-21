@@ -1,5 +1,6 @@
 import React, { useCallback, useRef } from 'react';
 import { useTypingTracker } from '@/hooks/typing-tracker';
+import { usePopupManagement } from '@/hooks/popup-management';
 import ResetButtonImg from '@/assets/reset.svg';
 import SettingsButtonImg from '@/assets/settings.svg';
 import ExerciseResult from '@/components/blocks/exercise-result/exercise-result';
@@ -21,7 +22,6 @@ import {
   RotatingWrapper,
   SectionInner,
 } from './styled';
-import { usePopupManagement } from '@/hooks/popup-management';
 
 interface ExerciseProps {
   exerciseText: string;
@@ -30,7 +30,7 @@ interface ExerciseProps {
 function Exercise({ exerciseText }: ExerciseProps) {
   const errorAnimControls = useRef<ExerciseTextRef>(null);
   const resultsPopupRef = useRef<HTMLDialogElement>(null);
-  const { isActivePopup, setPupupState } = usePopupManagement(
+  const { isActivePopup, setPopupState } = usePopupManagement(
     resultsPopupRef.current
   );
 
@@ -38,20 +38,18 @@ function Exercise({ exerciseText }: ExerciseProps) {
     errorAnimControls.current?.triggerErrorAnimation();
   }, []);
 
+  const onComplete = useCallback(() => {
+    setPopupState(true);
+  }, [setPopupState]);
+
   const {
     completedText,
     unfulfilledText,
-    numberErrors,
+    errorCount,
     isPressedKey,
     cpm,
     reset,
-  } = useTypingTracker(
-    exerciseText,
-    errorHandler,
-    useCallback(() => {
-      setPupupState(true);
-    }, [setPupupState])
-  );
+  } = useTypingTracker(exerciseText, errorHandler, onComplete);
 
   const resetHandler = useCallback(() => {
     reset();
@@ -121,12 +119,12 @@ function Exercise({ exerciseText }: ExerciseProps) {
         </VisuallyHiddenText>
         <ExerciseResult
           cpm={cpm}
-          numErrors={numberErrors}
-          numErrrorsForAchieving={2}
+          numErrors={errorCount}
+          errorCountForAchieving={2}
           speedForAchieving={220}
           OnClickReturn={() => {
             resetHandler();
-            setPupupState(false);
+            setPopupState(false);
           }}
         />
       </Popup>

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
 export const usePopupManagement = (resultPopup: HTMLDialogElement | null) => {
-  const [isActivePopup, setPupupState] = useState(false);
+  const [isActivePopup, setPopupState] = useState(false);
 
   useEffect(() => {
     if (isActivePopup) {
@@ -11,5 +11,5 @@ export const usePopupManagement = (resultPopup: HTMLDialogElement | null) => {
     }
   }, [isActivePopup, resultPopup]);
 
-  return { isActivePopup, setPupupState };
+  return { isActivePopup, setPopupState };
 };

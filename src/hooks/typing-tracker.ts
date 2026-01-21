@@ -1,15 +1,16 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-type Handlers = () => void;
+type ErrorHandler = () => void;
+type CompleteHandler = () => void;
 
 export const useTypingTracker = (
   text: string,
-  errorHandler: Handlers,
-  onComplete: Handlers
+  errorHandler: ErrorHandler,
+  onComplete: CompleteHandler
 ) => {
   const [unfulfilledText, setUnfulfilledText] = useState(text);
   const [completedText, setCompletedText] = useState('');
-  const [numberErrors, setNumberErrors] = useState(0);
+  const [errorCount, setNumberErrors] = useState(0);
   const [isPressedKey, setIsPressedKey] = useState(false);
   const [cpm, setCpm] = useState<number | null>(null);
   const [start, setStart] = useState(0);
@@ -18,7 +19,7 @@ export const useTypingTracker = (
   const statesRef = useRef({
     completedText,
     unfulfilledText,
-    numberErrors,
+    numberErrors: errorCount,
     isPressedKey,
     cpm,
     start,
@@ -28,12 +29,20 @@ export const useTypingTracker = (
     statesRef.current = {
       completedText,
       unfulfilledText,
-      numberErrors,
+      numberErrors: errorCount,
       isPressedKey,
       cpm,
       start,
     };
   });
+
+  useEffect(() => {
+    return () => {
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+      }
+    };
+  }, []);
 
   const keydownHandler = useCallback(
     (evt: KeyboardEvent) => {
@@ -103,7 +112,7 @@ export const useTypingTracker = (
   return {
     completedText,
     unfulfilledText,
-    numberErrors,
+    errorCount,
     reset,
     isPressedKey,
     cpm,

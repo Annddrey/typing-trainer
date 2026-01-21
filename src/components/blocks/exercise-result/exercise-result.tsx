@@ -18,7 +18,7 @@ import Button from '@/components/ui/button/button';
 interface ExerciseResultProps {
   cpm: number | null;
   numErrors: number;
-  numErrrorsForAchieving: number;
+  errorCountForAchieving: number;
   speedForAchieving: number;
   OnClickReturn: () => void;
 }
@@ -26,18 +26,18 @@ interface ExerciseResultProps {
 function ExerciseResult({
   cpm,
   numErrors,
-  numErrrorsForAchieving,
+  errorCountForAchieving,
   speedForAchieving,
   OnClickReturn,
 }: ExerciseResultProps) {
   return (
     <StyledResult>
       <AchievementsList>
-        <AchievementsListItem $isDone={numErrors <= numErrrorsForAchieving}>
+        <AchievementsListItem $isDone={numErrors <= errorCountForAchieving}>
           <Achievement>
             <StartImg aria-hidden="true" focusable="false" />
 
-            <AchievementText>{numErrrorsForAchieving} ошибки</AchievementText>
+            <AchievementText>{errorCountForAchieving} ошибки</AchievementText>
           </Achievement>
         </AchievementsListItem>
         <AchievementsListItem $isDone={numErrors === 0}>
