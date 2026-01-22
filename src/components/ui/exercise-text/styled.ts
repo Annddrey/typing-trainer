@@ -1,9 +1,7 @@
-import styled, { keyframes } from 'styled-components';
+import styled from 'styled-components';
 import { P } from '@/components/styled';
 import { Breakpoints } from '@/consts';
 import { motion } from 'motion/react';
-
-export const blink = keyframes``;
 
 export const StyledExerciseText = styled.div`
   padding: 0.1875rem 0.625rem;
@@ -25,7 +23,7 @@ export const Text = styled(P)`
   width: 100%;
   margin: auto 0;
   text-align: center;
-  font-size: 0.875rem;
+  font-size: 0.75rem;
   line-height: 1.5rem;
   font-weight: 700;
   letter-spacing: 0.05rem;
@@ -33,13 +31,13 @@ export const Text = styled(P)`
   color: ${({ theme }) => theme.colors.textPrimary};
 
   @media (min-width: ${Breakpoints.Tablet}) {
-    font-size: 1.25rem;
+    font-size: 1rem;
     line-height: 1.5;
     letter-spacing: 0.1rem;
     word-spacing: 0.12rem;
   }
   @media (min-width: ${Breakpoints.Desktop}) {
-    font-size: 2.25rem;
+    font-size: 1.5rem;
     letter-spacing: 0.15rem;
     word-spacing: 0.15rem;
   }
@@ -63,7 +61,7 @@ export const ErrorHighlight = styled(motion.span)`
   right: 0;
   bottom: 0;
   margin-left: -10%;
-  border-radius: 0.15rem;
+  border-radius: 0.25rem;
   background-color: ${({ theme }) => theme.colors.error};
   z-index: -1;
 `;

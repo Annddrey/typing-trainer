@@ -104,7 +104,11 @@ function Exercise({ exerciseText }: ExerciseProps) {
           </ExerciseTextWrapper>
 
           <KeyboardWrapper>
-            <Keyboard isColored={false} layout="english" />
+            <Keyboard
+              desiredKey={unfulfilledText[0]}
+              isColored={false}
+              layout="english"
+            />
           </KeyboardWrapper>
         </SectionInner>
       </SectionWrapper>

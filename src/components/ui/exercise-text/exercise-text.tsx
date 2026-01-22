@@ -34,13 +34,13 @@ const ExerciseText = forwardRef<ExerciseTextRef, ExerciseTextProps>(
       triggerErrorAnimation: () => {
         unfulfilledFirstSymbolAnimation.start({
           color: [INITIAL_COLOR, '#ffffff', INITIAL_COLOR],
-          transition: { duration: 0.6, times: [0, 0.1, 1] },
+          transition: { duration: 0.7, ease: 'easeOut' },
         });
         errorHighlightAnimation.start({
           display: ['none', 'inline', 'none'],
           scaleX: [0, 1, 0],
           opacity: [0, 1, 0],
-          transition: { duration: 0.6, times: [0, 0.2, 1] },
+          transition: { duration: 0.7, ease: 'easeOut' },
         });
       },
     }));

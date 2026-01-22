@@ -59,7 +59,11 @@ export const KeyListItem = styled(Li)<{ $flex: 0 | 1 }>`
   }
 `;
 
-export const Key = styled.span<{ $finger: number; $isisColored: boolean }>`
+export const Key = styled.span<{
+  $finger: number;
+  $isColored: boolean;
+  $isDesired: boolean;
+}>`
   display: flex;
   justify-content: center;
   align-items: center;
@@ -68,17 +72,25 @@ export const Key = styled.span<{ $finger: number; $isisColored: boolean }>`
   padding: 0.375rem;
   font-size: 0.25rem;
   line-height: 1;
-  background-color: ${({ theme, $finger, $isisColored }) =>
-    $isisColored && $finger >= 0 && $finger < theme.colors.finger.length
-      ? theme.colors.finger[$finger]
-      : theme.colors.secondary};
+  ${({ $isDesired }) => $isDesired && 'color: #ffffff;'};
+  background-color: ${({ theme, $finger, $isColored, $isDesired }) => {
+    if (!$isDesired) {
+      return $isColored && $finger >= 0 && $finger < theme.colors.finger.length
+        ? theme.colors.finger[$finger]
+        : theme.colors.secondary;
+    }
+    return theme.colors.primaryHover;
+  }};
   box-sizing: border-box;
+  transition:
+    color 0.2s ease-out,
+    background-color 0.2s ease-out;
 
   @media (min-width: ${Breakpoints.Tablet}) {
-    font-size: 0.5625rem;
+    font-size: 0.7rem;
   }
 
   @media (min-width: ${Breakpoints.Desktop}) {
-    font-size: 0.6768rem;
+    font-size: 0.75rem;
   }
 `;

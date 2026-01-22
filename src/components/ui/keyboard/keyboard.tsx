@@ -4,11 +4,12 @@ import KeyboardLayouts, { KeyboardLayoutsType } from './keyboardLayouts';
 import { Li } from '@/components/styled';
 
 interface KeyboardProps {
+  desiredKey?: string;
   layout: keyof KeyboardLayoutsType;
   isColored: boolean;
 }
 
-function Keyboard({ layout, isColored }: KeyboardProps) {
+function Keyboard({ desiredKey = '', layout, isColored }: KeyboardProps) {
   const keyboardLayout = KeyboardLayouts[layout];
 
   return (
@@ -20,7 +21,14 @@ function Keyboard({ layout, isColored }: KeyboardProps) {
               {row.length &&
                 row.map(({ label, finger, flex }, j) => (
                   <KeyListItem key={`${i + '-' + j}`} $flex={flex}>
-                    <Key $isisColored={isColored} $finger={finger}>
+                    <Key
+                      $isDesired={
+                        desiredKey === label ||
+                        (label === 'space' && desiredKey === ' ')
+                      }
+                      $isColored={isColored}
+                      $finger={finger}
+                    >
                       {label}
                     </Key>
                   </KeyListItem>
