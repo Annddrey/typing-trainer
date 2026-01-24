@@ -1,6 +1,6 @@
 import React, { useCallback, useRef } from 'react';
 import { useTypingTracker } from '@/hooks/typing-tracker';
-import { usePopupManagement } from '@/hooks/popup-management';
+import { usePopupController } from '@/hooks/popup-controller';
 import ResetButtonImg from '@/assets/reset.svg';
 import SettingsButtonImg from '@/assets/settings.svg';
 import ExerciseResult from '@/components/blocks/exercise-result/exercise-result';
@@ -13,6 +13,7 @@ import SVGButton from '@/components/ui/svg-button/svg-button';
 import { VisuallyHiddenText } from '@/components/styled';
 import Keyboard from '@/components/ui/keyboard/keyboard';
 import Popup from '@/components/ui/popup/popup';
+import KeyboardSettins from '@/components/blocks/keyboard-settings/keyboard-settings';
 import {
   ControlOptionsList,
   ControlOptionsListItem,
@@ -30,8 +31,13 @@ interface ExerciseProps {
 function Exercise({ exerciseText }: ExerciseProps) {
   const errorAnimControls = useRef<ExerciseTextRef>(null);
   const resultsPopupRef = useRef<HTMLDialogElement>(null);
-  const { isActivePopup, setPopupState } = usePopupManagement(
+  const settingsPopupRef = useRef<HTMLDialogElement>(null);
+
+  const [isActiveResultPopup, setResultPopupState] = usePopupController(
     resultsPopupRef.current
+  );
+  const [isActiveSettingsPopup, setSettingsPopupState] = usePopupController(
+    settingsPopupRef.current
   );
 
   const errorHandler = useCallback(() => {
@@ -39,8 +45,8 @@ function Exercise({ exerciseText }: ExerciseProps) {
   }, []);
 
   const onComplete = useCallback(() => {
-    setPopupState(true);
-  }, [setPopupState]);
+    setResultPopupState(true);
+  }, [setResultPopupState]);
 
   const {
     completedText,
@@ -57,6 +63,11 @@ function Exercise({ exerciseText }: ExerciseProps) {
       document.activeElement.blur();
     }
   }, [reset]);
+
+  const returnHandler = useCallback(() => {
+    resetHandler();
+    setResultPopupState(false);
+  }, [resetHandler, setResultPopupState]);
 
   return (
     <>
@@ -89,6 +100,7 @@ function Exercise({ exerciseText }: ExerciseProps) {
                 <SVGButton
                   icon={SettingsButtonImg}
                   ariaLabel="keyboarad settings"
+                  onClick={() => setSettingsPopupState(true)}
                 />
               </RotatingWrapper>
             </ControlOptionsListItem>
@@ -106,15 +118,19 @@ function Exercise({ exerciseText }: ExerciseProps) {
           <KeyboardWrapper>
             <Keyboard
               desiredKey={unfulfilledText[0]}
-              isColored={false}
+              isColored={true}
               layout="english"
             />
           </KeyboardWrapper>
         </SectionInner>
       </SectionWrapper>
 
+      <Popup isActive={isActiveSettingsPopup} ref={settingsPopupRef}>
+        <KeyboardSettins />
+      </Popup>
+
       <Popup
-        isActive={isActivePopup}
+        isActive={isActiveResultPopup}
         ariaLabelledby="results-title"
         ref={resultsPopupRef}
       >
@@ -126,10 +142,7 @@ function Exercise({ exerciseText }: ExerciseProps) {
           numErrors={errorCount}
           errorCountForAchieving={2}
           speedForAchieving={220}
-          OnClickReturn={() => {
-            resetHandler();
-            setPopupState(false);
-          }}
+          OnClickReturn={returnHandler}
         />
       </Popup>
     </>

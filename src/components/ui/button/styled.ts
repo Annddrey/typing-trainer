@@ -29,13 +29,16 @@ const baseStyles = css`
   font-family: inherit;
   font-weight: 700;
   line-height: 1;
-  padding: 0.5rem 1rem;
-  box-sizing: border-box;
+  padding: 0.5rem 1.125rem;
   transition: all 0.18s ease-in-out;
+  border: none;
+  box-sizing: border-box;
+
   &:hover > ${SpanForArrow} {
     color: inherit;
     transition: all 0.18s ease-in-out;
   }
+
   @media (min-width: ${Breakpoints.Desktop}) {
     padding: 0.75rem 1.25rem;
     font-size: 1rem;
@@ -62,8 +65,7 @@ const SecondaryButtonStyles = css`
   color: ${({ theme }) => theme.colors.primary};
   border: 0.125rem solid ${({ theme }) => theme.colors.primary};
   background-color: #00000000;
-  padding-top: 0.5rem;
-  padding-bottom: 0.5rem;
+  padding: 0.5rem 1rem;
   & > ${SpanForArrow} {
     color: inherit;
   }
@@ -78,8 +80,7 @@ const SecondaryButtonStyles = css`
     background-color: #00000000;
   }
   @media (min-width: ${Breakpoints.Desktop}) {
-    padding-top: 0.75rem;
-    padding-bottom: 0.75rem;
+    padding: 0.625rem 1.125rem;
   }
 `;
 
