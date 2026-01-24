@@ -1,4 +1,4 @@
-import React, { useCallback, useRef } from 'react';
+import React, { useCallback, useRef, useState } from 'react';
 import { useTypingTracker } from '@/hooks/typing-tracker';
 import { usePopupController } from '@/hooks/popup-controller';
 import ResetButtonImg from '@/assets/reset.svg';
@@ -32,12 +32,15 @@ function Exercise({ exerciseText }: ExerciseProps) {
   const errorAnimControls = useRef<ExerciseTextRef>(null);
   const resultsPopupRef = useRef<HTMLDialogElement>(null);
   const settingsPopupRef = useRef<HTMLDialogElement>(null);
+  const [isInputEnabled, setIsInputEnabled] = useState(true);
 
   const [isActiveResultPopup, setResultPopupState] = usePopupController(
-    resultsPopupRef.current
+    resultsPopupRef.current,
+    setIsInputEnabled
   );
   const [isActiveSettingsPopup, setSettingsPopupState] = usePopupController(
-    settingsPopupRef.current
+    settingsPopupRef.current,
+    setIsInputEnabled
   );
 
   const errorHandler = useCallback(() => {
@@ -55,7 +58,7 @@ function Exercise({ exerciseText }: ExerciseProps) {
     isPressedKey,
     cpm,
     reset,
-  } = useTypingTracker(exerciseText, errorHandler, onComplete);
+  } = useTypingTracker(exerciseText, isInputEnabled, errorHandler, onComplete);
 
   const resetHandler = useCallback(() => {
     reset();
@@ -68,6 +71,14 @@ function Exercise({ exerciseText }: ExerciseProps) {
     resetHandler();
     setResultPopupState(false);
   }, [resetHandler, setResultPopupState]);
+
+  const settingsClickHandler = useCallback(() => {
+    setSettingsPopupState(true);
+  }, [setSettingsPopupState]);
+
+  const settingsCancelHandler = useCallback(() => {
+    setSettingsPopupState(false);
+  }, [setSettingsPopupState]);
 
   return (
     <>
@@ -100,7 +111,7 @@ function Exercise({ exerciseText }: ExerciseProps) {
                 <SVGButton
                   icon={SettingsButtonImg}
                   ariaLabel="keyboarad settings"
-                  onClick={() => setSettingsPopupState(true)}
+                  onClick={settingsClickHandler}
                 />
               </RotatingWrapper>
             </ControlOptionsListItem>
@@ -111,7 +122,7 @@ function Exercise({ exerciseText }: ExerciseProps) {
               ref={errorAnimControls}
               completedText={completedText}
               unfulfilledText={unfulfilledText}
-              isTextInput={isPressedKey}
+              isCursorBlinks={isPressedKey || !isInputEnabled}
             />
           </ExerciseTextWrapper>
 
@@ -126,7 +137,7 @@ function Exercise({ exerciseText }: ExerciseProps) {
       </SectionWrapper>
 
       <Popup isActive={isActiveSettingsPopup} ref={settingsPopupRef}>
-        <KeyboardSettins />
+        <KeyboardSettins onCancel={settingsCancelHandler} />
       </Popup>
 
       <Popup

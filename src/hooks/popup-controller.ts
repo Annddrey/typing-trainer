@@ -1,26 +1,30 @@
 import { useCallback, useEffect, useState } from 'react';
 
-export const usePopupController = (popup: HTMLDialogElement | null) => {
+export const usePopupController = (
+  popup: HTMLDialogElement | null,
+  setIsInputEnabled?: React.Dispatch<React.SetStateAction<boolean>>
+) => {
   const [state, setState] = useState(false);
 
   const closeHandler = useCallback(() => {
     setState(false);
-  }, [setState]);
+    if (setIsInputEnabled) setIsInputEnabled(true);
+  }, [setState, setIsInputEnabled]);
 
   useEffect(() => {
     if (state) {
       popup?.showModal();
+      if (setIsInputEnabled) setIsInputEnabled(false);
     } else {
       popup?.close();
       if (document.activeElement instanceof HTMLElement) {
         document.activeElement.blur();
       }
     }
-  }, [state, popup]);
+  }, [state, popup, setIsInputEnabled]);
 
   useEffect(() => {
     popup?.addEventListener('close', closeHandler);
-
     return () => popup?.removeEventListener('close', closeHandler);
   }, [closeHandler, popup]);
 

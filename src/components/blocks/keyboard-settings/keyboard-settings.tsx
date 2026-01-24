@@ -4,7 +4,11 @@ import Checkbox from '@/components/ui/checkbox/checkbox';
 import { useState } from 'react';
 import { VisuallyHiddenText } from '@/components/styled';
 
-function KeyboardSettins() {
+interface KeyboardSettinsProps {
+  onCancel: () => void;
+}
+
+function KeyboardSettins({ onCancel }: KeyboardSettinsProps) {
   const [showKeyboard, setShowKeyboard] = useState(true);
   const [showFingers, setShowFingers] = useState(false);
   const [showCurrentKey, setShowCurrentKey] = useState(false);
@@ -33,8 +37,12 @@ function KeyboardSettins() {
         />
       </Fieldset>
       <ButtonsWrapper>
-        <Button buttonStyle="secondary">Отмена</Button>
-        <Button buttonStyle="primary">Сохранить</Button>
+        <Button type="button" buttonStyle="secondary" onClick={onCancel}>
+          Отмена
+        </Button>
+        <Button type="button" buttonStyle="primary">
+          Сохранить
+        </Button>
       </ButtonsWrapper>
     </Form>
   );

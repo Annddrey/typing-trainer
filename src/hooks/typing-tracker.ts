@@ -5,6 +5,7 @@ type CompleteHandler = () => void;
 
 export const useTypingTracker = (
   text: string,
+  isInputEnabled: boolean,
   errorHandler: ErrorHandler,
   onComplete: CompleteHandler
 ) => {
@@ -17,6 +18,7 @@ export const useTypingTracker = (
   const timeoutRef = useRef<number | null>(null);
 
   const statesRef = useRef({
+    isInputEnabled,
     completedText,
     unfulfilledText,
     numberErrors: errorCount,
@@ -27,6 +29,7 @@ export const useTypingTracker = (
 
   useEffect(() => {
     statesRef.current = {
+      isInputEnabled,
       completedText,
       unfulfilledText,
       numberErrors: errorCount,
@@ -46,13 +49,14 @@ export const useTypingTracker = (
 
   const keydownHandler = useCallback(
     (evt: KeyboardEvent) => {
+      const current = statesRef.current;
+      if (!current.isInputEnabled) return;
       if (evt.ctrlKey || evt.altKey || evt.metaKey) return;
 
       if (evt.key.length !== 1) return;
 
       if (!/[a-zA-Z\s]/.test(evt.key)) return;
 
-      const current = statesRef.current;
       const pressedKey = evt.key;
       const expectedChar = current.unfulfilledText[0];
       if (pressedKey === expectedChar) {

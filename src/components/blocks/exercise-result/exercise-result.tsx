@@ -72,7 +72,7 @@ function ExerciseResult({
       </ResultList>
 
       <ButtonsWrapper>
-        <Button buttonStyle="secondary" onClick={OnClickReturn}>
+        <Button type="button" buttonStyle="secondary" onClick={OnClickReturn}>
           Еще раз
         </Button>
         <Button as={DefaultLink} buttonStyle="primary" to="#">

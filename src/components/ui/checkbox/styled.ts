@@ -45,6 +45,10 @@ export const CustomCheckbox = styled.div`
     opacity: 1;
   }
 
+  ${VisuallyHiddenInput}:focus-visible + & {
+    outline: 0.125rem solid #0549af;
+  }
+
   @media (min-width: ${Breakpoints.Desktop}) {
     width: 1.875rem;
     height: 1.875rem;

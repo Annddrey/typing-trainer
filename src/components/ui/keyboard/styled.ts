@@ -82,9 +82,6 @@ export const Key = styled.span<{
     return theme.colors.primaryHover;
   }};
   box-sizing: border-box;
-  transition:
-    color 0.2s ease-out,
-    background-color 0.2s ease-out;
 
   @media (min-width: ${Breakpoints.Tablet}) {
     font-size: 0.7rem;

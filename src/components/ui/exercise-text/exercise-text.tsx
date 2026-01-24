@@ -18,11 +18,14 @@ export interface ExerciseTextRef {
 interface ExerciseTextProps {
   completedText: string;
   unfulfilledText: string;
-  isTextInput: boolean;
+  isCursorBlinks: boolean;
 }
 
 const ExerciseText = forwardRef<ExerciseTextRef, ExerciseTextProps>(
-  function ExerciseText({ completedText, unfulfilledText, isTextInput }, ref) {
+  function ExerciseText(
+    { completedText, unfulfilledText, isCursorBlinks },
+    ref
+  ) {
     const unfulfilledFirstSymbolAnimation = useAnimationControls();
     const errorHighlightAnimation = useAnimationControls();
     const theme = useTheme();
@@ -50,7 +53,7 @@ const ExerciseText = forwardRef<ExerciseTextRef, ExerciseTextProps>(
         <Text>
           <CompletedText>
             {completedText}
-            <TextCursor $isBlink={!isTextInput} />
+            <TextCursor $isBlink={!isCursorBlinks} />
           </CompletedText>
           <UnfulfilledFirstSymbol animate={unfulfilledFirstSymbolAnimation}>
             {unfulfilledFirstSymbol}
