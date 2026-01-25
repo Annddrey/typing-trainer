@@ -4,39 +4,50 @@ import KeyboardLayouts, { KeyboardLayoutsType } from './keyboardLayouts';
 import { Li } from '@/components/styled';
 
 interface KeyboardProps {
-  desiredKey?: string;
+  currentKey?: string;
   layout: keyof KeyboardLayoutsType;
-  isColored: boolean;
+  isShowCurrentKey?: boolean;
+  isFingerColoring: boolean;
+  isShowKeyboard?: boolean;
 }
 
-function Keyboard({ desiredKey = '', layout, isColored }: KeyboardProps) {
+function Keyboard({
+  currentKey = '',
+  layout,
+  isShowCurrentKey = false,
+  isFingerColoring,
+  isShowKeyboard = true,
+}: KeyboardProps) {
   const keyboardLayout = KeyboardLayouts[layout];
 
   return (
-    <KeyRowsList>
-      {keyboardLayout.length &&
-        keyboardLayout.map((row, i) => (
-          <Li key={`${i}`}>
-            <KeyList>
-              {row.length &&
-                row.map(({ label, finger, flex }, j) => (
-                  <KeyListItem key={`${i + '-' + j}`} $flex={flex}>
-                    <Key
-                      $isDesired={
-                        desiredKey === label ||
-                        (label === 'space' && desiredKey === ' ')
-                      }
-                      $isColored={isColored}
-                      $finger={finger}
-                    >
-                      {label}
-                    </Key>
-                  </KeyListItem>
-                ))}
-            </KeyList>
-          </Li>
-        ))}
-    </KeyRowsList>
+    isShowKeyboard && (
+      <KeyRowsList>
+        {keyboardLayout.length &&
+          keyboardLayout.map((row, i) => (
+            <Li key={`${i}`}>
+              <KeyList>
+                {row.length &&
+                  row.map(({ label, finger, flex }, j) => (
+                    <KeyListItem key={`${i + '-' + j}`} $flex={flex}>
+                      <Key
+                        $isDesired={
+                          isShowCurrentKey &&
+                          (currentKey === label ||
+                            (label === 'space' && currentKey === ' '))
+                        }
+                        $isColored={isFingerColoring}
+                        $finger={finger}
+                      >
+                        {label}
+                      </Key>
+                    </KeyListItem>
+                  ))}
+              </KeyList>
+            </Li>
+          ))}
+      </KeyRowsList>
+    )
   );
 }
 

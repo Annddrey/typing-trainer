@@ -9,6 +9,12 @@ declare module '*.svg?url' {
   export default content;
 }
 
+interface KeyboardSettings {
+  isFingerColoring: boolean;
+  isShowCurrentKey: boolean;
+  isShowKeyboard: boolean;
+}
+
 interface FocusOptions {
   preventScroll?: boolean;
   focusVisible?: boolean;

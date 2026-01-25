@@ -29,18 +29,31 @@ interface ExerciseProps {
 }
 
 function Exercise({ exerciseText }: ExerciseProps) {
+  const [keyboardSettings, setKeyboardSettings] = useState<KeyboardSettings>({
+    isFingerColoring: true,
+    isShowCurrentKey: true,
+    isShowKeyboard: true,
+  });
+  const originalSettingsStatesRef = useRef(keyboardSettings);
   const errorAnimControls = useRef<ExerciseTextRef>(null);
   const resultsPopupRef = useRef<HTMLDialogElement>(null);
   const settingsPopupRef = useRef<HTMLDialogElement>(null);
   const [isInputEnabled, setIsInputEnabled] = useState(true);
 
+  const cancelSettingHandler = useCallback(() => {
+    if (originalSettingsStatesRef.current !== keyboardSettings)
+      setKeyboardSettings(originalSettingsStatesRef.current);
+  }, [keyboardSettings]);
+
   const [isActiveResultPopup, setResultPopupState] = usePopupController(
     resultsPopupRef.current,
     setIsInputEnabled
   );
+
   const [isActiveSettingsPopup, setSettingsPopupState] = usePopupController(
     settingsPopupRef.current,
-    setIsInputEnabled
+    setIsInputEnabled,
+    cancelSettingHandler
   );
 
   const errorHandler = useCallback(() => {
@@ -76,9 +89,12 @@ function Exercise({ exerciseText }: ExerciseProps) {
     setSettingsPopupState(true);
   }, [setSettingsPopupState]);
 
-  const settingsCancelHandler = useCallback(() => {
-    setSettingsPopupState(false);
-  }, [setSettingsPopupState]);
+  const changeSettingHandler = useCallback(
+    (newSettings: KeyboardSettings) => {
+      setKeyboardSettings(newSettings);
+    },
+    [setKeyboardSettings]
+  );
 
   return (
     <>
@@ -128,8 +144,8 @@ function Exercise({ exerciseText }: ExerciseProps) {
 
           <KeyboardWrapper>
             <Keyboard
-              desiredKey={unfulfilledText[0]}
-              isColored={true}
+              {...keyboardSettings}
+              currentKey={unfulfilledText[0]}
               layout="english"
             />
           </KeyboardWrapper>
@@ -137,7 +153,15 @@ function Exercise({ exerciseText }: ExerciseProps) {
       </SectionWrapper>
 
       <Popup isActive={isActiveSettingsPopup} ref={settingsPopupRef}>
-        <KeyboardSettins onCancel={settingsCancelHandler} />
+        <KeyboardSettins
+          newKeyboardSettings={keyboardSettings}
+          onChangeSettings={changeSettingHandler}
+          onSave={() => {
+            originalSettingsStatesRef.current = keyboardSettings;
+            setSettingsPopupState(false);
+          }}
+          onCancel={() => setSettingsPopupState(false)}
+        />
       </Popup>
 
       <Popup

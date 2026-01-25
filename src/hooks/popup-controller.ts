@@ -2,14 +2,16 @@ import { useCallback, useEffect, useState } from 'react';
 
 export const usePopupController = (
   popup: HTMLDialogElement | null,
-  setIsInputEnabled?: React.Dispatch<React.SetStateAction<boolean>>
+  setIsInputEnabled?: React.Dispatch<React.SetStateAction<boolean>>,
+  onOff?: () => void
 ) => {
   const [state, setState] = useState(false);
 
   const closeHandler = useCallback(() => {
     setState(false);
     if (setIsInputEnabled) setIsInputEnabled(true);
-  }, [setState, setIsInputEnabled]);
+    if (onOff) onOff();
+  }, [setState, setIsInputEnabled, onOff]);
 
   useEffect(() => {
     if (state) {

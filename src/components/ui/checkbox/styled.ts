@@ -36,8 +36,8 @@ export const CustomCheckbox = styled.div`
     scale: 0;
     opacity: 0;
     transition:
-      scale 0.1s ease-in,
-      opacity 0.2s ease-in;
+      scale 0.1s ease-out,
+      opacity 0.2s ease-out;
   }
 
   ${VisuallyHiddenInput}:checked + &::before {

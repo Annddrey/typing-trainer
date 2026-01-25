@@ -9,17 +9,15 @@ export const PopupBackground = styled.dialog`
   max-height: 90%;
 
   &[open] {
-    animation: dialogShow 0.2s ease-in-out;
+    animation: dialogShow 0.2s ease-out;
   }
 
   @keyframes dialogShow {
     from {
-      opacity: 0;
-      transform: scale(0.5) translateY(-20px);
+      transform: scale(0.5);
     }
     to {
-      opacity: 1;
-      transform: scale(1) translateY(0);
+      transform: scale(1);
     }
   }
 
