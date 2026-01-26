@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
 
-export const usePopupController = (
+function usePopupController(
   popup: HTMLDialogElement | null,
   setIsInputEnabled?: React.Dispatch<React.SetStateAction<boolean>>,
   onOff?: () => void
-) => {
+) {
   const [state, setState] = useState(false);
 
   const closeHandler = useCallback(() => {
@@ -31,4 +31,6 @@ export const usePopupController = (
   }, [closeHandler, popup]);
 
   return [state, setState] as const;
-};
+}
+
+export default usePopupController;

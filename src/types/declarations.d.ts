@@ -9,6 +9,10 @@ declare module '*.svg?url' {
   export default content;
 }
 
+interface ExerciseTextRef {
+  triggerErrorAnimation: () => void;
+}
+
 interface KeyboardSettings {
   isFingerColoring: boolean;
   isShowCurrentKey: boolean;

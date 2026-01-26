@@ -11,10 +11,6 @@ import {
   ErrorHighlight,
 } from './styled';
 
-export interface ExerciseTextRef {
-  triggerErrorAnimation: () => void;
-}
-
 interface ExerciseTextProps {
   completedText: string;
   unfulfilledText: string;

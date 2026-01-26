@@ -9,12 +9,6 @@ export const StyledButton = styled.button`
   line-height: 0;
   color: ${({ theme }) => theme.colors.primary};
 
-  &:focus-visible {
-    outline: 0.25rem solid #00489b57;
-    outline-offset: 0.5rem;
-    border-radius: 1rem;
-  }
-
   &:hover {
     color: ${({ theme }) => theme.colors.primaryHover};
   }

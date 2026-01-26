@@ -10,6 +10,7 @@ export const SpanForArrow = styled.span`
   margin-left: 1rem;
   color: ${({ theme }) => theme.colors.primary};
   transition: all 0.18s ease-in-out;
+
   @media (min-width: 1440px) {
     width: 1.25rem;
     height: 0.625rem;
@@ -66,19 +67,23 @@ const SecondaryButtonStyles = css`
   border: 0.125rem solid ${({ theme }) => theme.colors.primary};
   background-color: #00000000;
   padding: 0.5rem 1rem;
+
   & > ${SpanForArrow} {
     color: inherit;
   }
+
   &:hover {
     color: ${({ theme }) => theme.colors.primaryHover};
     border-color: ${({ theme }) => theme.colors.primaryHover};
     background-color: #00000000;
   }
+
   &:active {
     color: ${({ theme }) => theme.colors.primaryLight};
     border-color: ${({ theme }) => theme.colors.primaryLight};
     background-color: #00000000;
   }
+
   @media (min-width: ${Breakpoints.Desktop}) {
     padding: 0.625rem 1.125rem;
   }
@@ -88,9 +93,11 @@ const DefaultButtonStyles = css`
   ${baseStyles}
   color: ${({ theme }) => theme.colors.textButtonDark};
   background-color: ${({ theme }) => theme.colors.buttonDark};
+
   &:hover {
     background-color: ${({ theme }) => theme.colors.primaryHover};
   }
+
   &:active {
     background-color: ${({ theme }) => theme.colors.primaryLight};
   }

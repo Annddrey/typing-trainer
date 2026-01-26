@@ -3,12 +3,12 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 type ErrorHandler = () => void;
 type CompleteHandler = () => void;
 
-export const useTypingTracker = (
+function useTypingTracker(
   text: string,
   isInputEnabled: boolean,
   errorHandler: ErrorHandler,
   onComplete: CompleteHandler
-) => {
+) {
   const [unfulfilledText, setUnfulfilledText] = useState(text);
   const [completedText, setCompletedText] = useState('');
   const [errorCount, setNumberErrors] = useState(0);
@@ -121,4 +121,6 @@ export const useTypingTracker = (
     isPressedKey,
     cpm,
   };
-};
+}
+
+export default useTypingTracker;

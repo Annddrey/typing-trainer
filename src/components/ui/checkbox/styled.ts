@@ -19,6 +19,7 @@ export const CustomCheckbox = styled.div`
   border-radius: 0.5rem;
   border: 0.125rem solid ${({ theme }) => theme.colors.borderStrong};
   box-sizing: border-box;
+  transition: border-color 0.2s ease-out;
 
   ${VisuallyHiddenInput} + &::before {
     content: '';
@@ -47,6 +48,14 @@ export const CustomCheckbox = styled.div`
 
   ${VisuallyHiddenInput}:focus-visible + & {
     outline: 0.125rem solid #0549af;
+  }
+
+  ${StyeldCheckbox}:hover > ${CheckboxWrapper} > & {
+    border-color: ${({ theme }) => theme.colors.primaryHover};
+  }
+
+  ${StyeldCheckbox}:active > ${CheckboxWrapper} > & {
+    border-color: ${({ theme }) => theme.colors.primaryLight};
   }
 
   @media (min-width: ${Breakpoints.Desktop}) {

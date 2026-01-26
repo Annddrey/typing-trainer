@@ -1,19 +1,20 @@
 import React, { useCallback, useRef, useState } from 'react';
-import { useTypingTracker } from '@/hooks/typing-tracker';
-import { usePopupController } from '@/hooks/popup-controller';
 import ResetButtonImg from '@/assets/reset.svg';
 import SettingsButtonImg from '@/assets/settings.svg';
 import ExerciseResult from '@/components/blocks/exercise-result/exercise-result';
 import SectionWrapper from '@/components/layout/section-wrapper/section-wrapper';
-import ExerciseText, {
-  ExerciseTextRef,
-} from '@/components/ui/exercise-text/exercise-text';
+import ExerciseText from '@/components/ui/exercise-text/exercise-text';
 import LoadingLine from '@/components/ui/loading-line/loading-line';
 import SVGButton from '@/components/ui/svg-button/svg-button';
 import { VisuallyHiddenText } from '@/components/styled';
 import Keyboard from '@/components/ui/keyboard/keyboard';
 import Popup from '@/components/ui/popup/popup';
 import KeyboardSettins from '@/components/blocks/keyboard-settings/keyboard-settings';
+import {
+  useOnscreenKeyboardSettings,
+  usePopupController,
+  useTypingTracker,
+} from '@/hooks';
 import {
   ControlOptionsList,
   ControlOptionsListItem,
@@ -29,21 +30,16 @@ interface ExerciseProps {
 }
 
 function Exercise({ exerciseText }: ExerciseProps) {
-  const [keyboardSettings, setKeyboardSettings] = useState<KeyboardSettings>({
-    isFingerColoring: true,
-    isShowCurrentKey: true,
-    isShowKeyboard: true,
-  });
-  const originalSettingsStatesRef = useRef(keyboardSettings);
   const errorAnimControls = useRef<ExerciseTextRef>(null);
   const resultsPopupRef = useRef<HTMLDialogElement>(null);
   const settingsPopupRef = useRef<HTMLDialogElement>(null);
   const [isInputEnabled, setIsInputEnabled] = useState(true);
-
-  const cancelSettingHandler = useCallback(() => {
-    if (originalSettingsStatesRef.current !== keyboardSettings)
-      setKeyboardSettings(originalSettingsStatesRef.current);
-  }, [keyboardSettings]);
+  const {
+    keyboardSettings,
+    changeSettingHandler,
+    saveHandler,
+    cancelSettingHandler,
+  } = useOnscreenKeyboardSettings();
 
   const [isActiveResultPopup, setResultPopupState] = usePopupController(
     resultsPopupRef.current,
@@ -75,9 +71,8 @@ function Exercise({ exerciseText }: ExerciseProps) {
 
   const resetHandler = useCallback(() => {
     reset();
-    if (document.activeElement instanceof HTMLElement) {
+    if (document.activeElement instanceof HTMLElement)
       document.activeElement.blur();
-    }
   }, [reset]);
 
   const returnHandler = useCallback(() => {
@@ -88,13 +83,6 @@ function Exercise({ exerciseText }: ExerciseProps) {
   const settingsClickHandler = useCallback(() => {
     setSettingsPopupState(true);
   }, [setSettingsPopupState]);
-
-  const changeSettingHandler = useCallback(
-    (newSettings: KeyboardSettings) => {
-      setKeyboardSettings(newSettings);
-    },
-    [setKeyboardSettings]
-  );
 
   return (
     <>
@@ -157,7 +145,7 @@ function Exercise({ exerciseText }: ExerciseProps) {
           newKeyboardSettings={keyboardSettings}
           onChangeSettings={changeSettingHandler}
           onSave={() => {
-            originalSettingsStatesRef.current = keyboardSettings;
+            saveHandler();
             setSettingsPopupState(false);
           }}
           onCancel={() => setSettingsPopupState(false)}
