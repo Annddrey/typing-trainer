@@ -24,16 +24,16 @@ import {
   RotatingWrapper,
   SectionInner,
 } from './styled';
+import { useLocation } from 'react-router-dom';
 
-interface ExerciseProps {
-  exerciseText: string;
-}
-
-function Exercise({ exerciseText }: ExerciseProps) {
+function Exercise() {
   const errorAnimControls = useRef<ExerciseTextRef>(null);
   const resultsPopupRef = useRef<HTMLDialogElement>(null);
   const settingsPopupRef = useRef<HTMLDialogElement>(null);
   const [isInputEnabled, setIsInputEnabled] = useState(true);
+  const location = useLocation();
+  const { exerciseText } = location.state;
+
   const {
     keyboardSettings,
     changeSettingHandler,

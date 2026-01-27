@@ -3,13 +3,14 @@ import SectionWrapper from '@/components/layout/section-wrapper/section-wrapper'
 import typingProgram from '@/mocks/typing-program';
 import AchievementRings from '@/components/ui/achievement-rings/achievement-rings';
 import { useTheme } from 'styled-components';
-import { Li } from '@/components/styled';
+import { DefaultLink, Li } from '@/components/styled';
 import {
   DropdownListSection,
   DropdownListSubsection,
   ProgramList,
   StyledSection,
 } from './styled';
+import { AppRoute } from '@/consts';
 
 interface TypingProgramProps {
   program: typeof typingProgram;
@@ -42,7 +43,12 @@ function TypingProgram({ program }: TypingProgramProps) {
                         >
                           {subsection.exercises.map((exercise, i) => (
                             <Li key={`${subsection.id}-${i}`}>
-                              <AchievementRings />
+                              <DefaultLink
+                                to={`${AppRoute.EXERCISE}`}
+                                state={{ exerciseText: exercise }}
+                              >
+                                <AchievementRings />
+                              </DefaultLink>
                             </Li>
                           ))}
                         </DropdownListSubsection>

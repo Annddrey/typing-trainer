@@ -47,6 +47,18 @@ function useTypingTracker(
     };
   }, []);
 
+  useEffect(() => {
+    const handleCaptureKeydown = (evt: KeyboardEvent) => {
+      if (evt.key === '/' || evt.key === "'") evt.preventDefault();
+    };
+
+    document.addEventListener('keydown', handleCaptureKeydown, true);
+
+    return () => {
+      document.removeEventListener('keydown', handleCaptureKeydown, true);
+    };
+  }, []);
+
   const keydownHandler = useCallback(
     (evt: KeyboardEvent) => {
       const current = statesRef.current;
@@ -55,10 +67,9 @@ function useTypingTracker(
 
       if (evt.key.length !== 1) return;
 
-      if (!/[a-zA-Z\s]/.test(evt.key)) return;
-
       const pressedKey = evt.key;
       const expectedChar = current.unfulfilledText[0];
+
       if (pressedKey === expectedChar) {
         setIsPressedKey(true);
 

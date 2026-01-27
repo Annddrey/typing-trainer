@@ -64,13 +64,13 @@ const typingProgram: typingProgramType = {
         },
         {
           id: 16,
-          name: '\'',
+          name: "'",
           description: 'Мизинцы',
           exercises: [
-            'jas\'j j\'f k\'d l\'s a\'; j\'j\' j\'f\' j\'j',
-            'kjf\'d sal ;\'a jk\'d lfs a\';\' jdk',
-            'jk\'d lf\'s ;\'al jf\'kd l\'sa\';',
-            'sl\'d ;\'a lf\'s jf\' ;\'akd l\'fa\';',
+            "jas'j j'f k'd l's a'; j'j' j'f' j'j",
+            "kjf'd sal ;'a jk'd lfs a';' jdk",
+            "jk'd lf's ;'al jf'kd l'sa';",
+            "sl'd ;'a lf's jf' ;'akd l'fa';",
           ],
         },
         {
@@ -79,9 +79,9 @@ const typingProgram: typingProgramType = {
           description: 'Мизинцы',
           exercises: [
             'gh ggh hgh ghh hhg ghgh hghg gh',
-            'gh jfh kdg lsh ;ag \'gh ghdj fghk',
-            'hjaf ghs; kd\'gh l;ahg \'ghja fkdhg',
-            'jf\'gh khd;g lsa\'h ;ajf\'gh kdlsh ja',
+            "gh jfh kdg lsh ;ag 'gh ghdj fghk",
+            "hjaf ghs; kd'gh l;ahg 'ghja fkdhg",
+            "jf'gh khd;g lsa'h ;ajf'gh kdlsh ja",
           ],
         },
       ],
@@ -97,8 +97,8 @@ const typingProgram: typingProgramType = {
           description: 'Мизинцы',
           exercises: [
             'ur uur rur uru rru uurr urur rur',
-            'ujr furgh kdr lus; \'ahg jfru gkur',
-            'hard gfur kd\'r ushlg hard \'aru fjshru',
+            "ujr furgh kdr lus; 'ahg jfru gkur",
+            "hard gfur kd'r ushlg hard 'aru fjshru",
             'rar hard kd;lshguu udd; afrj url hgkdls dajrdu',
           ],
         },
@@ -108,9 +108,9 @@ const typingProgram: typingProgramType = {
           description: 'Мизинцы',
           exercises: [
             'ie iie eei iee ieei i eie ieie eiei ie',
-            'like gurei kd\'li kids urejdi; hill',
-            'hiejf hill gurie like a\'fhgi his',
-            'kid\'s hill else his skill hkdlis else if',
+            "like gurei kd'li kids urejdi; hill",
+            "hiejf hill gurie like a'fhgi his",
+            "kid's hill else his skill hkdlis else if",
           ],
         },
         {
@@ -119,9 +119,9 @@ const typingProgram: typingProgramType = {
           description: 'Мизинцы',
           exercises: [
             'owo wow oo w o woow ow wow w o wowo',
-            'owj furiegh kwdo l;ie a\'how ugriew kwdo',
-            'howjf; guroie kd\'wl fwhgoie guroie;',
-            'owoghur world oie hieow ari\'s hod world',
+            "owj furiegh kwdo l;ie a'how ugriew kwdo",
+            "howjf; guroie kd'wl fwhgoie guroie;",
+            "owoghur world oie hieow ari's hod world",
           ],
         },
         {
@@ -130,8 +130,8 @@ const typingProgram: typingProgramType = {
           description: 'Мизинцы',
           exercises: [
             'pq qpq pqq qpp pqpq qpqp pqqp pq',
-            'pqj furieowgh square l;ie \'square ugriewq',
-            'hqpejf epgq\'l; push fhgiopq ur oqrw kdql; push',
+            "pqj furieowgh square l;ie 'square ugriewq",
+            "hqpejf epgq'l; push fhgiopq ur oqrw kdql; push",
             'square queue epowq pushi popap queue fjurie hg',
           ],
         },
@@ -141,9 +141,9 @@ const typingProgram: typingProgramType = {
           description: 'Мизинцы',
           exercises: [
             'yt tyt ytt tyy ytyt tyty ytty yt',
-            'fly treated start fly type\'s ugtr light',
+            "fly treated start fly type's ugtr light",
             'rate fly gurie utility ready last take day utils',
-            'syst light typ\'s fly hydrauli tutorial; qtype',
+            "syst light typ's fly hydrauli tutorial; qtype",
           ],
         },
         {
@@ -152,9 +152,71 @@ const typingProgram: typingProgramType = {
           description: 'Мизинцы',
           exercises: [
             '[] [[ ]] [] [[ ]] [[]] ][ []',
-            '[utility] kid\'s[;] [syst lol\'lal type\'s queue][',
+            "[utility] kid's[;] [syst lol'lal type's queue][",
             '[gurie] rate [sass] type utils l[o]l popap []has [take]',
-            'white][ life []typ\'s square [dad] life [[flash]]; ',
+            "white][ life []typ's square [dad] life [[flash]]; ",
+          ],
+        },
+      ],
+    },
+    {
+      id: 3,
+      name: 'Нижний ряд',
+      description: 'Клавиши ниже домашней позиции',
+      subsections: [
+        {
+          id: 31,
+          name: 'm v',
+          description: 'Указательные пальцы',
+          exercises: [
+            'mv vm mvmv vmv mvvmmv',
+            'jam ham mug hug',
+            'jump high word play',
+            'video value draft light',
+          ],
+        },
+        {
+          id: 32,
+          name: ', c',
+          description: 'Средние пальцы',
+          exercises: [
+            ',c c, ,c, c,, ,c,c',
+            'ace, car, cap, cup, cut',
+            'place, trace, voice, choice',
+            'charge, cheese, church, circus',
+          ],
+        },
+        {
+          id: 33,
+          name: '. x',
+          description: 'Безымянные пальцы',
+          exercises: [
+            '.x x. .x. x.. .x.x',
+            'ax. ex. ox. mix. fox.',
+            'example. extra. excel. express.',
+            'xerox. complex. texture. fixture.',
+          ],
+        },
+        {
+          id: 34,
+          name: '/ z',
+          description: 'Мизинцы',
+          exercises: [
+            '/z z/ /z/ z/z //zz zz//',
+            'zoo/ zip/ zoom/ zone/ zest/',
+            'pizza/ crazy/ lazy/ jazz/',
+            'hazard/ grizzly/ zigzag/ zodiac/',
+          ],
+        },
+        {
+          id: 35,
+          name: 'n b',
+          description: 'Указательные пальцы',
+          exercises: [
+            'nb bn nbnb bnnb nbbn',
+            'ban bun bin nab nob',
+            'band bond bend bunch bench',
+            'banner banana number noble',
           ],
         },
       ],
