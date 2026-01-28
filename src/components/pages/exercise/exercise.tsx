@@ -162,9 +162,8 @@ function Exercise() {
         </VisuallyHiddenText>
         <ExerciseResult
           cpm={cpm}
-          numErrors={errorCount}
-          errorCountForAchieving={2}
-          speedForAchieving={220}
+          numberTypos={errorCount}
+          achievements={{ numberTypos: 2, noTypos: 'без ошибок', cpm: 180 }}
           OnClickReturn={returnHandler}
         />
       </Popup>

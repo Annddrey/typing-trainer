@@ -4,13 +4,13 @@ import typingProgram from '@/mocks/typing-program';
 import AchievementRings from '@/components/ui/achievement-rings/achievement-rings';
 import { useTheme } from 'styled-components';
 import { DefaultLink, Li } from '@/components/styled';
+import { AppRoute } from '@/consts';
 import {
   DropdownListSection,
   DropdownListSubsection,
   ProgramList,
   StyledSection,
 } from './styled';
-import { AppRoute } from '@/consts';
 
 interface TypingProgramProps {
   program: typeof typingProgram;
@@ -31,6 +31,7 @@ function TypingProgram({ program }: TypingProgramProps) {
                   title={section.name}
                   height={65}
                   isShadow
+                  progress={+Math.random().toFixed(2)}
                 >
                   {section.subsections &&
                     section.subsections.map((subsection) => (
@@ -40,14 +41,19 @@ function TypingProgram({ program }: TypingProgramProps) {
                           title={subsection.name}
                           height={40}
                           bgColor={theme.colors.secondaryHover}
+                          progress={+Math.random().toFixed(2)}
                         >
                           {subsection.exercises.map((exercise, i) => (
                             <Li key={`${subsection.id}-${i}`}>
                               <DefaultLink
-                                to={`${AppRoute.EXERCISE}`}
+                                to={AppRoute.EXERCISE}
                                 state={{ exerciseText: exercise }}
                               >
-                                <AchievementRings />
+                                <AchievementRings
+                                  oneRing={+Math.random().toFixed(2) > 0.5}
+                                  twoRing={+Math.random().toFixed(2) > 0.5}
+                                  threeRing={+Math.random().toFixed(2) > 0.5}
+                                />
                               </DefaultLink>
                             </Li>
                           ))}

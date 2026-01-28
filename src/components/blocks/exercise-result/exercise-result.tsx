@@ -17,41 +17,37 @@ import Button from '@/components/ui/button/button';
 
 interface ExerciseResultProps {
   cpm: number | null;
-  numErrors: number;
-  errorCountForAchieving: number;
-  speedForAchieving: number;
+  numberTypos: number;
+  achievements: TypingAchievements;
   OnClickReturn: () => void;
 }
 
 function ExerciseResult({
   cpm,
-  numErrors,
-  errorCountForAchieving,
-  speedForAchieving,
+  numberTypos,
+  achievements,
   OnClickReturn,
 }: ExerciseResultProps) {
   return (
     <StyledResult>
       <AchievementsList>
-        <AchievementsListItem $isDone={numErrors <= errorCountForAchieving}>
+        <AchievementsListItem $isDone={numberTypos <= achievements.numberTypos}>
           <Achievement>
             <StartImg aria-hidden="true" focusable="false" />
 
-            <AchievementText>{errorCountForAchieving} ошибки</AchievementText>
+            <AchievementText>{achievements.numberTypos} ошибки</AchievementText>
           </Achievement>
         </AchievementsListItem>
-        <AchievementsListItem $isDone={numErrors === 0}>
+        <AchievementsListItem $isDone={numberTypos === 0}>
           <Achievement>
             <ThreeStartsImg aria-hidden="true" focusable="false" />
-            <AchievementText>без ошибок</AchievementText>
+            <AchievementText>{achievements.noTypos}</AchievementText>
           </Achievement>
         </AchievementsListItem>
-        <AchievementsListItem
-          $isDone={cpm !== null && cpm >= speedForAchieving}
-        >
+        <AchievementsListItem $isDone={cpm !== null && cpm >= achievements.cpm}>
           <Achievement>
             <LightningImg aria-hidden="true" focusable="false" />
-            <AchievementText>{speedForAchieving} с/м</AchievementText>
+            <AchievementText>{achievements.cpm} с/м</AchievementText>
           </Achievement>
         </AchievementsListItem>
       </AchievementsList>
@@ -60,7 +56,7 @@ function ExerciseResult({
         <Li>
           <ResultText>
             <span>Ошибок</span>
-            <span>{numErrors}</span>
+            <span>{numberTypos}</span>
           </ResultText>
         </Li>
         <Li>

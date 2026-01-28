@@ -27,7 +27,7 @@ export const DropdownListWrapper = styled.div<DropdownListWrapperProps>`
   z-index: 0;
 `;
 
-export const TitleWrapper = styled.div<DropdownListWrapperProps>`
+export const TitleWrapper = styled.div<{ $progress: number; $height: number }>`
   position: absolute;
   top: 0;
   left: 0;
@@ -51,14 +51,14 @@ export const TitleWrapper = styled.div<DropdownListWrapperProps>`
     content: '';
     position: absolute;
     top: 0;
-    right: 50%;
+    right: ${({ $progress }) => 100 - $progress * 100}%;
     bottom: 0;
-    left: 0%;
+    left: 0;
     border-radius: ${({ theme, $height: height }) =>
       ((height ?? defaultHeight) * 0.5) / theme.oneRem}rem;
     background-color: ${({ theme }) => theme.colors.primary};
     overflow: hidden;
-    z-index: 0;
+    z-index: -1;
   }
 
   & > ${StyledTitle} {

@@ -13,6 +13,12 @@ interface ExerciseTextRef {
   triggerErrorAnimation: () => void;
 }
 
+interface TypingAchievements {
+  numberTypos: number;
+  noTypos: string;
+  cpm: number;
+}
+
 interface KeyboardSettings {
   isFingerColoring: boolean;
   isShowCurrentKey: boolean;

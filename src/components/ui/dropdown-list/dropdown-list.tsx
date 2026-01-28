@@ -17,6 +17,7 @@ interface DropdownListProps {
   children?: React.ReactNode;
   className?: string;
   isShadow?: boolean;
+  progress?: number;
 }
 
 function DropdownList({
@@ -27,12 +28,22 @@ function DropdownList({
   bgColor,
   children,
   className,
+  progress = 0.01,
 }: DropdownListProps) {
   const [listState, SetState] = useState(false);
 
   const baseId = useId();
   const titleId = `${baseId}-title`;
   const contentId = `${baseId}-content`;
+
+  if (process.env.NODE_ENV !== 'production') {
+    if (progress < 0 || progress > 1) {
+      console.warn(
+        `Loading: progress value ${progress} should be between 0 and 1`
+      );
+      progress = 0;
+    }
+  }
 
   return (
     <DropdownListWrapper
@@ -42,7 +53,7 @@ function DropdownList({
       role="region"
       aria-label="Выпадающий список"
     >
-      <TitleWrapper $height={height}>
+      <TitleWrapper $height={height} $progress={progress}>
         <Title id={titleId} size={'verySmall'} level={titleLevel}>
           {title}
         </Title>

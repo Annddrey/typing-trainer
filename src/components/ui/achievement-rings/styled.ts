@@ -14,6 +14,11 @@ export const RingsWrapper = styled.div<AchievementRingsProps>`
   position: relative;
   width: ${({ size, theme }) => (size ?? 60) / theme.oneRem}rem;
   height: ${({ size, theme }) => (size ?? 60) / theme.oneRem}rem;
+  transition: transform 0.15s ease-in-out;
+
+  &:hover {
+    transform: scale(1.2);
+  }
 `;
 
 export const OneRing = styled(OneRingImg)<Props>`
