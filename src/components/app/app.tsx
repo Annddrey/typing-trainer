@@ -5,19 +5,22 @@ import Program from '@/components/pages/program/program';
 import { GlobalStyle } from './styled';
 import { AppRoute } from '@/consts';
 import Exercise from '@/components/pages/exercise/exercise';
+import ProgramProvider from '@/context/program-context';
 
 function App() {
   return (
-    <BrowserRouter>
-      <GlobalStyle />
-      <Routes>
-        <Route path={AppRoute.MAIN} element={<PageWrapper />}>
-          <Route index element={<MainPage />} />
-          <Route path={AppRoute.PROGRAM} element={<Program />} />
-          <Route path={AppRoute.EXERCISE} element={<Exercise />} />
-        </Route>
-      </Routes>
-    </BrowserRouter>
+    <ProgramProvider>
+      <BrowserRouter>
+        <GlobalStyle />
+        <Routes>
+          <Route path={AppRoute.MAIN} element={<PageWrapper />}>
+            <Route index element={<MainPage />} />
+            <Route path={AppRoute.PROGRAM} element={<Program />} />
+            <Route path={AppRoute.EXERCISE} element={<Exercise />} />
+          </Route>
+        </Routes>
+      </BrowserRouter>
+    </ProgramProvider>
   );
 }
 

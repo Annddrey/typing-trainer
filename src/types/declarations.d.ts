@@ -9,6 +9,27 @@ declare module '*.svg?url' {
   export default content;
 }
 
+type TypingProgram = {
+  id: number;
+  name: string;
+  sections?: ProgramSection[];
+  subsections?: ProgramSubsection[];
+};
+
+type ProgramSection = {
+  id: number;
+  name: string;
+  description: string;
+  subsections: ProgramSubsection[];
+};
+
+type ProgramSubsection = {
+  id: number;
+  name: string;
+  description: string;
+  exercises: string[];
+};
+
 interface ExerciseTextRef {
   triggerErrorAnimation: () => void;
 }

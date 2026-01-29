@@ -1,43 +1,52 @@
-import React, { useState } from 'react';
+import React, { useEffect } from 'react';
 import SectionWrapper from '@/components/layout/section-wrapper/section-wrapper';
 import RingLoading from '@/components/ui/ring-loading/ring-loading';
+import Select, { SelectOption } from '@/components/ui/select/select';
+import { useProgramContext } from '@/context/program-context';
 import {
   RingWrapper,
   SectionInner,
   SelectWrapper,
   StyledPageTitle,
 } from './styled';
-import Select, { SelectOption } from '@/components/ui/select/select';
-
-const languages: SelectOption[] = [
-  {
-    label: 'Английская',
-    value: 'en',
-  },
-  {
-    label: 'Русская',
-    value: 'ru',
-  },
-  {
-    label: 'br',
-    value: 'br',
-  },
-  {
-    label: 'pg',
-    value: 'pg',
-  },
-];
 
 function ProgramHeader() {
-  const [selected, setSelected] = useState(0);
+  const { programs, currentProgram, loadPrograms, setCurrentProgram } =
+    useProgramContext();
+
+  useEffect(() => {
+    loadPrograms();
+  }, [loadPrograms]);
+
+  const layoutOptions =
+    programs.length > 0
+      ? programs.map<SelectOption>((program) => ({
+          label: program.name,
+          value: program.id.toString(),
+        }))
+      : [];
+
+  const selectedIndex = currentProgram
+    ? programs.findIndex((program) => program.id === currentProgram.id)
+    : -1;
+
+  const handleSelect = (index: number) => {
+    if (index >= 0 && programs.length) {
+      setCurrentProgram(programs[index]);
+    }
+  };
+
+  if (selectedIndex === -1 || layoutOptions.length === 0) {
+    return null;
+  }
 
   return (
     <SectionWrapper>
       <SectionInner>
         <RingWrapper>
           <RingLoading progress={0.33}>
-            <StyledPageTitle title={languages[selected].label}>
-              {languages[selected].label}
+            <StyledPageTitle title={layoutOptions[selectedIndex].label}>
+              {layoutOptions[selectedIndex].label}
             </StyledPageTitle>
           </RingLoading>
         </RingWrapper>
@@ -45,9 +54,9 @@ function ProgramHeader() {
         <SelectWrapper>
           <Select
             name="Раcкладка"
-            options={languages}
-            onSelected={setSelected}
-            selectedOptionIndex={selected}
+            options={layoutOptions}
+            onSelected={handleSelect}
+            selectedOptionIndex={selectedIndex}
             height={40}
           />
         </SelectWrapper>

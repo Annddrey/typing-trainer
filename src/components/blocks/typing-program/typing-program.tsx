@@ -1,6 +1,5 @@
 import React from 'react';
 import SectionWrapper from '@/components/layout/section-wrapper/section-wrapper';
-import typingProgram from '@/mocks/typing-program';
 import AchievementRings from '@/components/ui/achievement-rings/achievement-rings';
 import { useTheme } from 'styled-components';
 import { DefaultLink, Li } from '@/components/styled';
@@ -11,20 +10,18 @@ import {
   ProgramList,
   StyledSection,
 } from './styled';
+import { useProgramContext } from '@/context/program-context';
 
-interface TypingProgramProps {
-  program: typeof typingProgram;
-}
-
-function TypingProgram({ program }: TypingProgramProps) {
+function TypingProgram() {
+  const { currentProgram } = useProgramContext();
   const theme = useTheme();
 
   return (
     <StyledSection>
       <SectionWrapper>
         <ProgramList>
-          {program.sections?.length &&
-            program.sections.map((section) => (
+          {currentProgram?.sections?.length &&
+            currentProgram.sections.map((section) => (
               <Li key={section.id}>
                 <DropdownListSection
                   titleLevel={2}
