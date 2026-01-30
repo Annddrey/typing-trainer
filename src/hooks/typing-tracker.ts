@@ -17,6 +17,19 @@ function useTypingTracker(
   const [start, setStart] = useState(0);
   const timeoutRef = useRef<number | null>(null);
 
+  useEffect(() => {
+    setUnfulfilledText(text);
+    setCompletedText('');
+    setNumberErrors(0);
+    setCpm(null);
+    setStart(0);
+
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current);
+      timeoutRef.current = null;
+    }
+  }, [text]);
+
   const statesRef = useRef({
     isInputEnabled,
     completedText,

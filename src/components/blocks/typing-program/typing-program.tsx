@@ -13,7 +13,7 @@ import {
 import { useProgramContext } from '@/context/program-context';
 
 function TypingProgram() {
-  const { currentProgram } = useProgramContext();
+  const { currentProgram, setCurrentExercisePath } = useProgramContext();
   const theme = useTheme();
 
   return (
@@ -21,7 +21,7 @@ function TypingProgram() {
       <SectionWrapper>
         <ProgramList>
           {currentProgram?.sections?.length &&
-            currentProgram.sections.map((section) => (
+            currentProgram.sections.map((section, si) => (
               <Li key={section.id}>
                 <DropdownListSection
                   titleLevel={2}
@@ -31,7 +31,7 @@ function TypingProgram() {
                   progress={+Math.random().toFixed(2)}
                 >
                   {section.subsections &&
-                    section.subsections.map((subsection) => (
+                    section.subsections.map((subsection, ssi) => (
                       <Li key={subsection.id}>
                         <DropdownListSubsection
                           titleLevel={3}
@@ -40,20 +40,29 @@ function TypingProgram() {
                           bgColor={theme.colors.secondaryHover}
                           progress={+Math.random().toFixed(2)}
                         >
-                          {subsection.exercises.map((exercise, i) => (
-                            <Li key={`${subsection.id}-${i}`}>
-                              <DefaultLink
-                                to={AppRoute.EXERCISE}
-                                state={{ exerciseText: exercise }}
-                              >
-                                <AchievementRings
-                                  oneRing={+Math.random().toFixed(2) > 0.5}
-                                  twoRing={+Math.random().toFixed(2) > 0.5}
-                                  threeRing={+Math.random().toFixed(2) > 0.5}
-                                />
-                              </DefaultLink>
-                            </Li>
-                          ))}
+                          {subsection.exercises.map((exercise, ei) => {
+                            return (
+                              <Li key={`${subsection.id}-${ei}`}>
+                                <DefaultLink
+                                  to={AppRoute.EXERCISE}
+                                  state={{ exerciseText: exercise }}
+                                  onClick={() =>
+                                    setCurrentExercisePath({
+                                      sectionIndex: si,
+                                      subsectionIndex: ssi,
+                                      exerciseIndex: ei,
+                                    })
+                                  }
+                                >
+                                  <AchievementRings
+                                    oneRing={+Math.random().toFixed(2) > 0.5}
+                                    twoRing={+Math.random().toFixed(2) > 0.5}
+                                    threeRing={+Math.random().toFixed(2) > 0.5}
+                                  />
+                                </DefaultLink>
+                              </Li>
+                            );
+                          })}
                         </DropdownListSubsection>
                       </Li>
                     ))}

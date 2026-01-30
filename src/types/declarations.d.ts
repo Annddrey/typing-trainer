@@ -12,8 +12,7 @@ declare module '*.svg?url' {
 type TypingProgram = {
   id: number;
   name: string;
-  sections?: ProgramSection[];
-  subsections?: ProgramSubsection[];
+  sections: ProgramSection[];
 };
 
 type ProgramSection = {

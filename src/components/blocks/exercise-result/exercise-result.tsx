@@ -2,7 +2,8 @@ import React from 'react';
 import ThreeStartsImg from '@/assets/three-starts.svg';
 import LightningImg from '@/assets/lightning.svg';
 import StartImg from '@/assets/star.svg';
-import { DefaultLink, Li } from '@/components/styled';
+import { Li } from '@/components/styled';
+import Button from '@/components/ui/button/button';
 import {
   Achievement,
   AchievementsList,
@@ -13,13 +14,13 @@ import {
   ResultText,
   StyledResult,
 } from './styled';
-import Button from '@/components/ui/button/button';
 
 interface ExerciseResultProps {
   cpm: number | null;
   numberTypos: number;
   achievements: TypingAchievements;
   OnClickReturn: () => void;
+  OnNext: () => void;
 }
 
 function ExerciseResult({
@@ -27,6 +28,7 @@ function ExerciseResult({
   numberTypos,
   achievements,
   OnClickReturn,
+  OnNext,
 }: ExerciseResultProps) {
   return (
     <StyledResult>
@@ -71,7 +73,7 @@ function ExerciseResult({
         <Button type="button" buttonStyle="secondary" onClick={OnClickReturn}>
           Еще раз
         </Button>
-        <Button as={DefaultLink} buttonStyle="primary" to="#">
+        <Button buttonStyle="primary" onClick={OnNext}>
           Дальше
         </Button>
       </ButtonsWrapper>

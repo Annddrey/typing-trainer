@@ -25,6 +25,7 @@ import {
   SectionInner,
 } from './styled';
 import { useLocation } from 'react-router-dom';
+import { useProgramContext } from '@/context/program-context';
 
 function Exercise() {
   const errorAnimControls = useRef<ExerciseTextRef>(null);
@@ -32,7 +33,10 @@ function Exercise() {
   const settingsPopupRef = useRef<HTMLDialogElement>(null);
   const [isInputEnabled, setIsInputEnabled] = useState(true);
   const location = useLocation();
-  const { exerciseText } = location.state;
+  const [exerciseText, setExerciseText] = useState(location.state.exerciseText);
+
+  const { setCurrentExercisePath, getNextExercisePath, currentProgram } =
+    useProgramContext();
 
   const {
     keyboardSettings,
@@ -83,6 +87,29 @@ function Exercise() {
   const settingsClickHandler = useCallback(() => {
     setSettingsPopupState(true);
   }, [setSettingsPopupState]);
+
+  const nextHandler = useCallback(() => {
+    const nextExercisePath = getNextExercisePath();
+
+    if (!nextExercisePath)
+      throw new Error('getNextExercisePath returned null (ExerciseResult)');
+
+    const { sectionIndex, subsectionIndex, exerciseIndex } = nextExercisePath;
+
+    const text =
+      currentProgram?.sections[sectionIndex].subsections[subsectionIndex]
+        .exercises[exerciseIndex];
+
+    setCurrentExercisePath(nextExercisePath);
+    setExerciseText(text);
+    returnHandler();
+  }, [
+    currentProgram?.sections,
+    getNextExercisePath,
+    setCurrentExercisePath,
+    setExerciseText,
+    returnHandler,
+  ]);
 
   return (
     <>
@@ -165,6 +192,7 @@ function Exercise() {
           numberTypos={errorCount}
           achievements={{ numberTypos: 2, noTypos: 'без ошибок', cpm: 180 }}
           OnClickReturn={returnHandler}
+          OnNext={nextHandler}
         />
       </Popup>
     </>
