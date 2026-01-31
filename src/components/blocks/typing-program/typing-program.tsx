@@ -45,7 +45,6 @@ function TypingProgram() {
                               <Li key={`${subsection.id}-${ei}`}>
                                 <DefaultLink
                                   to={AppRoute.EXERCISE}
-                                  state={{ exerciseText: exercise }}
                                   onClick={() =>
                                     setCurrentExercisePath({
                                       sectionIndex: si,

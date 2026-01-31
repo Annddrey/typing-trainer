@@ -15,6 +15,17 @@ type TypingProgram = {
   sections: ProgramSection[];
 };
 
+type ExerciseGoals = {
+  minMistakes: number;
+  targetSpeed: number;
+};
+
+type Exercise = {
+  id: number;
+  text: string;
+  goals: ExerciseGoals;
+};
+
 type ProgramSection = {
   id: number;
   name: string;
@@ -26,7 +37,7 @@ type ProgramSubsection = {
   id: number;
   name: string;
   description: string;
-  exercises: string[];
+  exercises: Exercise[];
 };
 
 interface ExerciseTextRef {

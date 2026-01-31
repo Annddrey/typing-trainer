@@ -24,19 +24,17 @@ import {
   RotatingWrapper,
   SectionInner,
 } from './styled';
-import { useLocation } from 'react-router-dom';
 import { useProgramContext } from '@/context/program-context';
 
 function Exercise() {
+  const { nextExercise, getExercise, currentExercisePath } =
+    useProgramContext();
   const errorAnimControls = useRef<ExerciseTextRef>(null);
   const resultsPopupRef = useRef<HTMLDialogElement>(null);
   const settingsPopupRef = useRef<HTMLDialogElement>(null);
   const [isInputEnabled, setIsInputEnabled] = useState(true);
-  const location = useLocation();
-  const [exerciseText, setExerciseText] = useState(location.state.exerciseText);
 
-  const { setCurrentExercisePath, getNextExercisePath, currentProgram } =
-    useProgramContext();
+  const [exercise, setExercise] = useState(getExercise(currentExercisePath));
 
   const {
     keyboardSettings,
@@ -71,7 +69,12 @@ function Exercise() {
     isPressedKey,
     cpm,
     reset,
-  } = useTypingTracker(exerciseText, isInputEnabled, errorHandler, onComplete);
+  } = useTypingTracker(
+    exercise?.text ? exercise?.text : '',
+    isInputEnabled,
+    errorHandler,
+    onComplete
+  );
 
   const resetHandler = useCallback(() => {
     reset();
@@ -89,113 +92,111 @@ function Exercise() {
   }, [setSettingsPopupState]);
 
   const nextHandler = useCallback(() => {
-    const nextExercisePath = getNextExercisePath();
+    const path = nextExercise();
 
-    if (!nextExercisePath)
-      throw new Error('getNextExercisePath returned null (ExerciseResult)');
-
-    const { sectionIndex, subsectionIndex, exerciseIndex } = nextExercisePath;
-
-    const text =
-      currentProgram?.sections[sectionIndex].subsections[subsectionIndex]
-        .exercises[exerciseIndex];
-
-    setCurrentExercisePath(nextExercisePath);
-    setExerciseText(text);
+    setExercise(
+      getExercise(
+        path || {
+          sectionIndex: 0,
+          subsectionIndex: 0,
+          exerciseIndex: 0,
+        }
+      )
+    );
     returnHandler();
-  }, [
-    currentProgram?.sections,
-    getNextExercisePath,
-    setCurrentExercisePath,
-    setExerciseText,
-    returnHandler,
-  ]);
+  }, [getExercise, nextExercise, setExercise, returnHandler]);
 
   return (
-    <>
-      <SectionWrapper>
-        <SectionInner>
-          <VisuallyHiddenText as={'h1'}>
-            Упражнение слепой печати
+    exercise && (
+      <>
+        <SectionWrapper>
+          <SectionInner>
+            <VisuallyHiddenText as={'h1'}>
+              Упражнение слепой печати
+            </VisuallyHiddenText>
+            <LoadingLineWrapper>
+              <LoadingLine
+                progressPercent={
+                  (completedText.length * 100) / exercise.text.length
+                }
+              />
+            </LoadingLineWrapper>
+
+            <ControlOptionsList>
+              <ControlOptionsListItem>
+                <RotatingWrapper>
+                  <SVGButton
+                    icon={ResetButtonImg}
+                    ariaLabel="reset"
+                    onClick={resetHandler}
+                  />
+                </RotatingWrapper>
+              </ControlOptionsListItem>
+
+              <ControlOptionsListItem>
+                <RotatingWrapper>
+                  <SVGButton
+                    icon={SettingsButtonImg}
+                    ariaLabel="keyboarad settings"
+                    onClick={settingsClickHandler}
+                  />
+                </RotatingWrapper>
+              </ControlOptionsListItem>
+            </ControlOptionsList>
+
+            <ExerciseTextWrapper>
+              <ExerciseText
+                ref={errorAnimControls}
+                completedText={completedText}
+                unfulfilledText={unfulfilledText}
+                isCursorBlinks={isPressedKey || !isInputEnabled}
+              />
+            </ExerciseTextWrapper>
+
+            <KeyboardWrapper>
+              <Keyboard
+                {...keyboardSettings}
+                currentKey={unfulfilledText[0]}
+                layout="english"
+              />
+            </KeyboardWrapper>
+          </SectionInner>
+        </SectionWrapper>
+
+        <Popup isActive={isActiveSettingsPopup} ref={settingsPopupRef}>
+          <KeyboardSettins
+            newKeyboardSettings={keyboardSettings}
+            onChangeSettings={changeSettingHandler}
+            onSave={() => {
+              saveHandler();
+              setSettingsPopupState(false);
+            }}
+            onCancel={() => setSettingsPopupState(false)}
+          />
+        </Popup>
+
+        <Popup
+          isActive={isActiveResultPopup}
+          ariaLabelledby="results-title"
+          ref={resultsPopupRef}
+        >
+          <VisuallyHiddenText id="results-title" as={'h2'}>
+            Результаты
           </VisuallyHiddenText>
-          <LoadingLineWrapper>
-            <LoadingLine
-              progressPercent={
-                (completedText.length * 100) / exerciseText.length
-              }
-            />
-          </LoadingLineWrapper>
-
-          <ControlOptionsList>
-            <ControlOptionsListItem>
-              <RotatingWrapper>
-                <SVGButton
-                  icon={ResetButtonImg}
-                  ariaLabel="reset"
-                  onClick={resetHandler}
-                />
-              </RotatingWrapper>
-            </ControlOptionsListItem>
-
-            <ControlOptionsListItem>
-              <RotatingWrapper>
-                <SVGButton
-                  icon={SettingsButtonImg}
-                  ariaLabel="keyboarad settings"
-                  onClick={settingsClickHandler}
-                />
-              </RotatingWrapper>
-            </ControlOptionsListItem>
-          </ControlOptionsList>
-
-          <ExerciseTextWrapper>
-            <ExerciseText
-              ref={errorAnimControls}
-              completedText={completedText}
-              unfulfilledText={unfulfilledText}
-              isCursorBlinks={isPressedKey || !isInputEnabled}
-            />
-          </ExerciseTextWrapper>
-
-          <KeyboardWrapper>
-            <Keyboard
-              {...keyboardSettings}
-              currentKey={unfulfilledText[0]}
-              layout="english"
-            />
-          </KeyboardWrapper>
-        </SectionInner>
-      </SectionWrapper>
-
-      <Popup isActive={isActiveSettingsPopup} ref={settingsPopupRef}>
-        <KeyboardSettins
-          newKeyboardSettings={keyboardSettings}
-          onChangeSettings={changeSettingHandler}
-          onSave={() => {
-            saveHandler();
-            setSettingsPopupState(false);
-          }}
-          onCancel={() => setSettingsPopupState(false)}
-        />
-      </Popup>
-
-      <Popup
-        isActive={isActiveResultPopup}
-        ariaLabelledby="results-title"
-        ref={resultsPopupRef}
-      >
-        <VisuallyHiddenText id="results-title" as={'h2'}>
-          Результаты
-        </VisuallyHiddenText>
-        <ExerciseResult
-          cpm={cpm}
-          numberTypos={errorCount}
-          achievements={{ numberTypos: 2, noTypos: 'без ошибок', cpm: 180 }}
-          OnClickReturn={returnHandler}
-          OnNext={nextHandler}
-        />
-      </Popup>
-    </>
+          <ExerciseResult
+            cpm={cpm}
+            numberTypos={errorCount}
+            achievements={{
+              numberTypos: exercise.goals.minMistakes,
+              noTypos: 'без ошибок',
+              cpm: exercise.goals.targetSpeed,
+            }}
+            OnClickReturn={returnHandler}
+            OnNext={nextHandler}
+          />
+        </Popup>
+      </>
+    )
   );
 }
 

@@ -8,20 +8,22 @@ import {
   useState,
 } from 'react';
 
-interface ProgramContextType {
-  programs: TypingProgram[];
-  currentProgram: TypingProgram | null;
-  loadPrograms: () => Promise<void>;
-  setCurrentProgram: Dispatch<SetStateAction<TypingProgram | null>>;
-  setCurrentExercisePath: Dispatch<SetStateAction<CurrentExercisePath>>;
-  getNextExercisePath: () => CurrentExercisePath | null;
-  isLoading: boolean;
-}
-
-interface CurrentExercisePath {
+interface ExercisePath {
   sectionIndex: number;
   subsectionIndex: number;
   exerciseIndex: number;
+}
+
+interface ProgramContextType {
+  programs: TypingProgram[];
+  currentProgram: TypingProgram | null;
+  currentExercisePath: ExercisePath;
+  getExercise: (_path: ExercisePath) => Exercise | undefined;
+  loadPrograms: () => Promise<void>;
+  setCurrentProgram: Dispatch<SetStateAction<TypingProgram | null>>;
+  setCurrentExercisePath: Dispatch<SetStateAction<ExercisePath>>;
+  nextExercise: () => ExercisePath | null;
+  isLoading: boolean;
 }
 
 const ProgramContext = createContext<ProgramContextType | null>(null);
@@ -40,12 +42,11 @@ function ProgramProvider({ children }: { children: React.ReactNode }) {
   const [currentProgram, setCurrentProgram] = useState<TypingProgram | null>(
     null
   );
-  const [currentExercisePath, setCurrentExercisePath] =
-    useState<CurrentExercisePath>({
-      sectionIndex: 0,
-      subsectionIndex: 0,
-      exerciseIndex: 0,
-    });
+  const [currentExercisePath, setCurrentExercisePath] = useState<ExercisePath>({
+    sectionIndex: 0,
+    subsectionIndex: 0,
+    exerciseIndex: 0,
+  });
 
   const loadPrograms = useCallback(async () => {
     setIsLoading(true);
@@ -56,7 +57,7 @@ function ProgramProvider({ children }: { children: React.ReactNode }) {
     setIsLoading(false);
   }, []);
 
-  const getNextExercisePath = useCallback((): CurrentExercisePath | null => {
+  const nextExercise = useCallback(() => {
     const { sectionIndex, subsectionIndex, exerciseIndex } =
       currentExercisePath;
 
@@ -67,33 +68,59 @@ function ProgramProvider({ children }: { children: React.ReactNode }) {
     const currentExercises = currentSubsections[subsectionIndex].exercises;
 
     if (exerciseIndex + 1 < currentExercises.length) {
-      return { ...currentExercisePath, exerciseIndex: exerciseIndex + 1 };
+      const path = {
+        ...currentExercisePath,
+        exerciseIndex: exerciseIndex + 1,
+      };
+      setCurrentExercisePath(path);
+
+      return path;
     } else if (subsectionIndex + 1 < currentSubsections.length) {
-      return {
+      const path = {
         ...currentExercisePath,
         subsectionIndex: subsectionIndex + 1,
         exerciseIndex: 0,
       };
+      setCurrentExercisePath(path);
+      return path;
     } else if (sectionIndex + 1 < currentSections.length) {
-      return {
+      const path = {
         sectionIndex: sectionIndex + 1,
         subsectionIndex: 0,
         exerciseIndex: 0,
       };
+      setCurrentExercisePath(path);
+      return path;
     } else {
-      return { sectionIndex: 0, subsectionIndex: 0, exerciseIndex: 0 };
+      const path = {
+        sectionIndex: 0,
+        subsectionIndex: 0,
+        exerciseIndex: 0,
+      };
+      setCurrentExercisePath(path);
+      return path;
     }
   }, [currentExercisePath, currentProgram]);
+
+  const getExercise = useCallback(
+    (path: ExercisePath) =>
+      currentProgram?.sections[path.sectionIndex].subsections[
+        path.subsectionIndex
+      ].exercises[path.exerciseIndex],
+    [currentProgram]
+  );
 
   return (
     <ProgramContext.Provider
       value={{
         programs,
         currentProgram,
+        currentExercisePath,
         loadPrograms,
         setCurrentProgram,
         setCurrentExercisePath,
-        getNextExercisePath,
+        getExercise,
+        nextExercise,
         isLoading,
       }}
     >
