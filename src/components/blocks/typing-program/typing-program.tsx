@@ -1,6 +1,8 @@
 import React from 'react';
 import SectionWrapper from '@/components/layout/section-wrapper/section-wrapper';
 import AchievementRings from '@/components/ui/achievement-rings/achievement-rings';
+import { useProgramContext } from '@/context/program-context';
+import { useProgressContext } from '@/context/progress-context';
 import { useTheme } from 'styled-components';
 import { DefaultLink, Li } from '@/components/styled';
 import { AppRoute } from '@/consts';
@@ -10,10 +12,10 @@ import {
   ProgramList,
   StyledSection,
 } from './styled';
-import { useProgramContext } from '@/context/program-context';
 
 function TypingProgram() {
-  const { currentProgram, setCurrentExercisePath } = useProgramContext();
+  const { currentProgram, setCurrentExerciseId } = useProgramContext();
+  const { getExerciseProgress } = useProgressContext();
   const theme = useTheme();
 
   return (
@@ -21,7 +23,7 @@ function TypingProgram() {
       <SectionWrapper>
         <ProgramList>
           {currentProgram?.sections?.length &&
-            currentProgram.sections.map((section, si) => (
+            currentProgram.sections.map((section) => (
               <Li key={section.id}>
                 <DropdownListSection
                   titleLevel={2}
@@ -31,7 +33,7 @@ function TypingProgram() {
                   progress={+Math.random().toFixed(2)}
                 >
                   {section.subsections &&
-                    section.subsections.map((subsection, ssi) => (
+                    section.subsections.map((subsection) => (
                       <Li key={subsection.id}>
                         <DropdownListSubsection
                           titleLevel={3}
@@ -41,22 +43,24 @@ function TypingProgram() {
                           progress={+Math.random().toFixed(2)}
                         >
                           {subsection.exercises.map((exercise, ei) => {
+                            const exerciseProgress = getExerciseProgress(
+                              exercise.id
+                            );
+                            if (!exerciseProgress)
+                              console.warn('exerciseProgress = undefined');
+
                             return (
                               <Li key={`${subsection.id}-${ei}`}>
                                 <DefaultLink
                                   to={AppRoute.EXERCISE}
                                   onClick={() =>
-                                    setCurrentExercisePath({
-                                      sectionIndex: si,
-                                      subsectionIndex: ssi,
-                                      exerciseIndex: ei,
-                                    })
+                                    setCurrentExerciseId(exercise.id)
                                   }
                                 >
                                   <AchievementRings
-                                    oneRing={+Math.random().toFixed(2) > 0.5}
-                                    twoRing={+Math.random().toFixed(2) > 0.5}
-                                    threeRing={+Math.random().toFixed(2) > 0.5}
+                                    oneRing={exerciseProgress?.minMistakes}
+                                    twoRing={exerciseProgress?.noMistakes}
+                                    threeRing={exerciseProgress?.targetSpeed}
                                   />
                                 </DefaultLink>
                               </Li>

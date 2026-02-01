@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 type ErrorHandler = () => void;
-type CompleteHandler = () => void;
+type CompleteHandler = (_mistakes: number, _cpm: number) => void;
 
 function useTypingTracker(
   text: string,
@@ -34,7 +34,7 @@ function useTypingTracker(
     isInputEnabled,
     completedText,
     unfulfilledText,
-    numberErrors: errorCount,
+    errorCount,
     isPressedKey,
     cpm,
     start,
@@ -45,7 +45,7 @@ function useTypingTracker(
       isInputEnabled,
       completedText,
       unfulfilledText,
-      numberErrors: errorCount,
+      errorCount,
       isPressedKey,
       cpm,
       start,
@@ -108,13 +108,13 @@ function useTypingTracker(
           const seconds = (end - current.start) / 1000;
           const newCpm = Math.round((newCompleted.length / seconds) * 60);
           setCpm(newCpm);
-          onComplete();
+          onComplete(current.errorCount, newCpm);
         }
       } else if (
         current.unfulfilledText !== '' &&
         current.completedText !== ''
       ) {
-        setNumberErrors(current.numberErrors + 1);
+        setNumberErrors(current.errorCount + 1);
         errorHandler();
       } else {
         errorHandler();

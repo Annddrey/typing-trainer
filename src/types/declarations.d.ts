@@ -40,23 +40,40 @@ type ProgramSubsection = {
   exercises: Exercise[];
 };
 
-interface ExerciseTextRef {
+type ExerciseTextRef = {
   triggerErrorAnimation: () => void;
-}
+};
 
-interface TypingAchievements {
+type TypingAchievements = {
   numberTypos: number;
   noTypos: string;
   cpm: number;
-}
+};
 
-interface KeyboardSettings {
+type KeyboardSettings = {
   isFingerColoring: boolean;
   isShowCurrentKey: boolean;
   isShowKeyboard: boolean;
-}
+};
 
-interface FocusOptions {
+type FocusOptions = {
   preventScroll?: boolean;
   focusVisible?: boolean;
-}
+};
+
+type ExerciseResault = {
+  mistakes: number;
+  speed: number;
+};
+type ExerciseProgress = {
+  minMistakes: boolean;
+  noMistakes: boolean;
+  targetSpeed: boolean;
+};
+
+type ProgramProgress = {
+  programId: number;
+  exercises: {
+    [exerciseId: number]: ExerciseProgress;
+  };
+};

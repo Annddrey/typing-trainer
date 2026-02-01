@@ -6,20 +6,23 @@ import { GlobalStyle } from './styled';
 import { AppRoute } from '@/consts';
 import Exercise from '@/components/pages/exercise/exercise';
 import ProgramProvider from '@/context/program-context';
+import ProgressProvider from '@/context/progress-context';
 
 function App() {
   return (
     <ProgramProvider>
-      <BrowserRouter>
-        <GlobalStyle />
-        <Routes>
-          <Route path={AppRoute.MAIN} element={<PageWrapper />}>
-            <Route index element={<MainPage />} />
-            <Route path={AppRoute.PROGRAM} element={<Program />} />
-            <Route path={AppRoute.EXERCISE} element={<Exercise />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
+      <ProgressProvider>
+        <BrowserRouter>
+          <GlobalStyle />
+          <Routes>
+            <Route path={AppRoute.MAIN} element={<PageWrapper />}>
+              <Route index element={<MainPage />} />
+              <Route path={AppRoute.PROGRAM} element={<Program />} />
+              <Route path={AppRoute.EXERCISE} element={<Exercise />} />
+            </Route>
+          </Routes>
+        </BrowserRouter>
+      </ProgressProvider>
     </ProgramProvider>
   );
 }

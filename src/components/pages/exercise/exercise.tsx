@@ -25,16 +25,23 @@ import {
   SectionInner,
 } from './styled';
 import { useProgramContext } from '@/context/program-context';
+import { useProgressContext } from '@/context/progress-context';
 
 function Exercise() {
-  const { nextExercise, getExercise, currentExercisePath } =
-    useProgramContext();
+  const { nextExercise, getCurrentExercise, getExercise } = useProgramContext();
+  const { updateExerciseProgress } = useProgressContext();
   const errorAnimControls = useRef<ExerciseTextRef>(null);
   const resultsPopupRef = useRef<HTMLDialogElement>(null);
   const settingsPopupRef = useRef<HTMLDialogElement>(null);
   const [isInputEnabled, setIsInputEnabled] = useState(true);
+  const [achievements, setAchievements] = useState<ExerciseProgress>({
+    minMistakes: false,
+    noMistakes: false,
+    targetSpeed: false,
+  });
+  const [exercise, setExercise] = useState(getCurrentExercise());
 
-  const [exercise, setExercise] = useState(getExercise(currentExercisePath));
+  if (!exercise) throw new Error('exercise undefined');
 
   const {
     keyboardSettings,
@@ -58,9 +65,15 @@ function Exercise() {
     errorAnimControls.current?.triggerErrorAnimation();
   }, []);
 
-  const onComplete = useCallback(() => {
-    setResultPopupState(true);
-  }, [setResultPopupState]);
+  const onComplete = useCallback(
+    (errorCount: number, cpm: number) => {
+      setResultPopupState(true);
+
+      const progress = updateExerciseProgress(exercise.id, errorCount, cpm);
+      if (progress) setAchievements(progress);
+    },
+    [setResultPopupState, updateExerciseProgress, exercise.id]
+  );
 
   const {
     completedText,
@@ -92,19 +105,13 @@ function Exercise() {
   }, [setSettingsPopupState]);
 
   const nextHandler = useCallback(() => {
-    const path = nextExercise();
+    const nextExerciseId = nextExercise();
 
-    setExercise(
-      getExercise(
-        path || {
-          sectionIndex: 0,
-          subsectionIndex: 0,
-          exerciseIndex: 0,
-        }
-      )
-    );
+    if (!nextExerciseId) console.warn('nextExercise returned undefined');
+    else setExercise(getExercise(nextExerciseId));
+
     returnHandler();
-  }, [getExercise, nextExercise, setExercise, returnHandler]);
+  }, [nextExercise, setExercise, returnHandler, getExercise]);
 
   return (
     exercise && (
@@ -186,7 +193,8 @@ function Exercise() {
           <ExerciseResult
             cpm={cpm}
             numberTypos={errorCount}
-            achievements={{
+            achievements={achievements}
+            goals={{
               numberTypos: exercise.goals.minMistakes,
               noTypos: 'без ошибок',
               cpm: exercise.goals.targetSpeed,

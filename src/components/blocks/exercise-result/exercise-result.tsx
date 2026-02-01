@@ -18,7 +18,8 @@ import {
 interface ExerciseResultProps {
   cpm: number | null;
   numberTypos: number;
-  achievements: TypingAchievements;
+  achievements: ExerciseProgress;
+  goals: TypingAchievements;
   OnClickReturn: () => void;
   OnNext: () => void;
 }
@@ -27,29 +28,30 @@ function ExerciseResult({
   cpm,
   numberTypos,
   achievements,
+  goals,
   OnClickReturn,
   OnNext,
 }: ExerciseResultProps) {
   return (
     <StyledResult>
       <AchievementsList>
-        <AchievementsListItem $isDone={numberTypos <= achievements.numberTypos}>
+        <AchievementsListItem $isDone={achievements.minMistakes}>
           <Achievement>
             <StartImg aria-hidden="true" focusable="false" />
 
-            <AchievementText>{achievements.numberTypos} ошибки</AchievementText>
+            <AchievementText>{goals.numberTypos} ошибки</AchievementText>
           </Achievement>
         </AchievementsListItem>
-        <AchievementsListItem $isDone={numberTypos === 0}>
+        <AchievementsListItem $isDone={achievements.noMistakes}>
           <Achievement>
             <ThreeStartsImg aria-hidden="true" focusable="false" />
-            <AchievementText>{achievements.noTypos}</AchievementText>
+            <AchievementText>{goals.noTypos}</AchievementText>
           </Achievement>
         </AchievementsListItem>
-        <AchievementsListItem $isDone={cpm !== null && cpm >= achievements.cpm}>
+        <AchievementsListItem $isDone={achievements.targetSpeed}>
           <Achievement>
             <LightningImg aria-hidden="true" focusable="false" />
-            <AchievementText>{achievements.cpm} с/м</AchievementText>
+            <AchievementText>{goals.cpm} с/м</AchievementText>
           </Achievement>
         </AchievementsListItem>
       </AchievementsList>

@@ -16,8 +16,8 @@ const english: TypingProgram = {
               id: 111,
               text: 'jjjjjjjjjjjjjjjjjjjj',
               goals: {
-                minMistakes: 1,
-                targetSpeed: 100,
+                minMistakes: 2,
+                targetSpeed: 180,
               },
             },
             {
@@ -25,7 +25,7 @@ const english: TypingProgram = {
               text: 'j jj j jjj j jj j jjj',
               goals: {
                 minMistakes: 2,
-                targetSpeed: 100,
+                targetSpeed: 180,
               },
             },
             {
@@ -33,7 +33,7 @@ const english: TypingProgram = {
               text: 'jj j jjj jj jj j jjj jj',
               goals: {
                 minMistakes: 2,
-                targetSpeed: 120,
+                targetSpeed: 180,
               },
             },
           ],

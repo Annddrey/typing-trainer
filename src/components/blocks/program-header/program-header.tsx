@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import SectionWrapper from '@/components/layout/section-wrapper/section-wrapper';
 import RingLoading from '@/components/ui/ring-loading/ring-loading';
 import Select, { SelectOption } from '@/components/ui/select/select';
@@ -11,12 +11,7 @@ import {
 } from './styled';
 
 function ProgramHeader() {
-  const { programs, currentProgram, loadPrograms, setCurrentProgram } =
-    useProgramContext();
-
-  useEffect(() => {
-    loadPrograms();
-  }, [loadPrograms]);
+  const { programs, currentProgram, setCurrentProgram } = useProgramContext();
 
   const layoutOptions =
     programs.length > 0
