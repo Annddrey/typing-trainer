@@ -15,7 +15,8 @@ import {
 
 function TypingProgram() {
   const { currentProgram, setCurrentExerciseId } = useProgramContext();
-  const { getExerciseProgress } = useProgressContext();
+  const { getExerciseProgress, getSectionProgress, getSubsectionProgress } =
+    useProgressContext();
   const theme = useTheme();
 
   return (
@@ -30,7 +31,7 @@ function TypingProgram() {
                   title={section.name}
                   height={65}
                   isShadow
-                  progress={+Math.random().toFixed(2)}
+                  progress={getSectionProgress(section.id)}
                 >
                   {section.subsections &&
                     section.subsections.map((subsection) => (
@@ -40,7 +41,10 @@ function TypingProgram() {
                           title={subsection.name}
                           height={40}
                           bgColor={theme.colors.secondaryHover}
-                          progress={+Math.random().toFixed(2)}
+                          progress={getSubsectionProgress(
+                            section.id,
+                            subsection.id
+                          )}
                         >
                           {subsection.exercises.map((exercise, ei) => {
                             const exerciseProgress = getExerciseProgress(
