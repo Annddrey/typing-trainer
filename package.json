@@ -15,6 +15,7 @@
     "build": "webpack --mode production",
     "start": "webpack serve --mode development",
     "dev": "webpack serve --mode development --open",
+    "test": "vitest run",
     "lint": "eslint --ext .js,.jsx ./src/",
     "lint:fix": "eslint --ext .js,.jsx ./src/ --fix",
     "format": "prettier --write src/**/*.{js,jsx,json,css}",
@@ -123,7 +124,8 @@
     "typescript": "^5.9.3",
     "webpack": "^5.89.0",
     "webpack-cli": "^5.1.0",
-    "webpack-dev-server": "^5.2.2"
+    "webpack-dev-server": "^5.2.2",
+    "vitest": "^2.1.8"
   },
   "author": "",
   "license": "ISC"

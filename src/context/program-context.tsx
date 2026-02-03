@@ -6,14 +6,20 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useMemo,
   useState,
 } from 'react';
+import {
+  buildExerciseById,
+  getAllExercises,
+  getNextExerciseId,
+} from './program-helpers';
 
 interface ProgramContextType {
   programs: TypingProgram[];
   currentProgram: TypingProgram | null;
   getCurrentExercise: () => Exercise | undefined;
-  getExercise: (_exercise: number) => Exercise | undefined;
+  getExercise: (_exerciseId: number) => Exercise | undefined;
   setCurrentProgram: Dispatch<SetStateAction<TypingProgram | null>>;
   setCurrentExerciseId: Dispatch<SetStateAction<number | null>>;
   nextExercise: () => number | undefined;
@@ -41,9 +47,12 @@ function ProgramProvider({ children }: { children: React.ReactNode }) {
   );
 
   useEffect(() => {
+    let isActive = true;
     const loadPrograms = async () => {
       setIsLoading(true);
       await new Promise((resolve) => setTimeout(resolve, 500));
+
+      if (!isActive) return;
 
       setPrograms(TypingPrograms);
       setCurrentProgram(TypingPrograms[0] || null);
@@ -51,60 +60,40 @@ function ProgramProvider({ children }: { children: React.ReactNode }) {
     };
 
     loadPrograms();
+
+    return () => {
+      isActive = false;
+    };
   }, []);
 
+  const allExercises = useMemo(
+    () => getAllExercises(currentProgram),
+    [currentProgram]
+  );
+  const exerciseById = useMemo(
+    () => buildExerciseById(allExercises),
+    [allExercises]
+  );
+
   const getCurrentExercise = useCallback(() => {
-    if (!currentExerciseId || currentExerciseId == null) return;
+    if (currentExerciseId == null) return;
 
-    let currentExercise;
-    currentProgram?.sections.forEach((section) => {
-      section.subsections.forEach((subsection) => {
-        subsection.exercises.forEach((exercise) => {
-          if (exercise.id === currentExerciseId) currentExercise = exercise;
-        });
-      });
-    });
-
-    return currentExercise;
-  }, [currentExerciseId, currentProgram]);
+    return exerciseById.get(currentExerciseId);
+  }, [currentExerciseId, exerciseById]);
 
   const nextExercise = useCallback(() => {
     if (!currentProgram) return;
 
-    const allExercises = currentProgram.sections.flatMap((section) =>
-      section.subsections.flatMap((subsection) => subsection.exercises)
-    );
-
-    const currentIndex = allExercises.findIndex(
-      (exercise) => exercise.id === currentExerciseId
-    );
-
-    if (currentIndex === allExercises.length - 1) {
-      setCurrentExerciseId(allExercises[0]?.id);
-      return allExercises[0]?.id;
-    }
-
-    const nextId = allExercises[currentIndex + 1].id;
+    const nextId = getNextExerciseId(allExercises, currentExerciseId);
     setCurrentExerciseId(nextId);
-    return nextId;
-  }, [currentExerciseId, currentProgram]);
+    return nextId ?? undefined;
+  }, [allExercises, currentExerciseId, currentProgram]);
 
   const getExercise = useCallback(
     (exerciseId: number) => {
-      if (!currentProgram) return;
-
-      let currentExercise;
-      currentProgram?.sections.forEach((section) => {
-        section.subsections.forEach((subsection) => {
-          subsection.exercises.forEach((exercise) => {
-            if (exercise.id === exerciseId) currentExercise = exercise;
-          });
-        });
-      });
-
-      return currentExercise;
+      return exerciseById.get(exerciseId);
     },
-    [currentProgram]
+    [exerciseById]
   );
 
   return (
