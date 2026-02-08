@@ -5,8 +5,8 @@ import Program from '@/components/pages/program/program';
 import { GlobalStyle } from './styled';
 import { AppRoute } from '@/consts';
 import Exercise from '@/components/pages/exercise/exercise';
-import ProgramProvider from '@/context/program-context';
-import ProgressProvider from '@/context/progress-context';
+import ProgramProvider from '@/context/program-context/program-context';
+import ProgressProvider from '@/context/progress-context/progress-context';
 
 function App() {
   return (

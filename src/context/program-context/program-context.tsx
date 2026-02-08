@@ -18,6 +18,8 @@ import {
 interface ProgramContextType {
   programs: TypingProgram[];
   currentProgram: TypingProgram | null;
+  exerciseById: Map<number, Exercise>;
+  allExercises: Exercise[];
   getCurrentExercise: () => Exercise | undefined;
   getExercise: (_exerciseId: number) => Exercise | undefined;
   setCurrentProgram: Dispatch<SetStateAction<TypingProgram | null>>;
@@ -70,6 +72,7 @@ function ProgramProvider({ children }: { children: React.ReactNode }) {
     () => getAllExercises(currentProgram),
     [currentProgram]
   );
+
   const exerciseById = useMemo(
     () => buildExerciseById(allExercises),
     [allExercises]
@@ -101,6 +104,8 @@ function ProgramProvider({ children }: { children: React.ReactNode }) {
       value={{
         programs,
         currentProgram,
+        allExercises,
+        exerciseById,
         setCurrentProgram,
         setCurrentExerciseId,
         getCurrentExercise,

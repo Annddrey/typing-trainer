@@ -1,8 +1,8 @@
 import React from 'react';
 import SectionWrapper from '@/components/layout/section-wrapper/section-wrapper';
 import AchievementRings from '@/components/ui/achievement-rings/achievement-rings';
-import { useProgramContext } from '@/context/program-context';
-import { useProgressContext } from '@/context/progress-context';
+import { useProgramContext } from '@/context/program-context/program-context';
+import { useProgressContext } from '@/context/progress-context/progress-context';
 import { useTheme } from 'styled-components';
 import { DefaultLink, Li } from '@/components/styled';
 import { AppRoute } from '@/consts';

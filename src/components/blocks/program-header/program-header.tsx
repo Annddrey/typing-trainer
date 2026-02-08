@@ -2,7 +2,7 @@ import React from 'react';
 import SectionWrapper from '@/components/layout/section-wrapper/section-wrapper';
 import RingLoading from '@/components/ui/ring-loading/ring-loading';
 import Select, { SelectOption } from '@/components/ui/select/select';
-import { useProgramContext } from '@/context/program-context';
+import { useProgramContext } from '@/context/program-context/program-context';
 import {
   RingWrapper,
   SectionInner,

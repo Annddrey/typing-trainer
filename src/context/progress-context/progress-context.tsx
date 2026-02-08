@@ -1,12 +1,15 @@
-import { useProgramContext } from './program-context';
+import { useProgramContext } from '@/context/program-context/program-context';
 import typingProgress from '@/mocks/typing-progress';
 import {
   createContext,
   useCallback,
   useContext,
   useEffect,
+  useMemo,
+  useRef,
   useState,
 } from 'react';
+import { calculatingUnitProgress } from './progress-helpers';
 
 interface ProgressContextType {
   progress: ProgramProgress[];
@@ -24,6 +27,12 @@ interface ProgressContextType {
   ) => number | undefined;
 }
 
+const INIT_PROGRESS = {
+  minMistakes: false,
+  noMistakes: false,
+  targetSpeed: false,
+};
+
 const ProgressContext = createContext<ProgressContextType | null>(null);
 
 export const useProgressContext = () => {
@@ -37,42 +46,45 @@ export const useProgressContext = () => {
 function ProgressProvider({ children }: { children: React.ReactNode }) {
   const [isLoading, setIsLoading] = useState(false);
   const [progress, setProgress] = useState<ProgramProgress[]>([]);
+  const progressRef = useRef<ProgramProgress[]>(progress);
+  progressRef.current = progress;
   const { currentProgram, getExercise } = useProgramContext();
 
   useEffect(() => {
+    let isActive = true;
     const loadProgress = async () => {
       setIsLoading(true);
 
       await new Promise((resolve) => setTimeout(resolve, 300));
 
+      if (!isActive) return;
+
       setProgress(typingProgress);
       setIsLoading(false);
     };
+
     loadProgress();
+
+    return () => {
+      isActive = false;
+    };
   }, []);
+
+  const currentProgramProgress = useMemo(() => {
+    if (currentProgram)
+      return progress.find((p) => p.programId === currentProgram.id);
+  }, [currentProgram, progress]);
 
   const getExerciseProgress = useCallback(
     (exerciseId: number) => {
       if (!currentProgram) return;
 
-      const initResults = {
-        minMistakes: false,
-        noMistakes: false,
-        targetSpeed: false,
-      };
-
-      const progressIndex = progress.findIndex(
-        (p) => p.programId === currentProgram.id
-      );
-
-      if (progressIndex === -1) return initResults;
-
-      const exercise = progress[progressIndex].exercises[exerciseId];
+      const exercise = currentProgramProgress?.exercises[exerciseId];
       if (exercise) return exercise;
 
-      return initResults;
+      return INIT_PROGRESS;
     },
-    [currentProgram, progress]
+    [currentProgram, currentProgramProgress]
   );
 
   const updateExerciseProgress = useCallback(
@@ -86,17 +98,18 @@ function ProgressProvider({ children }: { children: React.ReactNode }) {
       const exerciseGoals = getExercise(exerciseId)?.goals;
       if (!exerciseGoals) return;
 
-      const prevResults = getExerciseProgress(exerciseId);
-      if (!prevResults) return;
+      const programProgress = progressRef.current.find(
+        (p) => p.programId === currentProgram.id
+      );
+      const prevResults =
+        programProgress?.exercises[exerciseId] ?? INIT_PROGRESS;
 
       const exerciseResults = {
-        minMistakes: !prevResults.minMistakes
-          ? mistakes <= exerciseGoals.minMistakes
-          : true,
-        noMistakes: !prevResults.noMistakes ? mistakes === 0 : true,
-        targetSpeed: !prevResults.targetSpeed
-          ? speed >= exerciseGoals.targetSpeed
-          : true,
+        minMistakes:
+          prevResults.minMistakes || mistakes <= exerciseGoals.minMistakes,
+        noMistakes: prevResults.noMistakes || mistakes === 0,
+        targetSpeed:
+          prevResults.targetSpeed || speed >= exerciseGoals.targetSpeed,
       };
 
       setProgress((prev) => {
@@ -128,10 +141,9 @@ function ProgressProvider({ children }: { children: React.ReactNode }) {
             : program
         );
       });
-
       return exerciseResults;
     },
-    [currentProgram, getExercise, getExerciseProgress]
+    [currentProgram, getExercise]
   );
 
   const getSectionProgress = useCallback(
@@ -142,41 +154,21 @@ function ProgressProvider({ children }: { children: React.ReactNode }) {
         (section) => section.id === sectionId
       );
 
-      if (!section) return 0;
+      if (!section) return;
 
-      const programIndex = progress.findIndex(
-        (p) => p.programId === currentProgram.id
+      const idExercises = new Set(
+        section.subsections.flatMap((sub) => sub.exercises.map((e) => e.id))
       );
 
-      if (programIndex === -1) return 0;
-
-      const allSectionExercisesId = section.subsections.flatMap((sub) =>
-        sub.exercises.map((e) => e.id)
-      );
-
-      const sectionProgress = Object.entries(
-        progress[programIndex].exercises
-      ).filter(([id]) => allSectionExercisesId.includes(Number(id)));
-
-      const sumProgress = sectionProgress.reduce((total, [, progress]) => {
-        if (progress.minMistakes) total++;
-        if (progress.noMistakes) total++;
-        if (progress.targetSpeed) total++;
-        return total;
-      }, 0);
-
-      const result = (sumProgress * 100) / (allSectionExercisesId.length * 3);
-      return Math.round(result) / 100;
+      if (!currentProgramProgress) return 0;
+      return calculatingUnitProgress(idExercises, currentProgramProgress);
     },
-    [currentProgram, progress]
+    [currentProgram, currentProgramProgress]
   );
 
   const getSubsectionProgress = useCallback(
     (sectionId: number, subsectionId: number) => {
       if (!currentProgram) return;
-
-      const program = progress.find((p) => p.programId === currentProgram.id);
-      if (!program) return 0;
 
       const subsection = currentProgram.sections
         .find((section) => section.id === sectionId)
@@ -184,23 +176,12 @@ function ProgressProvider({ children }: { children: React.ReactNode }) {
 
       if (!subsection) return;
 
-      const exercises = subsection.exercises.map((e) => e.id);
+      const idExercises = new Set(subsection.exercises.map((e) => e.id));
 
-      const subsectionExercises = Object.entries(program.exercises).filter(
-        ([id]) => exercises.includes(Number(id))
-      );
-
-      const sumProgress = subsectionExercises.reduce((total, [, progress]) => {
-        if (progress.minMistakes) total++;
-        if (progress.noMistakes) total++;
-        if (progress.targetSpeed) total++;
-        return total;
-      }, 0);
-
-      const result = (sumProgress * 100) / (exercises.length * 3);
-      return Math.round(result) / 100;
+      if (!currentProgramProgress) return 0;
+      return calculatingUnitProgress(idExercises, currentProgramProgress);
     },
-    [currentProgram, progress]
+    [currentProgram, currentProgramProgress]
   );
 
   return (

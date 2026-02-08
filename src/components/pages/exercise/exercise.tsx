@@ -1,4 +1,4 @@
-import React, { useCallback, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import ResetButtonImg from '@/assets/reset.svg';
 import SettingsButtonImg from '@/assets/settings.svg';
 import ExerciseResult from '@/components/blocks/exercise-result/exercise-result';
@@ -10,6 +10,10 @@ import { VisuallyHiddenText } from '@/components/styled';
 import Keyboard from '@/components/ui/keyboard/keyboard';
 import Popup from '@/components/ui/popup/popup';
 import KeyboardSettins from '@/components/blocks/keyboard-settings/keyboard-settings';
+import { useProgramContext } from '@/context/program-context/program-context';
+import { useProgressContext } from '@/context/progress-context/progress-context';
+import { useNavigate } from 'react-router-dom';
+import { AppRoute } from '@/consts';
 import {
   useOnscreenKeyboardSettings,
   usePopupController,
@@ -24,12 +28,12 @@ import {
   RotatingWrapper,
   SectionInner,
 } from './styled';
-import { useProgramContext } from '@/context/program-context';
-import { useProgressContext } from '@/context/progress-context';
 
 function Exercise() {
-  const { nextExercise, getCurrentExercise, getExercise } = useProgramContext();
+  const { nextExercise, getCurrentExercise, getExercise, isLoading } =
+    useProgramContext();
   const { updateExerciseProgress } = useProgressContext();
+  const navigate = useNavigate();
   const errorAnimControls = useRef<ExerciseTextRef>(null);
   const resultsPopupRef = useRef<HTMLDialogElement>(null);
   const settingsPopupRef = useRef<HTMLDialogElement>(null);
@@ -41,7 +45,11 @@ function Exercise() {
   });
   const [exercise, setExercise] = useState(getCurrentExercise());
 
-  if (!exercise) throw new Error('exercise undefined');
+  useEffect(() => {
+    if (!isLoading && !exercise) {
+      navigate(AppRoute.PROGRAM, { replace: true });
+    }
+  }, [exercise, isLoading, navigate]);
 
   const {
     keyboardSettings,
@@ -65,14 +73,17 @@ function Exercise() {
     errorAnimControls.current?.triggerErrorAnimation();
   }, []);
 
+  const exerciseId = exercise?.id;
+
   const onComplete = useCallback(
     (errorCount: number, cpm: number) => {
+      if (!exerciseId) return;
       setResultPopupState(true);
 
-      const progress = updateExerciseProgress(exercise.id, errorCount, cpm);
+      const progress = updateExerciseProgress(exerciseId, errorCount, cpm);
       if (progress) setAchievements(progress);
     },
-    [setResultPopupState, updateExerciseProgress, exercise.id]
+    [exerciseId, setResultPopupState, updateExerciseProgress]
   );
 
   const {
