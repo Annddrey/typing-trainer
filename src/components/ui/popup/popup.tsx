@@ -5,7 +5,7 @@ import { CloseButtonWrapper, PopupBackground, StyledPopup } from './styled';
 
 interface PopupProps {
   children: React.ReactNode;
-  isActive: boolean;
+  isActive?: boolean;
   ariaLabelledby?: string;
   closeButtonRef?: React.RefObject<HTMLButtonElement | null>;
   onClickClose?: () => void;

@@ -41,8 +41,8 @@ export const StyledPopup = styled.div`
 
 export const CloseButtonWrapper = styled.div`
   position: absolute;
-  top: 1.25rem;
-  right: 1.25rem;
+  top: 1.5rem;
+  right: 1.5rem;
   width: 1.375rem;
   margin-top: -0.4rem;
   margin-right: -0.4rem;
@@ -50,7 +50,7 @@ export const CloseButtonWrapper = styled.div`
   @media (min-width: ${Breakpoints.Desktop}) {
     top: 2.5rem;
     right: 2.5rem;
-    width: 2.0625rem;
+    width: 1.75rem;
   }
 
   & > * {

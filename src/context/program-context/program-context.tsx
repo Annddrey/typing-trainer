@@ -1,4 +1,3 @@
-import TypingPrograms from '@/mocks/typing-program';
 import {
   createContext,
   Dispatch,
@@ -52,12 +51,20 @@ function ProgramProvider({ children }: { children: React.ReactNode }) {
     let isActive = true;
     const loadPrograms = async () => {
       setIsLoading(true);
-      await new Promise((resolve) => setTimeout(resolve, 500));
+
+      const response = await fetch('http://localhost:8080/api/programs', {
+        method: 'GET',
+        headers: { 'Content-Type': 'application/json' },
+      });
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      const data: TypingProgram[] = await response.json();
+      setPrograms(data);
 
       if (!isActive) return;
-
-      setPrograms(TypingPrograms);
-      setCurrentProgram(TypingPrograms[0] || null);
+      setCurrentProgram(data[0] || null);
       setIsLoading(false);
     };
 

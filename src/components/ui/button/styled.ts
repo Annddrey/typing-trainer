@@ -31,7 +31,7 @@ const baseStyles = css`
   font-weight: 700;
   line-height: 1;
   padding: 0.5rem 1.125rem;
-  transition: all 0.18s ease-in-out;
+  transition: background-color 0.18s ease-in-out;
   border: none;
   box-sizing: border-box;
 

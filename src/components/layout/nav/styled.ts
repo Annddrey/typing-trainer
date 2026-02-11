@@ -19,7 +19,7 @@ const CurrentPageNavLine = css`
       height: 0.125rem;
       border-radius: 0.125rem;
       background-color: ${({ theme }) => theme.colors.primary};
-      transition: all 0.15s ease-in-out;
+      transition: background-color 0.15s ease-in-out;
     }
   }
 
@@ -68,6 +68,7 @@ export const StyledLi = styled(Li)<Props>`
   @media (max-width: ${Breakpoints.OnlyMobile}) {
     color: ${({ theme, $isCurrentPage }) =>
       $isCurrentPage ? theme.colors.primary : ''};
+
     &:first-child {
       border-top: 0.063rem solid ${({ theme }) => theme.colors.borderStrong};
     }
@@ -84,7 +85,7 @@ export const NavLink = styled(DefaultLink)<Props>`
   display: block;
   padding: ${({ theme }) => theme.spacing.sm};
   line-height: 1;
-  transition: all 0.15s ease-in-out;
+  transition: color 0.15s ease-in-out;
 
   @media (min-width: ${Breakpoints.Tablet}) {
     padding: ${({ theme }) => theme.spacing.xs}

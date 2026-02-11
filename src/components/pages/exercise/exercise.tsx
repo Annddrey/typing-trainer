@@ -58,15 +58,29 @@ function Exercise() {
     cancelSettingHandler,
   } = useOnscreenKeyboardSettings();
 
+  const popupOpenHandler = () => {
+    setIsInputEnabled(false);
+  };
+
+  const resultPopupСloseHandler = () => {
+    setIsInputEnabled(true);
+  };
+
+  const settingsPopupСloseHandler = () => {
+    setIsInputEnabled(true);
+    cancelSettingHandler();
+  };
+
   const [isActiveResultPopup, setResultPopupState] = usePopupController(
     resultsPopupRef.current,
-    setIsInputEnabled
+    popupOpenHandler,
+    resultPopupСloseHandler
   );
 
   const [isActiveSettingsPopup, setSettingsPopupState] = usePopupController(
     settingsPopupRef.current,
-    setIsInputEnabled,
-    cancelSettingHandler
+    popupOpenHandler,
+    settingsPopupСloseHandler
   );
 
   const errorHandler = useCallback(() => {

@@ -16,7 +16,11 @@ import {
 } from './styled';
 import Button from '@/components/ui/button/button';
 
-function Header() {
+interface HeaderProps {
+  onClickLogin: () => void;
+}
+
+function Header({ onClickLogin }: HeaderProps) {
   const [stateMenu, setStateMenu] = useState(false);
   return (
     <StyledHeader>
@@ -39,7 +43,11 @@ function Header() {
 
           <UserMenu $isActive={stateMenu}>
             <UserMenuItem>
-              <Button type="button" buttonStyle="secondary">
+              <Button
+                type="button"
+                buttonStyle="secondary"
+                onClick={onClickLogin}
+              >
                 <LinkImgWrapper>
                   <LogInImg />
                 </LinkImgWrapper>
