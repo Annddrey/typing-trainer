@@ -11,6 +11,8 @@ import {
 } from './styled';
 import InputField from '@/components/ui/input-field/input-field';
 import Button from '@/components/ui/button/button';
+import { useUserContext } from '@/context/user-context/user-context';
+import { useProgressContext } from '@/context/progress-context/progress-context';
 
 interface errorType {
   emailError: string;
@@ -18,15 +20,16 @@ interface errorType {
 }
 
 function Login() {
+  const formRef = useRef(null);
   const [emailInput, setEmailInput] = useState('');
   const [passwordInput, setPasswordInput] = useState('');
   const [errors, setErrors] = useState<errorType>({
     emailError: '',
     passwordError: '',
   });
-  const formRef = useRef(null);
+  const { setUser } = useUserContext();
+  const { loadUserProgress } = useProgressContext();
 
-  // Функция валидации
   const validateForm = useMemo(() => {
     const newErrors = {
       emailError: '',
@@ -57,12 +60,21 @@ function Login() {
       password: passwordInput,
     };
 
-    await fetch('http://localhost:8080/api/users/register', {
+    const response = await fetch('http://localhost:8080/api/users/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(dataRequest),
     });
-  }, [emailInput, passwordInput, validateForm]);
+
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+
+    const user: User = await response.json();
+    setUser(user);
+
+    loadUserProgress(user.id);
+  }, [emailInput, passwordInput, validateForm, setUser, loadUserProgress]);
 
   return (
     <Form

@@ -2,6 +2,8 @@ import { useProgramContext } from '@/context/program-context/program-context';
 import typingProgress from '@/mocks/typing-progress';
 import {
   createContext,
+  Dispatch,
+  SetStateAction,
   useCallback,
   useContext,
   useEffect,
@@ -14,6 +16,7 @@ import { calculatingUnitProgress } from './progress-helpers';
 interface ProgressContextType {
   progress: ProgramProgress[];
   isLoading: boolean;
+  setProgress: Dispatch<SetStateAction<ProgramProgress[]>>;
   updateExerciseProgress: (
     _exerciseId: number,
     _mistakes: number,
@@ -25,6 +28,7 @@ interface ProgressContextType {
     _sectionId: number,
     _subsectionId: number
   ) => number | undefined;
+  loadUserProgress: (_userId: number) => void;
 }
 
 const INIT_PROGRESS = {
@@ -51,23 +55,24 @@ function ProgressProvider({ children }: { children: React.ReactNode }) {
   const { currentProgram, getExercise } = useProgramContext();
 
   useEffect(() => {
-    let isActive = true;
-    const loadProgress = async () => {
-      setIsLoading(true);
+    setProgress(typingProgress);
+    setIsLoading(false);
+  }, []);
 
-      await new Promise((resolve) => setTimeout(resolve, 300));
+  const loadUserProgress = useCallback(async (userId: number) => {
+    const url = `http://localhost:8080/api/users/${userId}/progress`;
+    const response = await fetch(url, {
+      method: 'GET',
+      headers: { 'Content-Type': 'application/json' },
+    });
 
-      if (!isActive) return;
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
 
-      setProgress(typingProgress);
-      setIsLoading(false);
-    };
-
-    loadProgress();
-
-    return () => {
-      isActive = false;
-    };
+    const data = await response.json();
+    const progress: ProgramProgress[] = data.progress;
+    setProgress(progress);
   }, []);
 
   const currentProgramProgress = useMemo(() => {
@@ -189,10 +194,12 @@ function ProgressProvider({ children }: { children: React.ReactNode }) {
       value={{
         progress,
         isLoading,
+        setProgress,
         updateExerciseProgress,
         getExerciseProgress,
         getSectionProgress,
         getSubsectionProgress,
+        loadUserProgress,
       }}
     >
       {children}

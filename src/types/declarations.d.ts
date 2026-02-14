@@ -65,6 +65,7 @@ type ExerciseResault = {
   mistakes: number;
   speed: number;
 };
+
 type ExerciseProgress = {
   minMistakes: boolean;
   noMistakes: boolean;
@@ -76,4 +77,10 @@ type ProgramProgress = {
   exercises: {
     [exerciseId: number]: ExerciseProgress;
   };
+};
+
+type User = {
+  id: number;
+  email: string;
+  createAt: string;
 };

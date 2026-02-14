@@ -7,23 +7,26 @@ import { AppRoute } from '@/consts';
 import Exercise from '@/components/pages/exercise/exercise';
 import ProgramProvider from '@/context/program-context/program-context';
 import ProgressProvider from '@/context/progress-context/progress-context';
+import UserProvider from '@/context/user-context/user-context';
 
 function App() {
   return (
-    <ProgramProvider>
-      <ProgressProvider>
-        <BrowserRouter>
-          <GlobalStyle />
-          <Routes>
-            <Route path={AppRoute.MAIN} element={<PageWrapper />}>
-              <Route index element={<MainPage />} />
-              <Route path={AppRoute.PROGRAM} element={<Program />} />
-              <Route path={AppRoute.EXERCISE} element={<Exercise />} />
-            </Route>
-          </Routes>
-        </BrowserRouter>
-      </ProgressProvider>
-    </ProgramProvider>
+    <UserProvider>
+      <ProgramProvider>
+        <ProgressProvider>
+          <BrowserRouter>
+            <GlobalStyle />
+            <Routes>
+              <Route path={AppRoute.MAIN} element={<PageWrapper />}>
+                <Route index element={<MainPage />} />
+                <Route path={AppRoute.PROGRAM} element={<Program />} />
+                <Route path={AppRoute.EXERCISE} element={<Exercise />} />
+              </Route>
+            </Routes>
+          </BrowserRouter>
+        </ProgressProvider>
+      </ProgramProvider>
+    </UserProvider>
   );
 }
 
