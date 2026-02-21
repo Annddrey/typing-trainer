@@ -82,5 +82,5 @@ type ProgramProgress = {
 type User = {
   id: number;
   email: string;
-  createAt: string;
+  createdAt: string;
 };

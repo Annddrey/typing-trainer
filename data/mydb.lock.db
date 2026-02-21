@@ -1,0 +1,6 @@
+#FileLock
+#Thu Feb 19 11:08:07 MSK 2026
+hostName=192.168.0.11
+id=19c74f127bec6f77d5b6a00e375211b7370241f8dce
+method=file
+server=192.168.0.11\:64994

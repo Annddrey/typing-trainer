@@ -18,6 +18,7 @@ function PageWrapper() {
     closePopupHandler,
     openPopupHandler
   );
+
   return (
     <>
       <Header onClickLogin={() => setLoginPopupState(true)} />

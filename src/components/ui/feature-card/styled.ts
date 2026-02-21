@@ -15,7 +15,7 @@ export const StyledArticle = styled.article`
     border-radius: 1.5rem;
     border: none;
     background-color: ${({ theme }) => theme.colors.surface};
-    box-shadow: -0.15rem 0.15rem 0.375rem ${({ theme }) => theme.colors.shadow};
+    box-shadow: 0 4px 12px ${({ theme }) => theme.colors.shadow};
   }
 
   @media (min-width: ${Breakpoints.Desktop}) {

@@ -33,32 +33,6 @@ export const FieldWrapper = styled.div`
   padding: 0;
 `;
 
-export const Label = styled.label`
-  position: relative;
-  display: flex;
-  width: 100%;
-  font-size: 0.75rem;
-  align-items: center;
-
-  @media (min-width: ${Breakpoints.Desktop}) {
-    font-size: 1rem;
-  }
-`;
-
-export const ErrorText = styled.span`
-  position: absolute;
-  bottom: 100%;
-  right: 0;
-  font-size: 0.65rem;
-  color: ${({ theme }) => theme.colors.error};
-`;
-
-export const LabelText = styled.span`
-  font-weight: 500;
-  color: ${({ theme }) => theme.colors.textSecondary};
-  margin-right: 1.25rem;
-`;
-
 export const SignupButton = styled.button`
   border: none;
   background-color: #00000000;
@@ -82,6 +56,7 @@ export const SignupButton = styled.button`
 export const ButtonsWrapper = styled.div`
   display: flex;
   justify-content: space-between;
+  align-items: center;
   flex-wrap: wrap;
   gap: 0.3125rem;
   width: 100%;

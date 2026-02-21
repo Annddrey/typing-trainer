@@ -5,6 +5,8 @@ import { Breakpoints } from '@/consts';
 
 export const StyledSection = styled.section`
   padding: 30px 0;
+  background: ${({ theme }) =>
+    `linear-gradient(to bottom, ${theme.colors.surfaceAlt1}, 85%, ${theme.colors.bg})`};
   background-color: ${({ theme }) => theme.colors.surfaceAlt1};
 
   @media (min-width: ${Breakpoints.Tablet}) {

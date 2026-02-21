@@ -2,6 +2,7 @@ import {
   createContext,
   Dispatch,
   SetStateAction,
+  useCallback,
   useContext,
   useState,
 } from 'react';
@@ -9,6 +10,7 @@ import {
 interface userContextType {
   setUser: Dispatch<SetStateAction<User | null>>;
   user: User | null;
+  logout: () => void;
 }
 
 const UserContext = createContext<userContextType | null>(null);
@@ -25,8 +27,18 @@ export const useUserContext = () => {
 function UserProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
 
+  const logout = useCallback(async () => {
+    const response = await fetch('/api/users/logout', {
+      method: 'POST',
+    });
+
+    if (response.ok) {
+      setUser(null);
+    }
+  }, []);
+
   return (
-    <UserContext.Provider value={{ setUser, user }}>
+    <UserContext.Provider value={{ setUser, user, logout }}>
       {children}
     </UserContext.Provider>
   );

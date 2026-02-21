@@ -12,6 +12,7 @@ import {
   useState,
 } from 'react';
 import { calculatingUnitProgress } from './progress-helpers';
+import { useUserContext } from '../user-context/user-context';
 
 interface ProgressContextType {
   progress: ProgramProgress[];
@@ -28,7 +29,7 @@ interface ProgressContextType {
     _sectionId: number,
     _subsectionId: number
   ) => number | undefined;
-  loadUserProgress: (_userId: number) => void;
+  loadUserProgress: () => void;
 }
 
 const INIT_PROGRESS = {
@@ -53,27 +54,47 @@ function ProgressProvider({ children }: { children: React.ReactNode }) {
   const progressRef = useRef<ProgramProgress[]>(progress);
   progressRef.current = progress;
   const { currentProgram, getExercise } = useProgramContext();
+  const { user } = useUserContext();
 
   useEffect(() => {
     setProgress(typingProgress);
     setIsLoading(false);
   }, []);
 
-  const loadUserProgress = useCallback(async (userId: number) => {
-    const url = `http://localhost:8080/api/users/${userId}/progress`;
-    const response = await fetch(url, {
+  const loadUserProgress = useCallback(async () => {
+    const response = await fetch('/api/users/progress', {
       method: 'GET',
       headers: { 'Content-Type': 'application/json' },
     });
 
-    if (!response.ok) {
-      throw new Error(`HTTP error! status: ${response.status}`);
-    }
+    if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
 
     const data = await response.json();
     const progress: ProgramProgress[] = data.progress;
     setProgress(progress);
   }, []);
+
+  const sendExerciseProgress = useCallback(
+    async (
+      progrmaId: number,
+      exerciseId: number,
+      progress: ExerciseProgress
+    ) => {
+      const body = {
+        ...progress,
+        programId: progrmaId,
+        exerciseId: exerciseId,
+      };
+      const response = await fetch('/api/users/progress/save', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+      console.log(response.status);
+      if (!response.ok) console.warn('Error sending progress');
+    },
+    []
+  );
 
   const currentProgramProgress = useMemo(() => {
     if (currentProgram)
@@ -117,6 +138,9 @@ function ProgressProvider({ children }: { children: React.ReactNode }) {
           prevResults.targetSpeed || speed >= exerciseGoals.targetSpeed,
       };
 
+      if (user !== null)
+        sendExerciseProgress(currentProgram.id, exerciseId, exerciseResults);
+
       setProgress((prev) => {
         const programIndex = prev.findIndex(
           (p) => p.programId === currentProgram.id
@@ -148,7 +172,7 @@ function ProgressProvider({ children }: { children: React.ReactNode }) {
       });
       return exerciseResults;
     },
-    [currentProgram, getExercise]
+    [currentProgram, getExercise, user, sendExerciseProgress]
   );
 
   const getSectionProgress = useCallback(

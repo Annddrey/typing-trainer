@@ -83,6 +83,14 @@ export default {
     historyApiFallback: true,
     hot: true,
     port: 3000,
+      proxy: [
+    {
+      context: ['/api'], // все запросы, начинающиеся с /api
+      target: 'http://localhost:8080',
+      changeOrigin: true,
+      secure: false,
+    }
+  ],
   },
   optimization: {
     splitChunks: {

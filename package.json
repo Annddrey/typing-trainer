@@ -4,6 +4,7 @@
   "type": "module",
   "description": "Typing trainer application",
   "main": "webpack.config.js",
+  "proxy": "http://localhost:8080",
   "dependencies": {
     "motion": "^12.27.5",
     "react": "18.2.0",

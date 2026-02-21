@@ -40,6 +40,10 @@ const baseStyles = css`
     transition: all 0.18s ease-in-out;
   }
 
+  &:disabled {
+    opacity: 30%;
+  }
+
   @media (min-width: ${Breakpoints.Desktop}) {
     padding: 0.75rem 1.25rem;
     font-size: 1rem;
@@ -56,7 +60,7 @@ const PrimaryButtonStyles = css`
   &:hover {
     background-color: ${({ theme }) => theme.colors.primaryHover};
   }
-  &:active {
+  &:active:not(:disabled) {
     background-color: ${({ theme }) => theme.colors.primaryLight};
   }
 `;
@@ -78,7 +82,7 @@ const SecondaryButtonStyles = css`
     background-color: #00000000;
   }
 
-  &:active {
+  &:active:not(:disabled) {
     color: ${({ theme }) => theme.colors.primaryLight};
     border-color: ${({ theme }) => theme.colors.primaryLight};
     background-color: #00000000;
@@ -98,7 +102,7 @@ const DefaultButtonStyles = css`
     background-color: ${({ theme }) => theme.colors.primaryHover};
   }
 
-  &:active {
+  &:active:not(:disabled) {
     background-color: ${({ theme }) => theme.colors.primaryLight};
   }
 `;

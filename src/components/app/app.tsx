@@ -8,6 +8,7 @@ import Exercise from '@/components/pages/exercise/exercise';
 import ProgramProvider from '@/context/program-context/program-context';
 import ProgressProvider from '@/context/progress-context/progress-context';
 import UserProvider from '@/context/user-context/user-context';
+import Registration from '../pages/registration/registration';
 
 function App() {
   return (
@@ -21,6 +22,10 @@ function App() {
                 <Route index element={<MainPage />} />
                 <Route path={AppRoute.PROGRAM} element={<Program />} />
                 <Route path={AppRoute.EXERCISE} element={<Exercise />} />
+                <Route
+                  path={AppRoute.REGISTRATION}
+                  element={<Registration />}
+                />
               </Route>
             </Routes>
           </BrowserRouter>
