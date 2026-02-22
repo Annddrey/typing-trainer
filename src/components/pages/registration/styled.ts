@@ -3,20 +3,18 @@ import { Breakpoints } from '@/consts';
 import styled from 'styled-components';
 
 export const SectionInner = styled.div`
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   padding: 7.5rem 0;
-  margin: 0 auto;
-  max-width: 25rem;
-
-  @media (min-width: ${Breakpoints.Desktop}) {
-    max-width: 30rem;
-  }
 `;
 
 export const StyledTitle = styled(Title)`
   font-size: 2rem;
   line-height: 2rem;
   margin-bottom: 2.8125rem;
-  text-align: center;
 `;
 
 export const StyledForm = styled.form`
@@ -24,9 +22,11 @@ export const StyledForm = styled.form`
   flex-direction: column;
   align-items: center;
   gap: 1.25rem;
+  max-width: 25rem;
 
   @media (min-width: ${Breakpoints.Desktop}) {
     gap: 2rem;
+    max-width: 30rem;
   }
 `;
 
@@ -52,4 +52,11 @@ export const CodeTimer = styled.span`
   left: 0;
   font-size: 0.75rem;
   color: ${({ theme }) => theme.colors.textSecondary};
+`;
+
+export const AlertWrapper = styled.div`
+  position: absolute;
+  top: 1.25rem;
+  right: 0;
+  z-index: 1;
 `;

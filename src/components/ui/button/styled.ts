@@ -41,7 +41,7 @@ const baseStyles = css`
   }
 
   &:disabled {
-    opacity: 30%;
+    opacity: 35%;
   }
 
   @media (min-width: ${Breakpoints.Desktop}) {
