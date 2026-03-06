@@ -12,7 +12,7 @@ export const Form = styled.form`
   }
 `;
 
-export const Title = styled.h2`
+export const LoginTitle = styled.h2`
   margin: 0 auto;
   font-size: 1.25rem;
   line-height: 1;

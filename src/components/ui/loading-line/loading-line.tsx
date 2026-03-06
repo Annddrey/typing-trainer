@@ -2,19 +2,24 @@ import React from 'react';
 import { BackgroundLine, ProgressLine } from './styled';
 import { VisuallyHiddenText } from '@/components/styled';
 
-function LoadingLine({ progressPercent = 0 }: { progressPercent?: number }) {
+function LoadingLine({
+  progressPercent = 0,
+  ariaLabel = 'Прогресс',
+}: {
+  progressPercent?: number;
+  ariaLabel?: string;
+}) {
   progressPercent = Math.max(0, Math.min(progressPercent, 100));
-  const progress = Math.round(progressPercent);
   return (
     <BackgroundLine
       role="progressbar"
-      aria-valuenow={progress}
+      aria-valuenow={progressPercent}
       aria-valuemin={0}
       aria-valuemax={100}
       aria-labelledby="progress-label"
     >
       <VisuallyHiddenText id="progress-label">
-        Прогресс выполнения: {progress}%
+        {`${ariaLabel} ${progressPercent}%`}
       </VisuallyHiddenText>
       <ProgressLine $progressPercent={progressPercent} />
     </BackgroundLine>

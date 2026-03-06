@@ -8,11 +8,6 @@ import {
 } from './styled';
 import { useTheme } from 'styled-components';
 
-export type SelectOption = {
-  value: string;
-  label: string;
-};
-
 interface SelectProps {
   name: string;
   options: SelectOption[];

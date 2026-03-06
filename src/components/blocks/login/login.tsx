@@ -10,7 +10,7 @@ import {
   FieldWrapper,
   Form,
   SignupButton,
-  Title,
+  LoginTitle,
 } from './styled';
 
 function Login() {
@@ -77,7 +77,7 @@ function Login() {
         signUpHandler();
       }}
     >
-      <Title>Вход</Title>
+      <LoginTitle>Вход</LoginTitle>
 
       <FieldWrapper>
         <InputField

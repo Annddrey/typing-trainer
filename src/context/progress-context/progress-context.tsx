@@ -11,7 +11,7 @@ import {
   useRef,
   useState,
 } from 'react';
-import { calculatingUnitProgress } from './progress-helpers';
+import { calculatingUnitProgress, countExercises } from './progress-helpers';
 import { useUserContext } from '../user-context/user-context';
 
 interface ProgressContextType {
@@ -30,6 +30,7 @@ interface ProgressContextType {
     _subsectionId: number
   ) => number | undefined;
   loadUserProgress: () => void;
+  totalProgramProgress: (_programId?: number | undefined) => number | undefined;
 }
 
 const INIT_PROGRESS = {
@@ -100,6 +101,41 @@ function ProgressProvider({ children }: { children: React.ReactNode }) {
     if (currentProgram)
       return progress.find((p) => p.programId === currentProgram.id);
   }, [currentProgram, progress]);
+
+  const totalEInProgramm = useMemo(() => {
+    if (!currentProgram) return;
+    return countExercises(currentProgram);
+  }, [currentProgram]);
+
+  const totalProgramProgress = useCallback(
+    (programId: number | undefined = undefined) => {
+      const porgramId =
+        programId !== undefined ? programId : currentProgram?.id;
+
+      if (porgramId === undefined) return;
+
+      const programProgress = progress.find((p) => p.programId === porgramId);
+      if (programProgress === undefined) return;
+
+      const allAchievement = Object.values(programProgress.exercises).flatMap(
+        (exercise) => Object.values(exercise)
+      );
+
+      const numberAchievements = allAchievement.reduce((total, a) => {
+        if (a) total++;
+        return total;
+      }, 0);
+
+      if (totalEInProgramm === undefined) return;
+
+      if (totalEInProgramm === 0) return 0;
+
+      const result = (numberAchievements * 100) / (totalEInProgramm * 3);
+
+      return Math.round(result);
+    },
+    [currentProgram, progress, totalEInProgramm]
+  );
 
   const getExerciseProgress = useCallback(
     (exerciseId: number) => {
@@ -224,6 +260,7 @@ function ProgressProvider({ children }: { children: React.ReactNode }) {
         getSectionProgress,
         getSubsectionProgress,
         loadUserProgress,
+        totalProgramProgress,
       }}
     >
       {children}

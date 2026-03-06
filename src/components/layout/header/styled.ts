@@ -20,17 +20,18 @@ export const StyledHeader = styled.header`
 export const HeaderWrapper = styled.div<Props>`
   position: relative;
   height: 100%;
-  padding: ${({ theme }) => theme.spacing.xs}
-    ${({ theme }) => theme.pageSpacing.basic};
+  padding: 0.5rem ${({ theme }) => theme.pageSpacing.basic};
   box-sizing: border-box;
 
   @media (min-width: ${Breakpoints.Tablet}) {
     margin: 0 ${({ theme }) => theme.pageSpacing.tabletMargin};
   }
+
   @media (min-width: ${Breakpoints.Desktop}) {
     max-width: 77.5rem;
     margin: 0 auto;
-    width: 100%;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
   }
 `;
 

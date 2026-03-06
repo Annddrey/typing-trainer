@@ -1,13 +1,15 @@
 import styled from 'styled-components';
 
 export const StyledButton = styled.button`
+  display: block;
   background-color: #ffffff00;
   border: none;
-  padding: 0.25rem;
   width: 100%;
   height: auto;
-  line-height: 0;
   color: ${({ theme }) => theme.colors.primary};
+  padding: 0;
+  line-height: 0;
+  box-sizing: border-box;
 
   &:hover {
     color: ${({ theme }) => theme.colors.primaryHover};

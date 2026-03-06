@@ -2,17 +2,25 @@ import { Breakpoints } from '@/consts';
 import styled from 'styled-components';
 
 export const StyledAlert = styled.div<{ $isError: boolean; $isOff: boolean }>`
-  display: ${({ $isOff }) => ($isOff ? 'none' : 'block')};
+  visibility: ${({ $isOff }) => ($isOff ? 'hidden' : 'visible')};
   padding: 1rem;
   font-size: 0.75rem;
   line-height: 1rem;
-  color: ${({ theme }) => theme.colors.textPrimary};
+  max-width: max-content;
+  border-radius: 1.5rem;
+  color: ${({ theme }) => theme.colors.textSecondary};
   background-color: ${({ theme, $isError }) =>
     !$isError ? theme.colors.primaryLight : theme.colors.error};
+  box-shadow: 0 4px 12px ${({ theme }) => theme.colors.shadow};
+  opacity: ${({ $isOff }) => ($isOff ? '0' : '1')};
+  transition:
+    opacity 0.2s ease-out,
+    visibility ${({ $isOff }) => ($isOff ? '0.2s' : '0s')};
 
   @media (min-width: ${Breakpoints.Desktop}) {
     padding: 1.5rem;
     font-size: 1rem;
     line-height: 1.25rem;
+    border-radius: 2rem;
   }
 `;

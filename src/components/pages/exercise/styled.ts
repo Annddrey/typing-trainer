@@ -20,7 +20,17 @@ export const SectionInner = styled.div`
 export const LoadingLineWrapper = styled.div`
   margin-bottom: 20px;
 
+  height: 0.25rem;
+  width: 12.5rem;
+
+  @media (min-width: ${Breakpoints.Tablet}) {
+    height: 0.375rem;
+    width: 18.75rem;
+  }
+
   @media (min-width: ${Breakpoints.Desktop}) {
+    height: 0.75rem;
+    width: 37.5rem;
     margin-bottom: 2.5rem;
   }
 `;
@@ -31,25 +41,25 @@ export const ControlOptionsList = styled(Ul)`
   justify-content: center;
   flex-wrap: wrap;
   margin-bottom: 1.25rem;
-  gap: 0.25rem;
+  gap: 0.5rem;
 
   @media (min-width: ${Breakpoints.Tablet}) {
-    gap: 0.75rem;
+    gap: 1.25rem;
   }
 
   @media (min-width: ${Breakpoints.Desktop}) {
-    gap: 1.375rem;
+    gap: 1.875rem;
     margin-bottom: 2.5rem;
   }
 `;
 
 export const ControlOptionsListItem = styled(Li)`
-  width: 1.5rem;
+  width: 1rem;
   @media (min-width: ${Breakpoints.Tablet}) {
-    width: 1.75rem;
+    width: 1.5rem;
   }
   @media (min-width: ${Breakpoints.Desktop}) {
-    width: 2.75rem;
+    width: 2.25rem;
   }
 `;
 

@@ -17,7 +17,7 @@ export const theme = {
     textPrimary: '#171717',
     textSecondary: '#525252',
     textMuted: '#737373',
-    textButtonDark: '#FFFFFF',
+    textPrimaryDarkBg: '#FFFFFF',
 
     shadow: '#00000012',
 
@@ -57,7 +57,7 @@ export const theme = {
 
     titleMultipliers: {
       tablet: 1.2,
-      desktop: 1.8,
+      desktop: 1.6,
     },
 
     fontSizes: {

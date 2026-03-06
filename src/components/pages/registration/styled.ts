@@ -1,4 +1,4 @@
-import { Title } from '@/components/blocks/login/styled';
+import { LoginTitle } from '@/components/blocks/login/styled';
 import { Breakpoints } from '@/consts';
 import styled from 'styled-components';
 
@@ -11,7 +11,7 @@ export const SectionInner = styled.div`
   padding: 7.5rem 0;
 `;
 
-export const StyledTitle = styled(Title)`
+export const StyledTitle = styled(LoginTitle)`
   font-size: 2rem;
   line-height: 2rem;
   margin-bottom: 2.8125rem;

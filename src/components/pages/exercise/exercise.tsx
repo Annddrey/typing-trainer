@@ -148,9 +148,10 @@ function Exercise() {
             </VisuallyHiddenText>
             <LoadingLineWrapper>
               <LoadingLine
-                progressPercent={
+                ariaLabel="Прогресс выполнения"
+                progressPercent={Math.round(
                   (completedText.length * 100) / exercise.text.length
-                }
+                )}
               />
             </LoadingLineWrapper>
 

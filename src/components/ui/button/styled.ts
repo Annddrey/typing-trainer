@@ -9,7 +9,7 @@ export const SpanForArrow = styled.span`
   height: 0.5rem;
   margin-left: 1rem;
   color: ${({ theme }) => theme.colors.primary};
-  transition: all 0.18s ease-in-out;
+  transition: color 0.18s ease-in-out;
 
   @media (min-width: 1440px) {
     width: 1.25rem;
@@ -31,13 +31,15 @@ const baseStyles = css`
   font-weight: 700;
   line-height: 1;
   padding: 0.5rem 1.125rem;
-  transition: background-color 0.18s ease-in-out;
+  transition:
+    background-color 0.18s ease-in-out,
+    border-color 0.18s ease-in-out,
+    color 0.18s ease-in-out;
   border: none;
   box-sizing: border-box;
 
   &:hover > ${SpanForArrow} {
     color: inherit;
-    transition: all 0.18s ease-in-out;
   }
 
   &:disabled {
@@ -52,14 +54,17 @@ const baseStyles = css`
 
 const PrimaryButtonStyles = css`
   ${baseStyles}
-  color: ${({ theme }) => theme.colors.textButtonDark};
+  color: ${({ theme }) => theme.colors.textPrimaryDarkBg};
   background-color: ${({ theme }) => theme.colors.primary};
+
   & > ${SpanForArrow} {
     color: inherit;
   }
+
   &:hover {
     background-color: ${({ theme }) => theme.colors.primaryHover};
   }
+
   &:active:not(:disabled) {
     background-color: ${({ theme }) => theme.colors.primaryLight};
   }
@@ -95,7 +100,7 @@ const SecondaryButtonStyles = css`
 
 const DefaultButtonStyles = css`
   ${baseStyles}
-  color: ${({ theme }) => theme.colors.textButtonDark};
+  color: ${({ theme }) => theme.colors.textPrimaryDarkBg};
   background-color: ${({ theme }) => theme.colors.buttonDark};
 
   &:hover {

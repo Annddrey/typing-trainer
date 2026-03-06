@@ -1,7 +1,7 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import SectionWrapper from '@/components/layout/section-wrapper/section-wrapper';
 import RingLoading from '@/components/ui/ring-loading/ring-loading';
-import Select, { SelectOption } from '@/components/ui/select/select';
+import Select from '@/components/ui/select/select';
 import { useProgramContext } from '@/context/program-context/program-context';
 import {
   RingWrapper,
@@ -9,9 +9,16 @@ import {
   SelectWrapper,
   StyledPageTitle,
 } from './styled';
+import { useProgressContext } from '@/context/progress-context/progress-context';
 
 function ProgramHeader() {
   const { programs, currentProgram, setCurrentProgram } = useProgramContext();
+  const { totalProgramProgress } = useProgressContext();
+
+  const programProgress = useMemo(
+    () => totalProgramProgress(),
+    [totalProgramProgress]
+  );
 
   const layoutOptions =
     programs.length > 0
@@ -39,7 +46,9 @@ function ProgramHeader() {
     <SectionWrapper>
       <SectionInner>
         <RingWrapper>
-          <RingLoading progress={0.33}>
+          <RingLoading
+            progress={programProgress !== undefined ? programProgress / 100 : 0}
+          >
             <StyledPageTitle title={layoutOptions[selectedIndex].label}>
               {layoutOptions[selectedIndex].label}
             </StyledPageTitle>

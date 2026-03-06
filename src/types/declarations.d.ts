@@ -81,6 +81,12 @@ type ProgramProgress = {
 
 type User = {
   id: number;
+  username: string;
   email: string;
   createdAt: string;
+};
+
+type SelectOption = {
+  value: string;
+  label: string;
 };

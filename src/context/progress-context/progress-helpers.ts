@@ -17,3 +17,13 @@ export const calculatingUnitProgress = (
   const result = (sumProgress * 100) / (allExerciseIdsInUnit.size * 3);
   return Math.round(result) / 100;
 };
+
+export const countExercises = (program: TypingProgram) => {
+  let total = 0;
+  for (const section of program.sections) {
+    for (const subsection of section.subsections) {
+      total += subsection.exercises.length;
+    }
+  }
+  return total;
+};

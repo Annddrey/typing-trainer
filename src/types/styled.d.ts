@@ -19,7 +19,7 @@ declare module 'styled-components' {
       textPrimary: string;
       textSecondary: string;
       textMuted: string;
-      textButtonDark: string;
+      textPrimaryDarkBg: string;
 
       shadow: string;
 

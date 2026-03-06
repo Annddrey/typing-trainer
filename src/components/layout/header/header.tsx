@@ -15,6 +15,8 @@ import {
   LinkImgWrapper,
 } from './styled';
 import Button from '@/components/ui/button/button';
+import { useUserContext } from '@/context/user-context/user-context';
+import ProfileButton from '@/components/ui/profile-button/profile-button';
 
 interface HeaderProps {
   onClickLogin: () => void;
@@ -22,6 +24,7 @@ interface HeaderProps {
 
 function Header({ onClickLogin }: HeaderProps) {
   const [stateMenu, setStateMenu] = useState(false);
+  const { user } = useUserContext();
   return (
     <StyledHeader>
       <HeaderWrapper $isActive={stateMenu}>
@@ -49,7 +52,7 @@ function Header({ onClickLogin }: HeaderProps) {
                 onClick={onClickLogin}
               >
                 <LinkImgWrapper>
-                  <LogInImg />
+                  <LogInImg aria-hidden="true" focusable="false" />
                 </LinkImgWrapper>
                 Вход
               </Button>

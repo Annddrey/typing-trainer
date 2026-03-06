@@ -1,0 +1,98 @@
+import styled from 'styled-components';
+import { Breakpoints } from '@/consts';
+import { DefaultLink, Li, Ul } from '@/components/styled';
+import Title from '@/components/ui/title/title';
+
+export const CardTitle = styled(Title)`
+  font-weight: 500;
+  color: ${({ theme }) => theme.colors.textSecondary};
+`;
+
+export const ProgramProgressCardInner = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 1.75rem;
+
+  @media (min-width: ${Breakpoints.Tablet}) {
+    gap: 2.5rem;
+  }
+
+  @media (min-width: ${Breakpoints.Desktop}) {
+    gap: 3rem;
+  }
+`;
+
+export const LayoutList = styled(Ul)`
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  width: 100%;
+
+  @media (min-width: ${Breakpoints.Tablet}) {
+    gap: 1.5rem;
+  }
+
+  @media (min-width: ${Breakpoints.Desktop}) {
+    gap: 1.75rem;
+  }
+`;
+
+export const LayoutListItem = styled(Li)`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+`;
+
+export const LayoutName = styled(DefaultLink)`
+  font-size: 0.875rem;
+  line-height: 1;
+  margin-right: 0.5rem;
+  color: ${({ theme }) => theme.colors.primary};
+  text-decoration: underline;
+  transition: color 0.15s ease-in-out;
+
+  &:hover {
+    color: ${({ theme }) => theme.colors.primaryHover};
+  }
+
+  &:active {
+    color: ${({ theme }) => theme.colors.primaryLight};
+  }
+
+  @media (min-width: ${Breakpoints.Tablet}) {
+    font-size: 1rem;
+  }
+
+  @media (min-width: ${Breakpoints.Desktop}) {
+    font-size: 1.125rem;
+  }
+`;
+
+export const ProgressBarWrapper = styled.div`
+  position: relative;
+  height: 1rem;
+  width: 10.875rem;
+  min-width: 30%;
+
+  @media (min-width: ${Breakpoints.Tablet}) {
+    height: 2rem;
+    width: 30rem;
+  }
+`;
+
+export const PercentText = styled.span`
+  position: absolute;
+  right: 0.375rem;
+  bottom: 50%;
+  font-size: 0.625rem;
+  line-height: 1;
+  font-weight: 700;
+  color: ${({ theme }) => theme.colors.textPrimaryDarkBg};
+  transform: translateY(50%);
+
+  @media (min-width: ${Breakpoints.Tablet}) {
+    right: 0.625rem;
+    font-size: 1rem;
+  }
+`;

@@ -9,6 +9,7 @@ import ProgramProvider from '@/context/program-context/program-context';
 import ProgressProvider from '@/context/progress-context/progress-context';
 import UserProvider from '@/context/user-context/user-context';
 import Registration from '../pages/registration/registration';
+import Profile from '../pages/profile/profile';
 
 function App() {
   return (
@@ -26,6 +27,7 @@ function App() {
                   path={AppRoute.REGISTRATION}
                   element={<Registration />}
                 />
+                <Route path={AppRoute.PROFILE} element={<Profile />} />
               </Route>
             </Routes>
           </BrowserRouter>
