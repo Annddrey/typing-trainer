@@ -4,6 +4,7 @@ export const AppRoute = {
   EXERCISE: '/exercise',
   REGISTRATION: '/registration',
   PROFILE: '/profile',
+  TESTING: '/testing',
 } as const;
 
 export const Breakpoints = {

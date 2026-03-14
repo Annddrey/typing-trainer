@@ -10,6 +10,7 @@ export const StyledButton = styled.button`
   padding: 0;
   line-height: 0;
   box-sizing: border-box;
+  transition: color 0.2s ease-out;
 
   &:hover {
     color: ${({ theme }) => theme.colors.primaryHover};

@@ -1,5 +1,5 @@
 import styled from 'styled-components';
-import { Ul, Li, DefaultLink } from '@/components/styled';
+import { Ul, Li } from '@/components/styled';
 import { Breakpoints } from '@/consts';
 
 interface Props {
@@ -115,40 +115,6 @@ export const UserMenuItem = styled(Li)`
   @media (min-width: ${Breakpoints.Tablet}) {
     text-align: end;
     border: none;
-  }
-`;
-
-export const UserMenuLink = styled(DefaultLink)`
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: ${({ theme }) => theme.spacing.sm};
-  line-height: 1;
-  transition: all 0.15s ease-in-out;
-
-  &:hover {
-    color: ${({ theme }) => theme.colors.primaryHover};
-    border-color: ${({ theme }) => theme.colors.primaryHover};
-  }
-
-  &:active {
-    color: ${({ theme }) => theme.colors.primaryLight};
-    border-color: ${({ theme }) => theme.colors.primaryLight};
-  }
-
-  @media (min-width: ${Breakpoints.Tablet}) {
-    padding: ${({ theme }) => theme.spacing.xs}
-      ${({ theme }) => theme.spacing.sm};
-    border-radius: 1.25rem;
-    color: ${({ theme }) => theme.colors.primary};
-    border: 0.125rem solid ${({ theme }) => theme.colors.primary};
-  }
-
-  @media (min-width: ${Breakpoints.Desktop}) {
-    padding: ${({ theme }) => theme.spacing.xsm}
-      ${({ theme }) => theme.spacing.smd};
-    font-size: ${({ theme }) => theme.spacing.sm};
-    border-radius: 1.5rem;
   }
 `;
 

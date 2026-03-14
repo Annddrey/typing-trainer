@@ -1,69 +1,77 @@
 import styled from 'styled-components';
 import DropdownButtonImg from '@/assets/dropdown-button.svg';
 import { Li, Ul } from '@/components/styled';
+import { Breakpoints } from '@/consts';
 
-export const SelectContainer = styled.div<{ $height: number }>`
+export const SelectContainer = styled.div`
   position: relative;
-  height: ${({ theme, $height }) => $height / theme.oneRem}rem;
-  border: ${({ theme, $height }) =>
-    ($height * 0.05) / theme.oneRem + 'rem solid ' + theme.colors.primary};
-  border-radius: ${({ theme, $height }) => ($height * 0.5) / theme.oneRem}rem;
-  box-sizing: border-box;
-  cursor: pointer;
 `;
 
 export const SelectTrigger = styled.button<{
   $isOpen: boolean;
-  $height: number;
 }>`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.25rem;
-  height: 100%;
-  width: 100%;
-  padding: 0.5rem ${({ theme, $height }) => ($height * 0.45) / theme.oneRem}rem;
+  gap: 0.625rem;
+  padding: 0.5rem 1rem;
   border: none;
-  border-radius: ${({ theme, $height }) => ($height * 0.5) / theme.oneRem}rem;
+  border-radius: 1.5625rem;
   font-family: inherit;
-  font-size: ${({ theme, $height }) => ($height * 0.4) / theme.oneRem}rem;
   font-weight: 700;
-  color: ${({ theme }) => theme.colors.primary};
   background-color: #ffffff00;
+  color: ${({ theme }) => theme.colors.primary};
+  border: 0.125rem solid ${({ theme }) => theme.colors.primary};
+  line-height: 1;
   cursor: pointer;
+  transition:
+    border-color 0.2s ease-out,
+    color 0.2s ease-out;
+
+  &:hover {
+    color: ${({ theme }) => theme.colors.primaryHover};
+    border-color: ${({ theme }) => theme.colors.primaryHover};
+  }
+
+  &:active:not(:disabled) {
+    color: ${({ theme }) => theme.colors.primaryLight};
+    border-color: ${({ theme }) => theme.colors.primaryLight};
+  }
 
   &:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
+    opacity: 35%;
+  }
+
+  @media (min-width: ${Breakpoints.Tablet}) {
+    gap: 1.25rem;
+  }
+  @media (min-width: ${Breakpoints.Desktop}) {
+    padding: 0.625rem 1.125rem;
+    font-size: 1rem;
   }
 `;
 
-export const DropdownButton = styled(DropdownButtonImg)<{
+export const DropdownImg = styled(DropdownButtonImg)<{
   $isOpen: boolean;
-  $height: number;
 }>`
-  border: 0;
-  padding: 0.5rem;
-  margin-right: -0.5rem;
   background: none;
-  width: ${({ theme, $height }) => ($height * 0.15) / theme.oneRem}rem;
+  width: 0.375rem;
   height: auto;
   box-sizing: content-box;
-  cursor: pointer;
   transition: transform 0.2s ease-out;
   ${({ $isOpen }) => $isOpen && 'transform: rotate(90deg)'};
 `;
 
-export const OptionsList = styled(Ul)<{ $isOpen: boolean; $height: number }>`
+export const OptionsList = styled(Ul)<{ $isOpen: boolean }>`
   position: absolute;
-  top: ${({ theme, $height }) => $height / theme.oneRem}rem;
+  top: 100%;
   left: 0;
   right: 0;
   margin: 0;
   padding: 0;
   list-style: none;
   background-color: #ffffff;
-  border-radius: ${({ theme, $height }) => ($height * 0.5) / theme.oneRem}rem;
+  border-radius: 1.5625rem;
   box-shadow: 0 4px 12px #0000001a;
   opacity: ${({ $isOpen }) => ($isOpen ? 1 : 0)};
   visibility: ${({ $isOpen }) => ($isOpen ? 'visible' : 'hidden')};
@@ -76,17 +84,13 @@ export const OptionsList = styled(Ul)<{ $isOpen: boolean; $height: number }>`
   overflow-y: auto;
 `;
 
-export const OptionItem = styled(Li)<{ $isSelected: boolean; $height: number }>`
-  padding: ${({ theme, $height }) =>
-    ($height * 0.3) / theme.oneRem +
-    'rem ' +
-    ($height * 0.45) / theme.oneRem}rem;
+export const OptionItem = styled(Li)<{ $isSelected: boolean }>`
+  padding: 0.75rem 1.25rem;
   color: ${({ $isSelected, theme }) =>
     $isSelected ? theme.colors.primary : '#333333'};
   background-color: ${({ $isSelected }) =>
     $isSelected ? '#f0f0f0' : 'transparent'};
   cursor: pointer;
-  font-size: ${({ theme, $height }) => ($height * 0.35) / theme.oneRem}rem;
 
   &:hover {
     background-color: ${({ theme }) => theme.colors.secondaryHover};

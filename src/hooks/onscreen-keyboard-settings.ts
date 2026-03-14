@@ -16,7 +16,7 @@ function useOnscreenKeyboardSettings() {
     [setKeyboardSettings]
   );
 
-  const saveHandler = useCallback(() => {
+  const saveSettingHandler = useCallback(() => {
     originalSettingsStatesRef.current = keyboardSettings;
   }, [keyboardSettings]);
 
@@ -28,7 +28,7 @@ function useOnscreenKeyboardSettings() {
   return {
     keyboardSettings,
     changeSettingHandler,
-    saveHandler,
+    saveHandler: saveSettingHandler,
     cancelSettingHandler,
   };
 }

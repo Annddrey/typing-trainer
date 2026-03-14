@@ -5,7 +5,7 @@ export const ButtonWrapper = styled.div`
   height: auto;
   line-height: 0;
   color: #ffffff;
-  transition: color 0.2s ease-in-out;
+  transition: color 0.2s ease-out;
 
   &:hover {
     color: ${({ theme }) => theme.colors.primary};

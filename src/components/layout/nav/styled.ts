@@ -19,7 +19,7 @@ const CurrentPageNavLine = css`
       height: 0.125rem;
       border-radius: 0.125rem;
       background-color: ${({ theme }) => theme.colors.primary};
-      transition: background-color 0.15s ease-in-out;
+      transition: background-color 0.2s ease-out;
     }
   }
 
@@ -85,7 +85,7 @@ export const NavLink = styled(DefaultLink)<Props>`
   display: block;
   padding: ${({ theme }) => theme.spacing.sm};
   line-height: 1;
-  transition: color 0.15s ease-in-out;
+  transition: color 0.2s ease-out;
 
   @media (min-width: ${Breakpoints.Tablet}) {
     padding: ${({ theme }) => theme.spacing.xs}

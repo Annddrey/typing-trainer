@@ -6,7 +6,6 @@ import SectionWrapper from '@/components/layout/section-wrapper/section-wrapper'
 import ExerciseText from '@/components/ui/exercise-text/exercise-text';
 import LoadingLine from '@/components/ui/loading-line/loading-line';
 import SVGButton from '@/components/ui/svg-button/svg-button';
-import { VisuallyHiddenText } from '@/components/styled';
 import Keyboard from '@/components/ui/keyboard/keyboard';
 import Popup from '@/components/ui/popup/popup';
 import KeyboardSettins from '@/components/blocks/keyboard-settings/keyboard-settings';
@@ -14,6 +13,7 @@ import { useProgramContext } from '@/context/program-context/program-context';
 import { useProgressContext } from '@/context/progress-context/progress-context';
 import { useNavigate } from 'react-router-dom';
 import { AppRoute } from '@/consts';
+import { RotatingWrapper, VisuallyHiddenText } from '@/components/styled';
 import {
   useOnscreenKeyboardSettings,
   usePopupController,
@@ -25,7 +25,6 @@ import {
   ExerciseTextWrapper,
   KeyboardWrapper,
   LoadingLineWrapper,
-  RotatingWrapper,
   SectionInner,
 } from './styled';
 
@@ -100,19 +99,13 @@ function Exercise() {
     [exerciseId, setResultPopupState, updateExerciseProgress]
   );
 
-  const {
-    completedText,
-    unfulfilledText,
-    errorCount,
-    isPressedKey,
-    cpm,
-    reset,
-  } = useTypingTracker(
-    exercise?.text ? exercise?.text : '',
-    isInputEnabled,
-    errorHandler,
-    onComplete
-  );
+  const { completedText, remainingText, errorCount, isPressedKey, cpm, reset } =
+    useTypingTracker(
+      exercise?.text ? exercise.text : '',
+      isInputEnabled,
+      errorHandler,
+      onComplete
+    );
 
   const resetHandler = useCallback(() => {
     reset();
@@ -181,7 +174,7 @@ function Exercise() {
               <ExerciseText
                 ref={errorAnimControls}
                 completedText={completedText}
-                unfulfilledText={unfulfilledText}
+                remainingText={remainingText}
                 isCursorBlinks={isPressedKey || !isInputEnabled}
               />
             </ExerciseTextWrapper>
@@ -189,7 +182,7 @@ function Exercise() {
             <KeyboardWrapper>
               <Keyboard
                 {...keyboardSettings}
-                currentKey={unfulfilledText[0]}
+                currentKey={remainingText[0]}
                 layout="english"
               />
             </KeyboardWrapper>

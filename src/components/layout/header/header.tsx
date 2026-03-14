@@ -3,6 +3,7 @@ import Logo from '@/components/ui/logo/logo';
 import Nav from '@/components/layout/nav/nav';
 import NavButton from '@/components/ui/nav-button/nav-button';
 import LogInImg from '@/assets/log-in.svg';
+import Button from '@/components/ui/button/button';
 import {
   StyledHeader,
   HeaderWrapper,
@@ -14,9 +15,6 @@ import {
   NavButtonWrapper,
   LinkImgWrapper,
 } from './styled';
-import Button from '@/components/ui/button/button';
-import { useUserContext } from '@/context/user-context/user-context';
-import ProfileButton from '@/components/ui/profile-button/profile-button';
 
 interface HeaderProps {
   onClickLogin: () => void;
@@ -24,7 +22,7 @@ interface HeaderProps {
 
 function Header({ onClickLogin }: HeaderProps) {
   const [stateMenu, setStateMenu] = useState(false);
-  const { user } = useUserContext();
+
   return (
     <StyledHeader>
       <HeaderWrapper $isActive={stateMenu}>

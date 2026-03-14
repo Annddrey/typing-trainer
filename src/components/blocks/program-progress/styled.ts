@@ -50,7 +50,7 @@ export const LayoutName = styled(DefaultLink)`
   margin-right: 0.5rem;
   color: ${({ theme }) => theme.colors.primary};
   text-decoration: underline;
-  transition: color 0.15s ease-in-out;
+  transition: color 0.15s ease-out;
 
   &:hover {
     color: ${({ theme }) => theme.colors.primaryHover};

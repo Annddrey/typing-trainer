@@ -9,7 +9,7 @@ export const SpanForArrow = styled.span`
   height: 0.5rem;
   margin-left: 1rem;
   color: ${({ theme }) => theme.colors.primary};
-  transition: color 0.18s ease-in-out;
+  transition: color 0.2s ease-out;
 
   @media (min-width: 1440px) {
     width: 1.25rem;
@@ -32,11 +32,12 @@ const baseStyles = css`
   line-height: 1;
   padding: 0.5rem 1.125rem;
   transition:
-    background-color 0.18s ease-in-out,
-    border-color 0.18s ease-in-out,
-    color 0.18s ease-in-out;
+    background-color 0.2s ease-out,
+    border-color 0.2s ease-out,
+    color 0.2s ease-out;
   border: none;
   box-sizing: border-box;
+  cursor: pointer;
 
   &:hover > ${SpanForArrow} {
     color: inherit;
@@ -44,6 +45,7 @@ const baseStyles = css`
 
   &:disabled {
     opacity: 35%;
+    cursor: auto;
   }
 
   @media (min-width: ${Breakpoints.Desktop}) {
@@ -84,7 +86,6 @@ const SecondaryButtonStyles = css`
   &:hover {
     color: ${({ theme }) => theme.colors.primaryHover};
     border-color: ${({ theme }) => theme.colors.primaryHover};
-    background-color: #00000000;
   }
 
   &:active:not(:disabled) {

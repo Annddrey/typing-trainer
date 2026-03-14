@@ -1,6 +1,6 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
 import {
-  DropdownButton,
+  DropdownImg,
   OptionItem,
   OptionsList,
   SelectContainer,
@@ -12,7 +12,6 @@ interface SelectProps {
   name: string;
   options: SelectOption[];
   selectedOptionIndex?: number;
-  height: number;
   onSelected: (_index: number) => void;
   disabled?: boolean;
 }
@@ -21,7 +20,6 @@ function Select({
   name,
   options,
   selectedOptionIndex,
-  height,
   onSelected,
   disabled = false,
 }: SelectProps) {
@@ -148,13 +146,12 @@ function Select({
   }, [focusedOptionIndex, isOpen, listboxId]);
 
   return (
-    <SelectContainer $height={height}>
+    <SelectContainer>
       <SelectTrigger
         onKeyDown={handleTriggerKeyDown}
         ref={triggerRef}
         type="button"
         $isOpen={isOpen}
-        $height={height}
         disabled={disabled}
         onClick={() => setStateSelect(!isOpen)}
         aria-labelledby={`${selectId}-label`}
@@ -169,18 +166,12 @@ function Select({
       >
         <span id={`${selectId}-label`}>{name}</span>
 
-        <DropdownButton
-          $isOpen={isOpen}
-          $height={height}
-          aria-hidden="true"
-          focusable="false"
-        />
+        <DropdownImg $isOpen={isOpen} aria-hidden="true" focusable="false" />
       </SelectTrigger>
 
       <OptionsList
         ref={listboxRef}
         $isOpen={isOpen}
-        $height={height}
         id={listboxId}
         role="listbox"
         aria-labelledby={`${selectId}-label`}
@@ -200,7 +191,6 @@ function Select({
                 $isSelected={
                   selectedOptionIndex !== undefined && selectedOptionIndex === i
                 }
-                $height={height}
                 onMouseEnter={() => setFocusedOptionIndex(i)}
                 onClick={() => onSelected(i)}
                 id={`${listboxId}-option-${i}`}

@@ -6,37 +6,33 @@ import {
   StyledExerciseText,
   TextCursor,
   Text,
-  UnfulfilledText,
-  UnfulfilledFirstSymbol,
+  TargetSymbol,
   ErrorHighlight,
 } from './styled';
 
 interface ExerciseTextProps {
   completedText: string;
-  unfulfilledText: string;
+  remainingText: string;
   isCursorBlinks: boolean;
 }
 
 const ExerciseText = forwardRef<ExerciseTextRef, ExerciseTextProps>(
-  function ExerciseText(
-    { completedText, unfulfilledText, isCursorBlinks },
-    ref
-  ) {
-    const unfulfilledFirstSymbolAnimation = useAnimationControls();
+  function ExerciseText({ completedText, remainingText, isCursorBlinks }, ref) {
+    const targetSymbolErrorAnimation = useAnimationControls();
     const errorHighlightAnimation = useAnimationControls();
     const theme = useTheme();
     const INITIAL_COLOR = theme.colors.textPrimary;
-    const unfulfilledFirstSymbol = unfulfilledText[0];
-    const remainingText = unfulfilledText.slice(1);
+    const targetSymbol = remainingText[0];
+    const remainingT = remainingText.slice(1);
 
     useImperativeHandle(ref, () => ({
       triggerErrorAnimation: () => {
-        unfulfilledFirstSymbolAnimation.start({
+        targetSymbolErrorAnimation.start({
           color: [INITIAL_COLOR, '#ffffff', INITIAL_COLOR],
           transition: { duration: 0.7, ease: 'easeOut' },
         });
         errorHighlightAnimation.start({
-          display: ['none', 'inline', 'none'],
+          display: ['none', 'block', 'none'],
           scaleX: [0, 1, 0],
           opacity: [0, 1, 0],
           transition: { duration: 0.7, ease: 'easeOut' },
@@ -47,15 +43,13 @@ const ExerciseText = forwardRef<ExerciseTextRef, ExerciseTextProps>(
     return (
       <StyledExerciseText>
         <Text>
-          <CompletedText>
-            {completedText}
+          <CompletedText>{completedText}</CompletedText>
+          <TargetSymbol animate={targetSymbolErrorAnimation}>
             <TextCursor $isBlink={!isCursorBlinks} />
-          </CompletedText>
-          <UnfulfilledFirstSymbol animate={unfulfilledFirstSymbolAnimation}>
-            {unfulfilledFirstSymbol}
+            {targetSymbol}
             <ErrorHighlight animate={errorHighlightAnimation} />
-          </UnfulfilledFirstSymbol>
-          <UnfulfilledText>{remainingText}</UnfulfilledText>
+          </TargetSymbol>
+          {remainingT}
         </Text>
       </StyledExerciseText>
     );

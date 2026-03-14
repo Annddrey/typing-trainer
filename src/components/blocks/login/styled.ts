@@ -38,7 +38,7 @@ export const SignupButton = styled.button`
   background-color: #00000000;
   color: ${({ theme }) => theme.colors.primary};
   text-decoration: underline;
-  transition: color 0.2s ease-in-out;
+  transition: color 0.2s ease-out;
 
   &:hover {
     color: ${({ theme }) => theme.colors.primaryHover};

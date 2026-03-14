@@ -22,7 +22,7 @@ function ProgramHeader() {
 
   const layoutOptions =
     programs.length > 0
-      ? programs.map<SelectOption>((program) => ({
+      ? programs.map((program) => ({
           label: program.name,
           value: program.id.toString(),
         }))
@@ -61,7 +61,6 @@ function ProgramHeader() {
             options={layoutOptions}
             onSelected={handleSelect}
             selectedOptionIndex={selectedIndex}
-            height={40}
           />
         </SelectWrapper>
       </SectionInner>

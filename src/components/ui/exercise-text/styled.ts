@@ -38,17 +38,16 @@ export const Text = styled(P)`
   }
   @media (min-width: ${Breakpoints.Desktop}) {
     font-size: 1.5rem;
-    letter-spacing: 0.15rem;
-    word-spacing: 0.15rem;
+    letter-spacing: 0.25rem;
+    word-spacing: 0.2rem;
   }
 `;
 
 export const CompletedText = styled.span`
-  position: relative;
   color: ${({ theme }) => theme.colors.textMuted};
 `;
 
-export const UnfulfilledFirstSymbol = styled(motion.span)`
+export const TargetSymbol = styled(motion.span)`
   position: relative;
   z-index: 0;
 `;
@@ -57,7 +56,7 @@ export const ErrorHighlight = styled(motion.span)`
   display: none;
   position: absolute;
   top: 0;
-  left: 0;
+  left: -0.125rem;
   right: 0;
   bottom: 0;
   margin-left: -10%;
@@ -66,11 +65,9 @@ export const ErrorHighlight = styled(motion.span)`
   z-index: -1;
 `;
 
-export const UnfulfilledText = styled.span``;
-
 export const TextCursor = styled.span<{ $isBlink: boolean }>`
   position: absolute;
-  left: 100%;
+  left: -0.125rem;
   top: 50%;
   transform: translate(-60%, -60%);
   width: 0.0625rem;
@@ -84,7 +81,7 @@ export const TextCursor = styled.span<{ $isBlink: boolean }>`
     width: 0.075rem;
   }
   @media (min-width: ${Breakpoints.Desktop}) {
-    height: 2.25rem;
+    height: 1.875rem;
     width: 0.1rem;
   }
 `;

@@ -9,7 +9,7 @@ function useTypingTracker(
   errorHandler: ErrorHandler,
   onComplete: CompleteHandler
 ) {
-  const [unfulfilledText, setUnfulfilledText] = useState(text);
+  const [remainingText, setRemainingText] = useState(text);
   const [completedText, setCompletedText] = useState('');
   const [errorCount, setNumberErrors] = useState(0);
   const [isPressedKey, setIsPressedKey] = useState(false);
@@ -18,7 +18,7 @@ function useTypingTracker(
   const timeoutRef = useRef<number | null>(null);
 
   useEffect(() => {
-    setUnfulfilledText(text);
+    setRemainingText(text);
     setCompletedText('');
     setNumberErrors(0);
     setCpm(null);
@@ -33,7 +33,7 @@ function useTypingTracker(
   const statesRef = useRef({
     isInputEnabled,
     completedText,
-    unfulfilledText,
+    remainingText,
     errorCount,
     isPressedKey,
     cpm,
@@ -44,7 +44,7 @@ function useTypingTracker(
     statesRef.current = {
       isInputEnabled,
       completedText,
-      unfulfilledText,
+      remainingText,
       errorCount,
       isPressedKey,
       cpm,
@@ -81,7 +81,7 @@ function useTypingTracker(
       if (evt.key.length !== 1) return;
 
       const pressedKey = evt.key;
-      const expectedChar = current.unfulfilledText[0];
+      const expectedChar = current.remainingText[0];
 
       if (pressedKey === expectedChar) {
         setIsPressedKey(true);
@@ -99,21 +99,18 @@ function useTypingTracker(
         }
 
         const newCompleted = current.completedText + expectedChar;
-        const newUnfulfilled = current.unfulfilledText.slice(1);
+        const newRemainingText = current.remainingText.slice(1);
         setCompletedText(newCompleted);
-        setUnfulfilledText(newUnfulfilled);
+        setRemainingText(newRemainingText);
 
-        if (newUnfulfilled === '') {
+        if (newRemainingText === '') {
           const end = performance.now();
           const seconds = (end - current.start) / 1000;
           const newCpm = Math.round((newCompleted.length / seconds) * 60);
           setCpm(newCpm);
           onComplete(current.errorCount, newCpm);
         }
-      } else if (
-        current.unfulfilledText !== '' &&
-        current.completedText !== ''
-      ) {
+      } else if (current.remainingText !== '' && current.completedText !== '') {
         setNumberErrors(current.errorCount + 1);
         errorHandler();
       } else {
@@ -125,7 +122,7 @@ function useTypingTracker(
 
   const reset = useCallback(() => {
     setCompletedText('');
-    setUnfulfilledText(text);
+    setRemainingText(text);
     setNumberErrors(0);
     setCpm(null);
   }, [text]);
@@ -139,7 +136,7 @@ function useTypingTracker(
 
   return {
     completedText,
-    unfulfilledText,
+    remainingText,
     errorCount,
     reset,
     isPressedKey,
