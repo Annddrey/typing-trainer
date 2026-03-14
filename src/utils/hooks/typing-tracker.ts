@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { setTimedState } from '@/utils/helpers';
 
 type ErrorHandler = () => void;
 type CompleteHandler = (_mistakes: number, _cpm: number) => void;
@@ -15,7 +16,7 @@ function useTypingTracker(
   const [isPressedKey, setIsPressedKey] = useState(false);
   const [cpm, setCpm] = useState<number | null>(null);
   const [start, setStart] = useState(0);
-  const timeoutRef = useRef<number | null>(null);
+  const pressKeyTimerRef = useRef<ReturnType<typeof setTimeout>>(null);
 
   useEffect(() => {
     setRemainingText(text);
@@ -24,9 +25,9 @@ function useTypingTracker(
     setCpm(null);
     setStart(0);
 
-    if (timeoutRef.current) {
-      clearTimeout(timeoutRef.current);
-      timeoutRef.current = null;
+    if (pressKeyTimerRef.current) {
+      clearTimeout(pressKeyTimerRef.current);
+      pressKeyTimerRef.current = null;
     }
   }, [text]);
 
@@ -54,8 +55,8 @@ function useTypingTracker(
 
   useEffect(() => {
     return () => {
-      if (timeoutRef.current) {
-        clearTimeout(timeoutRef.current);
+      if (pressKeyTimerRef.current) {
+        clearTimeout(pressKeyTimerRef.current);
       }
     };
   }, []);
@@ -75,24 +76,26 @@ function useTypingTracker(
   const keydownHandler = useCallback(
     (evt: KeyboardEvent) => {
       const current = statesRef.current;
-      if (!current.isInputEnabled) return;
-      if (evt.ctrlKey || evt.altKey || evt.metaKey) return;
-
-      if (evt.key.length !== 1) return;
-
       const pressedKey = evt.key;
       const expectedChar = current.remainingText[0];
 
-      if (pressedKey === expectedChar) {
-        setIsPressedKey(true);
+      if (pressedKey === ' ') evt.preventDefault();
 
-        if (timeoutRef.current) {
-          clearTimeout(timeoutRef.current);
-        }
+      if (!current.isInputEnabled) return;
+      if (evt.ctrlKey || evt.altKey || evt.metaKey) return;
 
-        timeoutRef.current = window.setTimeout(() => {
-          setIsPressedKey(false);
-        }, 500);
+      if (pressedKey.length !== 1 && pressedKey !== 'Enter') return;
+
+      if (
+        pressedKey === expectedChar ||
+        (expectedChar === '\n' && pressedKey === 'Enter')
+      ) {
+        pressKeyTimerRef.current = setTimedState(
+          setIsPressedKey,
+          true,
+          500,
+          pressKeyTimerRef.current
+        );
 
         if (current.completedText === '') {
           setStart(performance.now());
@@ -113,7 +116,7 @@ function useTypingTracker(
       } else if (current.remainingText !== '' && current.completedText !== '') {
         setNumberErrors(current.errorCount + 1);
         errorHandler();
-      } else {
+      } else if (current.remainingText !== '') {
         errorHandler();
       }
     },

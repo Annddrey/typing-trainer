@@ -1,27 +1,21 @@
 import { useCallback, useEffect, useState } from 'react';
 
-function usePopupController(
-  popup: HTMLDialogElement | null,
-  onOpenPopup?: () => void,
-  onOff?: () => void
-) {
+function usePopupController(popup: HTMLDialogElement | null) {
   const [state, setState] = useState(false);
 
   const closeHandler = useCallback(() => {
     setState(false);
-    if (onOff) onOff();
     if (document.activeElement instanceof HTMLElement)
       document.activeElement.blur();
-  }, [setState, onOff]);
+  }, [setState]);
 
   useEffect(() => {
     if (state) {
       popup?.showModal();
-      if (onOpenPopup) onOpenPopup();
     } else {
       popup?.close();
     }
-  }, [state, popup, onOpenPopup]);
+  }, [state, popup]);
 
   useEffect(() => {
     popup?.addEventListener('close', closeHandler);

@@ -4,19 +4,14 @@ import Footer from '@/components/layout/footer/footer';
 import { Outlet } from 'react-router-dom';
 import { StyledMain } from './styled';
 import Popup from '@/components/ui/popup/popup';
-import { usePopupController } from '@/hooks';
+import { usePopupController } from '@/utils/hooks';
 import Login from '@/components/blocks/login/login';
 
 function PageWrapper() {
   const loginPopupRef = useRef(null);
 
-  const closePopupHandler = () => {};
-  const openPopupHandler = () => {};
-
   const [isActiveLoginPopup, setLoginPopupState] = usePopupController(
-    loginPopupRef.current,
-    closePopupHandler,
-    openPopupHandler
+    loginPopupRef.current
   );
 
   return (

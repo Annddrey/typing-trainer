@@ -18,7 +18,7 @@ import {
   useOnscreenKeyboardSettings,
   usePopupController,
   useTypingTracker,
-} from '@/hooks';
+} from '@/utils/hooks';
 import {
   ControlOptionsList,
   ControlOptionsListItem,
@@ -57,29 +57,12 @@ function Exercise() {
     cancelSettingHandler,
   } = useOnscreenKeyboardSettings();
 
-  const popupOpenHandler = () => {
-    setIsInputEnabled(false);
-  };
-
-  const resultPopupСloseHandler = () => {
-    setIsInputEnabled(true);
-  };
-
-  const settingsPopupСloseHandler = () => {
-    setIsInputEnabled(true);
-    cancelSettingHandler();
-  };
-
   const [isActiveResultPopup, setResultPopupState] = usePopupController(
-    resultsPopupRef.current,
-    popupOpenHandler,
-    resultPopupСloseHandler
+    resultsPopupRef.current
   );
 
   const [isActiveSettingsPopup, setSettingsPopupState] = usePopupController(
-    settingsPopupRef.current,
-    popupOpenHandler,
-    settingsPopupСloseHandler
+    settingsPopupRef.current
   );
 
   const errorHandler = useCallback(() => {
@@ -92,6 +75,7 @@ function Exercise() {
     (errorCount: number, cpm: number) => {
       if (!exerciseId) return;
       setResultPopupState(true);
+      setIsInputEnabled(false);
 
       const progress = updateExerciseProgress(exerciseId, errorCount, cpm);
       if (progress) setAchievements(progress);
@@ -116,10 +100,12 @@ function Exercise() {
   const returnHandler = useCallback(() => {
     resetHandler();
     setResultPopupState(false);
+    setIsInputEnabled(true);
   }, [resetHandler, setResultPopupState]);
 
   const settingsClickHandler = useCallback(() => {
     setSettingsPopupState(true);
+    setIsInputEnabled(false);
   }, [setSettingsPopupState]);
 
   const nextHandler = useCallback(() => {
@@ -153,7 +139,7 @@ function Exercise() {
                 <RotatingWrapper>
                   <SVGButton
                     icon={ResetButtonImg}
-                    ariaLabel="reset"
+                    ariaLabel="заново"
                     onClick={resetHandler}
                   />
                 </RotatingWrapper>
@@ -163,7 +149,7 @@ function Exercise() {
                 <RotatingWrapper>
                   <SVGButton
                     icon={SettingsButtonImg}
-                    ariaLabel="keyboarad settings"
+                    ariaLabel="настройки экранной клавиатуры"
                     onClick={settingsClickHandler}
                   />
                 </RotatingWrapper>
@@ -175,7 +161,7 @@ function Exercise() {
                 ref={errorAnimControls}
                 completedText={completedText}
                 remainingText={remainingText}
-                isCursorBlinks={isPressedKey || !isInputEnabled}
+                isCursorBlinks={!isPressedKey && isInputEnabled}
               />
             </ExerciseTextWrapper>
 
@@ -197,7 +183,11 @@ function Exercise() {
               saveHandler();
               setSettingsPopupState(false);
             }}
-            onCancel={() => setSettingsPopupState(false)}
+            onCancel={() => {
+              setSettingsPopupState(false);
+              cancelSettingHandler();
+              setIsInputEnabled(true);
+            }}
           />
         </Popup>
 

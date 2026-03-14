@@ -1,6 +1,15 @@
-import React from 'react';
+import React, { useCallback, useRef, useState } from 'react';
 import SectionWrapper from '@/components/layout/section-wrapper/section-wrapper';
 import ResetImg from '@/assets/reset.svg';
+import SVGButton from '@/components/ui/svg-button/svg-button';
+import TextField from '@/components/ui/text-field/text-field';
+import testingText from '@/mocks/testing-text';
+import Select from '@/components/ui/select/select';
+import { useProgramSelectOptions } from '@/utils/hooks';
+import useTestingTracker from '@/utils/hooks/testing-tracker';
+import Popup from '@/components/ui/popup/popup';
+import { usePopupController } from '@/utils/hooks';
+import { wrapText } from '@/utils/helpers';
 import {
   ControlOptionsWrapper,
   GridCell,
@@ -11,101 +20,115 @@ import {
   SelectLayoutWrapper,
   TableWrapper,
   TestingSection,
-  TextField,
 } from './styled';
-import SVGButton from '@/components/ui/svg-button/svg-button';
-import Select from '@/components/ui/select/select';
-import { useProgramContext } from '@/context/program-context/program-context';
 
 function Testing() {
-  const { programs, currentProgram, setCurrentProgram } = useProgramContext();
+  const resultPopupRef = useRef(null);
+  const [text, setText] = useState(wrapText(testingText, 35));
+  const [isInputEnabled, setIsInputEnabled] = useState(true);
+  const { layoutOptions, handleSelect, selectedIndex } =
+    useProgramSelectOptions();
 
-  const layoutOptions =
-    programs.length > 0
-      ? programs.map((program) => ({
-          label: program.name,
-          value: program.id.toString(),
-        }))
-      : [];
+  const [isResultPopup, setIsResultPopup] = usePopupController(
+    resultPopupRef.current
+  );
 
-  const selectedIndex = currentProgram
-    ? programs.findIndex((program) => program.id === currentProgram.id)
-    : -1;
+  const completionHandler = useCallback(() => {
+    setIsResultPopup(true);
+  }, [setIsResultPopup]);
 
-  const handleSelect = (index: number) => {
-    if (index >= 0 && programs.length) {
-      setCurrentProgram(programs[index]);
-    }
-  };
+  const { targetSymbolCoordinates, isPressedKey, reset } = useTestingTracker(
+    text,
+    10000,
+    completionHandler
+  );
 
-  if (selectedIndex === -1 || layoutOptions.length === 0) {
-    return null;
-  }
+  const handleReset = useCallback(() => {
+    reset();
+    if (document.activeElement instanceof HTMLElement)
+      document.activeElement.blur();
+  }, [reset]);
+
+  const handleResultPopupClose = useCallback(() => {
+    setIsResultPopup(false);
+    reset();
+  }, [setIsResultPopup, reset]);
 
   return (
-    <SectionWrapper>
-      <TestingSection>
-        <ControlOptionsWrapper>
-          <RotatingButton>
-            <SVGButton icon={ResetImg} ariaLabel="начать заново" />
-          </RotatingButton>
-          <SelectLayoutWrapper>
-            <Select
-              name="Раскладка"
-              options={layoutOptions}
-              onSelected={handleSelect}
-              selectedOptionIndex={selectedIndex}
-            />
-          </SelectLayoutWrapper>
-        </ControlOptionsWrapper>
+    <>
+      <SectionWrapper>
+        <TestingSection>
+          <ControlOptionsWrapper>
+            <RotatingButton>
+              <SVGButton
+                onClick={handleReset}
+                icon={ResetImg}
+                ariaLabel="начать заново"
+              />
+            </RotatingButton>
 
-        <TextField>
-          С другой стороны постоянный количественный рост и сфера нашей
-          активности позволяет оценить значение направлений прогрессивного
-          развития. Не следует, однако забывать, что укрепление и развитие
-          структуры позволяет оценить значение новых предложений. Товарищи!
-          сложившаяся структура организации позволяет выполнять важные задания
-          по разработке существенных финансовых и административных условий.
-          Равным образом дальнейшее развитие различных форм деятельности влечет
-          за собой процесс внедрения и модернизации форм развития.
-        </TextField>
-      </TestingSection>
+            <SelectLayoutWrapper>
+              <Select
+                name="Раскладка"
+                options={layoutOptions}
+                onSelected={handleSelect}
+                selectedOptionIndex={selectedIndex}
+              />
+            </SelectLayoutWrapper>
+          </ControlOptionsWrapper>
 
-      <TableWrapper>
-        <GridTable>
-          <GridRow>
-            <GridHeader>Дата</GridHeader>
-            <GridHeader>Точность %</GridHeader>
-            <GridHeader>Скорость с/м</GridHeader>
-          </GridRow>
-          <GridRow>
-            <GridCell>16.01.2026</GridCell>
-            <GridCell>80</GridCell>
-            <GridCell>201</GridCell>
-          </GridRow>
-          <GridRow>
-            <GridCell>09.01.2026</GridCell>
-            <GridCell>83</GridCell>
-            <GridCell>223</GridCell>
-          </GridRow>
-          <GridRow>
-            <GridCell>20.10.2025</GridCell>
-            <GridCell>76</GridCell>
-            <GridCell>182</GridCell>
-          </GridRow>
-          <GridRow>
-            <GridCell>18.10.2025</GridCell>
-            <GridCell>78</GridCell>
-            <GridCell>154</GridCell>
-          </GridRow>
-          <GridRow>
-            <GridCell>28.02.2026</GridCell>
-            <GridCell>91</GridCell>
-            <GridCell>234</GridCell>
-          </GridRow>
-        </GridTable>
-      </TableWrapper>
-    </SectionWrapper>
+          <TextField
+            currentStr={targetSymbolCoordinates[0]}
+            currentSymbol={targetSymbolCoordinates[1]}
+            strings={text}
+            isCursorBlinks={!isPressedKey && isInputEnabled}
+          />
+        </TestingSection>
+
+        <TableWrapper>
+          <GridTable>
+            <GridRow>
+              <GridHeader>Дата</GridHeader>
+              <GridHeader>Точность %</GridHeader>
+              <GridHeader>Скорость с/м</GridHeader>
+            </GridRow>
+            <GridRow>
+              <GridCell>16.01.2026</GridCell>
+              <GridCell>80</GridCell>
+              <GridCell>201</GridCell>
+            </GridRow>
+            <GridRow>
+              <GridCell>09.01.2026</GridCell>
+              <GridCell>83</GridCell>
+              <GridCell>223</GridCell>
+            </GridRow>
+            <GridRow>
+              <GridCell>20.10.2025</GridCell>
+              <GridCell>76</GridCell>
+              <GridCell>182</GridCell>
+            </GridRow>
+            <GridRow>
+              <GridCell>18.10.2025</GridCell>
+              <GridCell>78</GridCell>
+              <GridCell>154</GridCell>
+            </GridRow>
+            <GridRow>
+              <GridCell>28.02.2026</GridCell>
+              <GridCell>91</GridCell>
+              <GridCell>234</GridCell>
+            </GridRow>
+          </GridTable>
+        </TableWrapper>
+      </SectionWrapper>
+      <Popup
+        isActive={isResultPopup}
+        ariaLabelledby="results-title"
+        ref={resultPopupRef}
+        onClickClose={handleResultPopupClose}
+      >
+        d
+      </Popup>
+    </>
   );
 }
 

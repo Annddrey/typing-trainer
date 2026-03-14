@@ -45,7 +45,7 @@ const ExerciseText = forwardRef<ExerciseTextRef, ExerciseTextProps>(
         <Text>
           <CompletedText>{completedText}</CompletedText>
           <TargetSymbol animate={targetSymbolErrorAnimation}>
-            <TextCursor $isBlink={!isCursorBlinks} />
+            <TextCursor $isBlink={isCursorBlinks} />
             {targetSymbol}
             <ErrorHighlight animate={errorHighlightAnimation} />
           </TargetSymbol>

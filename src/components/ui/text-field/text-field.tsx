@@ -1,24 +1,75 @@
-import React from 'react';
-import { CompletedText, StyledTextField, TargetSymbol } from './styled';
+import React, { useEffect, useRef } from 'react';
+import {
+  CompletedText,
+  StyledText,
+  StyledTextField,
+  TargetSymbol,
+  TextCursor,
+} from './styled';
 
 interface TextFieldProps {
-  completedText: string;
-  remainingText: string;
-  isCursorBlinks: boolean;
+  strings: string[];
+  currentStr: number;
+  currentSymbol: number;
+  isCursorBlinks?: boolean;
 }
 
 function TextField({
-  completedText,
-  remainingText,
-  isCursorBlinks,
+  strings,
+  currentStr,
+  currentSymbol,
+  isCursorBlinks = false,
 }: TextFieldProps) {
-  const targetSymbol = remainingText[0];
-  const remainingT = remainingText.slice(1);
+  const currentStrRef = useRef<HTMLSpanElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const container = containerRef.current;
+    const currentElement = currentStrRef.current;
+    if (!container || !currentElement) return;
+
+    const containerStyle = getComputedStyle(container);
+    const paddingTop = parseFloat(containerStyle.paddingTop);
+
+    const containerRect = container.getBoundingClientRect();
+    const elementRect = currentElement.getBoundingClientRect();
+    const relativeTop = elementRect.top - containerRect.top;
+
+    const targetScrollTop = container.scrollTop + relativeTop - paddingTop;
+
+    const maxScroll = container.scrollHeight - container.clientHeight;
+    container.scrollTop = Math.max(0, Math.min(targetScrollTop, maxScroll));
+  }, [currentStr]);
+
   return (
-    <StyledTextField>
-      <CompletedText>{completedText}</CompletedText>
-      <TargetSymbol>{targetSymbol}</TargetSymbol>
-      {remainingT}
+    <StyledTextField ref={containerRef}>
+      <StyledText>
+        {strings?.length &&
+          strings.map((string, i) => {
+            if (currentStr !== i)
+              return i < currentStr ? (
+                <CompletedText key={i}>{string}</CompletedText>
+              ) : (
+                <span key={i}>{string}</span>
+              );
+            else {
+              const completedText = string.slice(0, currentSymbol);
+              const otherText = string.slice(currentSymbol);
+              const targetSymbol = otherText[0];
+              const remainingText = otherText.slice(1);
+              return (
+                <span ref={currentStrRef} key={i}>
+                  <CompletedText>{completedText}</CompletedText>
+                  <TargetSymbol>
+                    <TextCursor $isBlink={isCursorBlinks} />
+                    {targetSymbol}
+                  </TargetSymbol>
+                  {remainingText}
+                </span>
+              );
+            }
+          })}
+      </StyledText>
     </StyledTextField>
   );
 }
