@@ -6,7 +6,6 @@ import Program from '@/components/pages/program/program';
 import { GlobalStyle } from './styled';
 import { AppRoute } from '@/consts';
 import Exercise from '@/components/pages/exercise/exercise';
-import ProgramProvider from '@/context/program-context/program-context';
 import ProgressProvider from '@/context/progress-context/progress-context';
 import UserProvider from '@/context/user-context/user-context';
 import Registration from '../pages/registration/registration';
@@ -24,26 +23,21 @@ function App() {
 
   return (
     <UserProvider>
-      <ProgramProvider>
-        <ProgressProvider>
-          <BrowserRouter>
-            <GlobalStyle />
-            <Routes>
-              <Route path={AppRoute.MAIN} element={<PageWrapper />}>
-                <Route index element={<MainPage />} />
-                <Route path={AppRoute.PROGRAM} element={<Program />} />
-                <Route path={AppRoute.EXERCISE} element={<Exercise />} />
-                <Route
-                  path={AppRoute.REGISTRATION}
-                  element={<Registration />}
-                />
-                <Route path={AppRoute.PROFILE} element={<Profile />} />
-                <Route path={AppRoute.TESTING} element={<Testing />} />
-              </Route>
-            </Routes>
-          </BrowserRouter>
-        </ProgressProvider>
-      </ProgramProvider>
+      <ProgressProvider>
+        <BrowserRouter>
+          <GlobalStyle />
+          <Routes>
+            <Route path={AppRoute.MAIN} element={<PageWrapper />}>
+              <Route index element={<MainPage />} />
+              <Route path={AppRoute.PROGRAM} element={<Program />} />
+              <Route path={AppRoute.EXERCISE} element={<Exercise />} />
+              <Route path={AppRoute.REGISTRATION} element={<Registration />} />
+              <Route path={AppRoute.PROFILE} element={<Profile />} />
+              <Route path={AppRoute.TESTING} element={<Testing />} />
+            </Route>
+          </Routes>
+        </BrowserRouter>
+      </ProgressProvider>
     </UserProvider>
   );
 }
