@@ -1,7 +1,14 @@
-import { useProgramContext } from '@/context/program-context/program-context';
+import { useAppDispatch, useAppSelector } from '@/components/app/hooks';
+import {
+  selectAllPrograms,
+  selectCurrentProgram,
+} from '@/features/programs/program-selectors';
+import { selectProgram } from '@/features/programs/program-slice';
 
 function useProgramSelectOptions() {
-  const { programs, currentProgram, setCurrentProgram } = useProgramContext();
+  const dispatch = useAppDispatch();
+  const programs = useAppSelector(selectAllPrograms);
+  const currentProgram = useAppSelector(selectCurrentProgram);
 
   const layoutOptions =
     programs.length > 0
@@ -16,8 +23,8 @@ function useProgramSelectOptions() {
     : -1;
 
   const handleSelect = (index: number) => {
-    if (index >= 0 && programs.length) {
-      setCurrentProgram(programs[index]);
+    if (index >= 0 && programs.length > 0) {
+      dispatch(selectProgram(programs[index].id));
     }
   };
 

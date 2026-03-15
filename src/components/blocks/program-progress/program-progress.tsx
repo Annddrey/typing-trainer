@@ -1,8 +1,9 @@
 import React from 'react';
 import LoadingLine from '@/components/ui/loading-line/loading-line';
 import Card from '@/components/ui/card/card';
-import { useProgramContext } from '@/context/program-context/program-context';
 import { useProgressContext } from '@/context/progress-context/progress-context';
+import { useAppSelector } from '@/components/app/hooks';
+import { selectAllPrograms } from '@/features/programs/program-selectors';
 import {
   CardTitle,
   LayoutList,
@@ -15,7 +16,7 @@ import {
 
 function ProgramProgress() {
   const { progress, totalProgramProgress } = useProgressContext();
-  const { programs } = useProgramContext();
+  const programs = useAppSelector(selectAllPrograms);
 
   return (
     <Card>

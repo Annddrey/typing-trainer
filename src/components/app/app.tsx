@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import PageWrapper from '@/components/layout/page-wrapper/page-wrapper';
 import MainPage from '@/components/pages/main-page/main-page';
@@ -11,8 +12,16 @@ import UserProvider from '@/context/user-context/user-context';
 import Registration from '../pages/registration/registration';
 import Profile from '../pages/profile/profile';
 import Testing from '../pages/testing/testing';
+import { fetchPrograms } from '@/features/programs/program-slice';
+import { useAppDispatch } from './hooks';
 
 function App() {
+  const dispatch = useAppDispatch();
+
+  useEffect(() => {
+    dispatch(fetchPrograms());
+  }, [dispatch]);
+
   return (
     <UserProvider>
       <ProgramProvider>

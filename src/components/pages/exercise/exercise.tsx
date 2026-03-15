@@ -9,7 +9,6 @@ import SVGButton from '@/components/ui/svg-button/svg-button';
 import Keyboard from '@/components/ui/keyboard/keyboard';
 import Popup from '@/components/ui/popup/popup';
 import KeyboardSettins from '@/components/blocks/keyboard-settings/keyboard-settings';
-import { useProgramContext } from '@/context/program-context/program-context';
 import { useProgressContext } from '@/context/progress-context/progress-context';
 import { useNavigate } from 'react-router-dom';
 import { AppRoute } from '@/consts';
@@ -27,10 +26,18 @@ import {
   LoadingLineWrapper,
   SectionInner,
 } from './styled';
+import { useAppDispatch, useAppSelector } from '@/components/app/hooks';
+import { nextExercise } from '@/features/programs/program-slice';
+import {
+  selectCurrentExercise,
+  selectIsLoading,
+} from '@/features/programs/program-selectors';
 
 function Exercise() {
-  const { nextExercise, getCurrentExercise, getExercise, isLoading } =
-    useProgramContext();
+  const dispatch = useAppDispatch();
+  const currentExercise = useAppSelector(selectCurrentExercise);
+  const isLoading = useAppSelector(selectIsLoading);
+
   const { updateExerciseProgress } = useProgressContext();
   const navigate = useNavigate();
   const errorAnimControls = useRef<ExerciseTextRef>(null);
@@ -42,13 +49,12 @@ function Exercise() {
     noMistakes: false,
     targetSpeed: false,
   });
-  const [exercise, setExercise] = useState(getCurrentExercise());
 
   useEffect(() => {
-    if (!isLoading && !exercise) {
+    if (!isLoading && !currentExercise) {
       navigate(AppRoute.PROGRAM, { replace: true });
     }
-  }, [exercise, isLoading, navigate]);
+  }, [isLoading, currentExercise, navigate]);
 
   const {
     keyboardSettings,
@@ -69,7 +75,7 @@ function Exercise() {
     errorAnimControls.current?.triggerErrorAnimation();
   }, []);
 
-  const exerciseId = exercise?.id;
+  const exerciseId = currentExercise?.id;
 
   const onComplete = useCallback(
     (errorCount: number, cpm: number) => {
@@ -85,7 +91,7 @@ function Exercise() {
 
   const { completedText, remainingText, errorCount, isPressedKey, cpm, reset } =
     useTypingTracker(
-      exercise?.text ? exercise.text : '',
+      currentExercise?.text ? currentExercise.text : '',
       isInputEnabled,
       errorHandler,
       onComplete
@@ -109,16 +115,13 @@ function Exercise() {
   }, [setSettingsPopupState]);
 
   const nextHandler = useCallback(() => {
-    const nextExerciseId = nextExercise();
-
-    if (!nextExerciseId) console.warn('nextExercise returned undefined');
-    else setExercise(getExercise(nextExerciseId));
+    dispatch(nextExercise());
 
     returnHandler();
-  }, [nextExercise, setExercise, returnHandler, getExercise]);
+  }, [dispatch, returnHandler]);
 
   return (
-    exercise && (
+    currentExercise && (
       <>
         <SectionWrapper>
           <SectionInner>
@@ -129,7 +132,7 @@ function Exercise() {
               <LoadingLine
                 ariaLabel="Прогресс выполнения"
                 progressPercent={Math.round(
-                  (completedText.length * 100) / exercise.text.length
+                  (completedText.length * 100) / currentExercise.text.length
                 )}
               />
             </LoadingLineWrapper>
@@ -204,9 +207,9 @@ function Exercise() {
             numberTypos={errorCount}
             achievements={achievements}
             goals={{
-              numberTypos: exercise.goals.minMistakes,
+              numberTypos: currentExercise.goals.minMistakes,
               noTypos: 'без ошибок',
-              cpm: exercise.goals.targetSpeed,
+              cpm: currentExercise.goals.targetSpeed,
             }}
             OnClickReturn={returnHandler}
             OnNext={nextHandler}

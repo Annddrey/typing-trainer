@@ -1,4 +1,3 @@
-import { useProgramContext } from '@/context/program-context/program-context';
 import typingProgress from '@/mocks/typing-progress';
 import {
   createContext,
@@ -13,6 +12,11 @@ import {
 } from 'react';
 import { calculatingUnitProgress, countExercises } from './progress-helpers';
 import { useUserContext } from '../user-context/user-context';
+import { useAppSelector } from '@/components/app/hooks';
+import {
+  selectCurrentProgram,
+  selectExerciseByIdMap,
+} from '@/features/programs/program-selectors';
 
 interface ProgressContextType {
   progress: ProgramProgress[];
@@ -54,7 +58,8 @@ function ProgressProvider({ children }: { children: React.ReactNode }) {
   const [progress, setProgress] = useState<ProgramProgress[]>([]);
   const progressRef = useRef<ProgramProgress[]>(progress);
   progressRef.current = progress;
-  const { currentProgram, getExercise } = useProgramContext();
+  const currentProgram = useAppSelector(selectCurrentProgram);
+  const allExercisesMap = useAppSelector(selectExerciseByIdMap);
   const { user } = useUserContext();
 
   useEffect(() => {
@@ -157,7 +162,7 @@ function ProgressProvider({ children }: { children: React.ReactNode }) {
     ): ExerciseProgress | undefined => {
       if (!currentProgram) return;
 
-      const exerciseGoals = getExercise(exerciseId)?.goals;
+      const exerciseGoals = allExercisesMap.get(exerciseId)?.goals;
       if (!exerciseGoals) return;
 
       const programProgress = progressRef.current.find(
@@ -208,7 +213,7 @@ function ProgressProvider({ children }: { children: React.ReactNode }) {
       });
       return exerciseResults;
     },
-    [currentProgram, getExercise, user, sendExerciseProgress]
+    [currentProgram, allExercisesMap, user, sendExerciseProgress]
   );
 
   const getSectionProgress = useCallback(

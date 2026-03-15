@@ -1,20 +1,26 @@
 import React from 'react';
 import SectionWrapper from '@/components/layout/section-wrapper/section-wrapper';
 import AchievementRings from '@/components/ui/achievement-rings/achievement-rings';
-import { useProgramContext } from '@/context/program-context/program-context';
 import { useProgressContext } from '@/context/progress-context/progress-context';
 import { useTheme } from 'styled-components';
 import { DefaultLink, Li } from '@/components/styled';
 import { AppRoute } from '@/consts';
+import { useAppSelector } from '@/components/app/hooks';
+import { selectCurrentProgram } from '@/features/programs/program-selectors';
+import { useDispatch } from 'react-redux';
 import {
   DropdownListSection,
   DropdownListSubsection,
   ProgramList,
   StyledSection,
 } from './styled';
+import { setCurrentExerciseId } from '@/features/programs/program-slice';
 
 function TypingProgram() {
-  const { currentProgram, setCurrentExerciseId } = useProgramContext();
+  const dispatch = useDispatch();
+  const currentProgram = useAppSelector(selectCurrentProgram);
+  console.log(currentProgram);
+
   const { getExerciseProgress, getSectionProgress, getSubsectionProgress } =
     useProgressContext();
   const theme = useTheme();
@@ -58,7 +64,7 @@ function TypingProgram() {
                                 <DefaultLink
                                   to={AppRoute.EXERCISE}
                                   onClick={() =>
-                                    setCurrentExerciseId(exercise.id)
+                                    dispatch(setCurrentExerciseId(exercise.id))
                                   }
                                 >
                                   <AchievementRings
