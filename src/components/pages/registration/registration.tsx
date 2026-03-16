@@ -9,7 +9,7 @@ import SectionWrapper from '@/components/layout/section-wrapper/section-wrapper'
 import InputField from '@/components/ui/input-field/input-field';
 import Button from '@/components/ui/button/button';
 import { useUserContext } from '@/context/user-context/user-context';
-import { useProgressContext } from '@/context/progress-context/progress-context';
+import Alert from '@/components/ui/alert/alert';
 import {
   AlertWrapper,
   ButtonsWrapper,
@@ -18,10 +18,8 @@ import {
   StyledForm,
   StyledTitle,
 } from './styled';
-import Alert from '@/components/ui/alert/alert';
 
 function Registration() {
-  const { loadUserProgress } = useProgressContext();
   const { user, setUser } = useUserContext();
   const [isSentCode, setSentCode] = useState(false);
   const [isAlert, setAlert] = useState(false);
@@ -156,14 +154,7 @@ function Registration() {
 
     const data: User = await response.json();
     setUser(data);
-    loadUserProgress();
-  }, [
-    formFields.email,
-    formFields.code,
-    setUser,
-    loadUserProgress,
-    isValidForm,
-  ]);
+  }, [formFields.email, formFields.code, setUser, isValidForm]);
 
   return user === null ? (
     <SectionWrapper>

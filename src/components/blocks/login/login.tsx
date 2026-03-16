@@ -2,7 +2,6 @@ import React, { useCallback, useMemo, useState } from 'react';
 import InputField from '@/components/ui/input-field/input-field';
 import Button from '@/components/ui/button/button';
 import { useUserContext } from '@/context/user-context/user-context';
-import { useProgressContext } from '@/context/progress-context/progress-context';
 import { DefaultLink } from '@/components/styled';
 import { AppRoute } from '@/consts';
 import {
@@ -17,7 +16,6 @@ function Login() {
   const [touched, setTouched] = useState({ email: false, password: false });
   const [emailInput, setEmailInput] = useState('');
   const [passwordInput, setPasswordInput] = useState('');
-  const { loadUserProgress } = useProgressContext();
   const { setUser } = useUserContext();
 
   const handleBlur = (field: 'email' | 'password') => {
@@ -65,9 +63,7 @@ function Login() {
 
     const user: User = await response.json();
     setUser(user);
-
-    loadUserProgress();
-  }, [emailInput, passwordInput, validateForm, setUser, loadUserProgress]);
+  }, [emailInput, passwordInput, validateForm, setUser]);
 
   return (
     <Form

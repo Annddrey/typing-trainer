@@ -1,10 +1,15 @@
 import { configureStore } from '@reduxjs/toolkit';
 import programReducer from '@/features/programs/program-slice';
+import { progressApi } from '@/features/progress/progress-api';
 
 export const store = configureStore({
   reducer: {
     programs: programReducer,
+    [progressApi.reducerPath]: progressApi.reducer,
   },
+
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware().concat(progressApi.middleware),
 });
 
 export type RootState = ReturnType<typeof store.getState>;

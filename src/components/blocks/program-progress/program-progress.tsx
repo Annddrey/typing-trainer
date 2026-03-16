@@ -1,22 +1,18 @@
-import React from 'react';
-import LoadingLine from '@/components/ui/loading-line/loading-line';
 import Card from '@/components/ui/card/card';
-import { useProgressContext } from '@/context/progress-context/progress-context';
 import { useAppSelector } from '@/components/app/hooks';
 import { selectAllPrograms } from '@/features/programs/program-selectors';
+import ProgressItem from './progress-item';
+import { selectAllProgressData } from '@/features/progress/progress-selectors';
 import {
   CardTitle,
   LayoutList,
   LayoutListItem,
-  LayoutName,
-  PercentText,
   ProgramProgressCardInner,
-  ProgressBarWrapper,
 } from './styled';
 
 function ProgramProgress() {
-  const { progress, totalProgramProgress } = useProgressContext();
-  const programs = useAppSelector(selectAllPrograms);
+  const allPrograms = useAppSelector(selectAllPrograms);
+  const allProgress = useAppSelector(selectAllProgressData);
 
   return (
     <Card>
@@ -26,25 +22,14 @@ function ProgramProgress() {
         </CardTitle>
 
         <LayoutList>
-          {progress.map((programProgress) => {
-            const progrss = totalProgramProgress(programProgress.programId);
-            return (
-              <LayoutListItem key={programProgress.programId}>
-                <LayoutName to={'#'}>
-                  {
-                    programs.find(
-                      (program) => program.id === programProgress.programId
-                    )?.name
-                  }
-                </LayoutName>
-
-                <ProgressBarWrapper>
-                  <LoadingLine progressPercent={progrss} />
-                  <PercentText>{progrss + '%'}</PercentText>
-                </ProgressBarWrapper>
-              </LayoutListItem>
-            );
-          })}
+          {allProgress.map((programProgress) => (
+            <LayoutListItem key={programProgress.programId}>
+              <ProgressItem
+                programId={programProgress.programId}
+                programs={allPrograms}
+              />
+            </LayoutListItem>
+          ))}
         </LayoutList>
       </ProgramProgressCardInner>
     </Card>

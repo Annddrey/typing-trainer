@@ -9,7 +9,6 @@ import SVGButton from '@/components/ui/svg-button/svg-button';
 import Keyboard from '@/components/ui/keyboard/keyboard';
 import Popup from '@/components/ui/popup/popup';
 import KeyboardSettins from '@/components/blocks/keyboard-settings/keyboard-settings';
-import { useProgressContext } from '@/context/progress-context/progress-context';
 import { useNavigate } from 'react-router-dom';
 import { AppRoute } from '@/consts';
 import { RotatingWrapper, VisuallyHiddenText } from '@/components/styled';
@@ -30,15 +29,25 @@ import { useAppDispatch, useAppSelector } from '@/components/app/hooks';
 import { nextExercise } from '@/features/programs/program-slice';
 import {
   selectCurrentExercise,
+  selectCurrentProgram,
   selectIsLoading,
 } from '@/features/programs/program-selectors';
+import {
+  useGetUserProgressQuery,
+  useSaveExerciseProgressMutation,
+} from '@/features/progress/progress-api';
+import { calculateResults } from '@/utils/helpers';
 
 function Exercise() {
   const dispatch = useAppDispatch();
   const currentExercise = useAppSelector(selectCurrentExercise);
+  const currentProgram = useAppSelector(selectCurrentProgram);
   const isLoading = useAppSelector(selectIsLoading);
 
-  const { updateExerciseProgress } = useProgressContext();
+  const { data: allProgress } = useGetUserProgressQuery();
+
+  const [saveProgress] = useSaveExerciseProgressMutation();
+
   const navigate = useNavigate();
   const errorAnimControls = useRef<ExerciseTextRef>(null);
   const resultsPopupRef = useRef<HTMLDialogElement>(null);
@@ -75,18 +84,44 @@ function Exercise() {
     errorAnimControls.current?.triggerErrorAnimation();
   }, []);
 
-  const exerciseId = currentExercise?.id;
-
   const onComplete = useCallback(
     (errorCount: number, cpm: number) => {
-      if (!exerciseId) return;
+      if (!currentExercise || !currentProgram || !allProgress) return;
+
+      const programProgress = allProgress.find(
+        (p) => p.programId === currentProgram.id
+      );
+
+      const prevResult = programProgress?.exercises[currentExercise.id] || {
+        minMistakes: false,
+        noMistakes: false,
+        targetSpeed: false,
+      };
+
+      const newResult = calculateResults(
+        prevResult,
+        errorCount,
+        cpm,
+        currentExercise.goals
+      );
+
+      saveProgress({
+        programId: currentProgram.id,
+        exerciseId: currentExercise.id,
+        ...newResult,
+      });
+
       setResultPopupState(true);
       setIsInputEnabled(false);
-
-      const progress = updateExerciseProgress(exerciseId, errorCount, cpm);
-      if (progress) setAchievements(progress);
+      setAchievements(newResult);
     },
-    [exerciseId, setResultPopupState, updateExerciseProgress]
+    [
+      currentExercise,
+      currentProgram,
+      allProgress,
+      saveProgress,
+      setResultPopupState,
+    ]
   );
 
   const { completedText, remainingText, errorCount, isPressedKey, cpm, reset } =
