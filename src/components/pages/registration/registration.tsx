@@ -8,8 +8,9 @@ import React, {
 import SectionWrapper from '@/components/layout/section-wrapper/section-wrapper';
 import InputField from '@/components/ui/input-field/input-field';
 import Button from '@/components/ui/button/button';
-import { useUserContext } from '@/context/user-context/user-context';
 import Alert from '@/components/ui/alert/alert';
+import { useAppSelector } from '@/components/app/hooks';
+import { selectUser } from '@/features/user/user-selectors';
 import {
   AlertWrapper,
   ButtonsWrapper,
@@ -20,7 +21,7 @@ import {
 } from './styled';
 
 function Registration() {
-  const { user, setUser } = useUserContext();
+  const user = useAppSelector(selectUser);
   const [isSentCode, setSentCode] = useState(false);
   const [isAlert, setAlert] = useState(false);
   const [isSending, setSending] = useState(false);
@@ -153,8 +154,8 @@ function Registration() {
     }
 
     const data: User = await response.json();
-    setUser(data);
-  }, [formFields.email, formFields.code, setUser, isValidForm]);
+    // setUser(data);
+  }, [formFields.email, formFields.code, isValidForm]);
 
   return user === null ? (
     <SectionWrapper>

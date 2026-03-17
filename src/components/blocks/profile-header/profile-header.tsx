@@ -11,10 +11,11 @@ import {
   UserNameWrapper,
 } from './styled';
 import Avatar from '@/components/ui/avatar/avatar';
-import { useUserContext } from '@/context/user-context/user-context';
+import { useAppSelector } from '@/components/app/hooks';
+import { selectUser } from '@/features/user/user-selectors';
 
 function ProfileHeader() {
-  const { user } = useUserContext();
+  const user = useAppSelector(selectUser);
   return (
     user && (
       <Card as="header">

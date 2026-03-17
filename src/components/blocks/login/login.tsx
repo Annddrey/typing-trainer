@@ -1,9 +1,9 @@
 import React, { useCallback, useMemo, useState } from 'react';
 import InputField from '@/components/ui/input-field/input-field';
 import Button from '@/components/ui/button/button';
-import { useUserContext } from '@/context/user-context/user-context';
 import { DefaultLink } from '@/components/styled';
 import { AppRoute } from '@/consts';
+import { useAppDispatch } from '@/components/app/hooks';
 import {
   ButtonsWrapper,
   FieldWrapper,
@@ -11,12 +11,13 @@ import {
   SignupButton,
   LoginTitle,
 } from './styled';
+import { loginUser, logoutUser } from '@/features/user/user-slice';
 
 function Login() {
+  const dispatch = useAppDispatch();
   const [touched, setTouched] = useState({ email: false, password: false });
   const [emailInput, setEmailInput] = useState('');
   const [passwordInput, setPasswordInput] = useState('');
-  const { setUser } = useUserContext();
 
   const handleBlur = (field: 'email' | 'password') => {
     setTouched((prev) => ({ ...prev, [field]: true }));
@@ -42,28 +43,16 @@ function Login() {
     return newErrors;
   }, [emailInput, passwordInput]);
 
-  const signUpHandler = useCallback(async () => {
-    const isErrors = !validateForm.emailError && !validateForm.passwordError;
-    if (!isErrors) return;
+  const signUpHandler = useCallback(() => {
+    if (validateForm.emailError || validateForm.passwordError) return;
 
     const dataRequest = {
       email: emailInput,
       password: passwordInput,
     };
 
-    const response = await fetch('/api/users/login', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(dataRequest),
-    });
-
-    if (!response.ok) {
-      throw new Error(`HTTP error! status:  ${response.status}`);
-    }
-
-    const user: User = await response.json();
-    setUser(user);
-  }, [emailInput, passwordInput, validateForm, setUser]);
+    dispatch(loginUser(dataRequest));
+  }, [emailInput, passwordInput, validateForm, dispatch]);
 
   return (
     <Form
@@ -111,6 +100,14 @@ function Login() {
           Вход
         </Button>
       </ButtonsWrapper>
+      <Button
+        type="button"
+        as="button"
+        buttonStyle="primary"
+        onClick={() => dispatch(logoutUser())}
+      >
+        Выход
+      </Button>
     </Form>
   );
 }

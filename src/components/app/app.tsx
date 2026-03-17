@@ -11,11 +11,14 @@ import Registration from '../pages/registration/registration';
 import Profile from '../pages/profile/profile';
 import Testing from '../pages/testing/testing';
 import { fetchPrograms } from '@/features/programs/program-slice';
-import { useAppDispatch } from './hooks';
+import { useAppDispatch, useAppSelector } from './hooks';
 import { useGetUserProgressQuery } from '@/features/progress/progress-api';
 
 function App() {
   const dispatch = useAppDispatch();
+  // const user = useAppSelector((state) => state.user.user);
+  // useGetUserProgressQuery(undefined, { skip: !user });
+
   useGetUserProgressQuery();
 
   useEffect(() => {
