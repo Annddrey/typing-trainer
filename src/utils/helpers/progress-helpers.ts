@@ -1,10 +1,9 @@
 export const calculateResults = (
   prev: ExerciseProgress,
-  mistakes: number,
-  speed: number,
+  results: ExerciseResault,
   goals: ExerciseGoals
 ): ExerciseProgress => ({
-  minMistakes: prev.minMistakes || mistakes <= goals.minMistakes,
-  noMistakes: prev.noMistakes || mistakes === 0,
-  targetSpeed: prev.targetSpeed || speed >= goals.targetSpeed,
+  minMistakes: prev.minMistakes || results.mistakes <= goals.minMistakes,
+  noMistakes: prev.noMistakes || results.mistakes === 0,
+  targetSpeed: prev.targetSpeed || results.speed >= goals.targetSpeed,
 });

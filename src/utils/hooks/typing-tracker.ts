@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { setTimedState } from '@/utils/helpers';
 
 type ErrorHandler = () => void;
-type CompleteHandler = (_mistakes: number, _cpm: number) => void;
+type CompleteHandler = (_result: ExerciseResault) => void;
 
 function useTypingTracker(
   text: string,
@@ -111,7 +111,7 @@ function useTypingTracker(
           const seconds = (end - current.start) / 1000;
           const newCpm = Math.round((newCompleted.length / seconds) * 60);
           setCpm(newCpm);
-          onComplete(current.errorCount, newCpm);
+          onComplete({ mistakes: current.errorCount, speed: newCpm });
         }
       } else if (current.remainingText !== '' && current.completedText !== '') {
         setNumberErrors(current.errorCount + 1);

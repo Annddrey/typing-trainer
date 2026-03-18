@@ -9,11 +9,20 @@ const INIT_PROGRESS = {
   targetSpeed: false,
 };
 
-const selectProgressResult = progressApi.endpoints.getUserProgress.select();
+const EMPTY_ARRAY: ProgramProgress[] = [];
+
+const selectLocalProgress = (state: RootState) => state.progress.localItems;
+
+const selectServerProgress = (state: RootState) =>
+  progressApi.endpoints.getUserProgress.select()(state).data ?? EMPTY_ARRAY;
 
 export const selectAllProgressData = createSelector(
-  [selectProgressResult],
-  (result) => result.data ?? []
+  [
+    selectServerProgress,
+    selectLocalProgress,
+    (state: RootState) => state.user.user,
+  ],
+  (serverData, localDate, user) => (user ? serverData : localDate)
 );
 
 export const selectProgramProgressById = createSelector(

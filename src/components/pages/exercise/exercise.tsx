@@ -12,11 +12,20 @@ import KeyboardSettins from '@/components/blocks/keyboard-settings/keyboard-sett
 import { useNavigate } from 'react-router-dom';
 import { AppRoute } from '@/consts';
 import { RotatingWrapper, VisuallyHiddenText } from '@/components/styled';
+import { nextExercise } from '@/features/programs/program-slice';
+import { useAppDispatch, useAppSelector } from '@/components/app/hooks';
+import { calculateResults } from '@/utils/helpers';
 import {
   useOnscreenKeyboardSettings,
   usePopupController,
   useTypingTracker,
 } from '@/utils/hooks';
+import {
+  selectCurrentExercise,
+  selectCurrentProgram,
+  selectIsLoading,
+} from '@/features/programs/program-selectors';
+import { useSaveExerciseProgressMutation } from '@/features/progress/progress-api';
 import {
   ControlOptionsList,
   ControlOptionsListItem,
@@ -25,26 +34,17 @@ import {
   LoadingLineWrapper,
   SectionInner,
 } from './styled';
-import { useAppDispatch, useAppSelector } from '@/components/app/hooks';
-import { nextExercise } from '@/features/programs/program-slice';
-import {
-  selectCurrentExercise,
-  selectCurrentProgram,
-  selectIsLoading,
-} from '@/features/programs/program-selectors';
-import {
-  useGetUserProgressQuery,
-  useSaveExerciseProgressMutation,
-} from '@/features/progress/progress-api';
-import { calculateResults } from '@/utils/helpers';
+import { updateExerciseProgress } from '@/features/progress/progress-slice';
+import { selectAllProgressData } from '@/features/progress/progress-selectors';
 
 function Exercise() {
   const dispatch = useAppDispatch();
   const currentExercise = useAppSelector(selectCurrentExercise);
   const currentProgram = useAppSelector(selectCurrentProgram);
   const isLoading = useAppSelector(selectIsLoading);
+  const user = useAppSelector((state) => state.user.user);
 
-  const { data: allProgress } = useGetUserProgressQuery();
+  const allProgress = useAppSelector(selectAllProgressData);
 
   const [saveProgress] = useSaveExerciseProgressMutation();
 
@@ -80,49 +80,49 @@ function Exercise() {
     settingsPopupRef.current
   );
 
-  const errorHandler = useCallback(() => {
+  const errorHandler = () => {
     errorAnimControls.current?.triggerErrorAnimation();
-  }, []);
+  };
 
-  const onComplete = useCallback(
-    (errorCount: number, cpm: number) => {
-      if (!currentExercise || !currentProgram || !allProgress) return;
+  const onComplete = (result: ExerciseResault) => {
+    if (!currentExercise || !currentProgram || !allProgress) return;
 
-      const programProgress = allProgress.find(
-        (p) => p.programId === currentProgram.id
-      );
+    const programProgress = allProgress.find(
+      (p) => p.programId === currentProgram.id
+    );
 
-      const prevResult = programProgress?.exercises[currentExercise.id] || {
-        minMistakes: false,
-        noMistakes: false,
-        targetSpeed: false,
-      };
+    const prevResult = programProgress?.exercises[currentExercise.id] || {
+      minMistakes: false,
+      noMistakes: false,
+      targetSpeed: false,
+    };
 
-      const newResult = calculateResults(
-        prevResult,
-        errorCount,
-        cpm,
-        currentExercise.goals
-      );
+    const newResult = calculateResults(
+      prevResult,
+      result,
+      currentExercise.goals
+    );
 
+    if (user) {
       saveProgress({
         programId: currentProgram.id,
         exerciseId: currentExercise.id,
         ...newResult,
       });
+    } else {
+      dispatch(
+        updateExerciseProgress({
+          programId: currentProgram.id,
+          exerciseId: currentExercise.id,
+          results: newResult,
+        })
+      );
+    }
 
-      setResultPopupState(true);
-      setIsInputEnabled(false);
-      setAchievements(newResult);
-    },
-    [
-      currentExercise,
-      currentProgram,
-      allProgress,
-      saveProgress,
-      setResultPopupState,
-    ]
-  );
+    setResultPopupState(true);
+    setIsInputEnabled(false);
+    setAchievements(newResult);
+  };
 
   const { completedText, remainingText, errorCount, isPressedKey, cpm, reset } =
     useTypingTracker(
