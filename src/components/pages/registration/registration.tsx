@@ -1,16 +1,14 @@
-import React, {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import SectionWrapper from '@/components/layout/section-wrapper/section-wrapper';
 import InputField from '@/components/ui/input-field/input-field';
 import Button from '@/components/ui/button/button';
 import Alert from '@/components/ui/alert/alert';
-import { useAppSelector } from '@/components/app/hooks';
-import { selectUser } from '@/features/user/user-selectors';
+import { useAppDispatch, useAppSelector } from '@/components/app/hooks';
+import {
+  confirmRegistration,
+  requestVerification,
+} from '@/features/user/user-slice';
+import { validationForm } from './utils';
 import {
   AlertWrapper,
   ButtonsWrapper,
@@ -21,10 +19,10 @@ import {
 } from './styled';
 
 function Registration() {
-  const user = useAppSelector(selectUser);
-  const [isSentCode, setSentCode] = useState(false);
+  const dispatch = useAppDispatch();
+  const { user, isVerificationSent } = useAppSelector((state) => state.user);
+  const [isSending, setIsSending] = useState(false);
   const [isAlert, setAlert] = useState(false);
-  const [isSending, setSending] = useState(false);
   const alertTimerRef = useRef<number>(null);
   const [touched, setTouched] = useState({
     username: false,
@@ -35,8 +33,8 @@ function Registration() {
   const [formFields, setFormFields] = useState({
     username: '',
     email: '',
-    passwordOne: '',
-    passwordTwo: '',
+    password: '',
+    repeatPassword: '',
     code: '',
   });
 
@@ -46,7 +44,7 @@ function Registration() {
     };
   }, []);
 
-  const handleSetAlert = useCallback(() => {
+  const handleSetAlert = () => {
     setAlert(true);
 
     if (alertTimerRef.current) clearTimeout(alertTimerRef.current);
@@ -54,39 +52,9 @@ function Registration() {
     alertTimerRef.current = window.setTimeout(() => {
       setAlert(false);
     }, 10000);
-  }, [setAlert]);
+  };
 
-  const validateForm = useMemo(() => {
-    const newErrors = {
-      username: '',
-      email: '',
-      password: '',
-      repeatPassword: '',
-    };
-
-    if (formFields.username.length === 0)
-      newErrors.username = 'Логин обязателен';
-    else if (formFields.username.length < 3)
-      newErrors.username = 'Логин минимум 3 символа';
-
-    if (!formFields.email) newErrors.email = 'Email обязателен';
-    else if (!/\S+@\S+\.\S+/.test(formFields.email))
-      newErrors.email = 'Некорректный email';
-
-    if (!formFields.passwordOne) newErrors.password = 'Пароль обязателен';
-    else if (formFields.passwordOne.length < 6)
-      newErrors.password = 'Пароль минимум 6 символов';
-
-    if (formFields.passwordOne !== formFields.passwordTwo)
-      newErrors.repeatPassword = 'Пароли должны совпадать';
-
-    return newErrors;
-  }, [
-    formFields.username,
-    formFields.email,
-    formFields.passwordOne,
-    formFields.passwordTwo,
-  ]);
+  const validateForm = useMemo(() => validationForm(formFields), [formFields]);
 
   const isValidForm = useMemo(() => {
     return Object.values(validateForm).every((value) => value === '');
@@ -98,64 +66,32 @@ function Registration() {
     setTouched((prev) => ({ ...prev, [field]: true }));
   };
 
-  const handleSendCode = useCallback(async () => {
-    const requestBody = {
-      username: formFields.username,
-      email: formFields.email,
-      password: formFields.passwordOne,
-    };
+  const handleSendCode = async () => {
+    try {
+      const resultAction = await dispatch(
+        requestVerification({
+          username: formFields.username,
+          email: formFields.email,
+          passwordOne: formFields.password,
+        })
+      );
 
-    setSending(true);
-
-    const response = await fetch(
-      'http://localhost:8080/api/users/register/verification',
-      {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(requestBody),
+      if (requestVerification.fulfilled.match(resultAction)) {
+        handleSetAlert();
       }
+    } finally {
+      setIsSending(false);
+    }
+  };
+
+  const handleConfirm = () => {
+    dispatch(
+      confirmRegistration({
+        email: formFields.email,
+        code: formFields.code,
+      })
     );
-
-    if (!response.ok) {
-      console.warn('verification status: ' + response.status);
-      setSending(false);
-      return;
-    } else {
-      setSentCode(true);
-      setSending(false);
-      handleSetAlert();
-    }
-  }, [
-    formFields.username,
-    formFields.email,
-    formFields.passwordOne,
-    handleSetAlert,
-  ]);
-
-  const handleRegister = useCallback(async () => {
-    if (!isValidForm) return;
-
-    const requestBody = {
-      email: formFields.email,
-      code: formFields.code,
-    };
-
-    const response = await fetch('/api/users/register/confirm', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(requestBody),
-    });
-
-    if (!response.ok) {
-      console.warn('verification status: ' + response.status);
-      return;
-    }
-
-    const data: User = await response.json();
-    // setUser(data);
-  }, [formFields.email, formFields.code, isValidForm]);
+  };
 
   return user === null ? (
     <SectionWrapper>
@@ -170,7 +106,7 @@ function Registration() {
         <StyledForm
           onSubmit={(evt) => {
             evt.preventDefault();
-            handleRegister();
+            handleConfirm();
           }}
         >
           <InputField
@@ -186,7 +122,7 @@ function Registration() {
             onBlur={() => handleBlur('username')}
             autocomplete="username"
             errorText={touched.username ? validateForm.username : undefined}
-            disabled={isSentCode}
+            disabled={isVerificationSent}
           />
 
           <InputField
@@ -203,12 +139,12 @@ function Registration() {
             onBlur={() => handleBlur('email')}
             autocomplete="email"
             errorText={touched.email ? validateForm.email : undefined}
-            disabled={isSentCode}
+            disabled={isVerificationSent}
           />
 
           <InputField
             name="password"
-            value={formFields.passwordOne}
+            value={formFields.password}
             labelText="Пароль"
             type="password"
             required
@@ -216,18 +152,18 @@ function Registration() {
             onChange={(evt) =>
               setFormFields({
                 ...formFields,
-                passwordOne: evt.target.value,
+                password: evt.target.value,
               })
             }
             onBlur={() => handleBlur('password')}
             autocomplete="new-password"
             errorText={touched.password ? validateForm.password : undefined}
-            disabled={isSentCode}
+            disabled={isVerificationSent}
           />
 
           <InputField
             name="repeatPassword"
-            value={formFields.passwordTwo}
+            value={formFields.repeatPassword}
             labelText="Пароль"
             type="password"
             required
@@ -235,7 +171,7 @@ function Registration() {
             onChange={(evt) =>
               setFormFields({
                 ...formFields,
-                passwordTwo: evt.target.value,
+                repeatPassword: evt.target.value,
               })
             }
             onBlur={() => handleBlur('repeatPassword')}
@@ -243,7 +179,7 @@ function Registration() {
             errorText={
               touched.repeatPassword ? validateForm.repeatPassword : undefined
             }
-            disabled={isSentCode}
+            disabled={isVerificationSent}
           />
 
           <InputField
@@ -259,7 +195,7 @@ function Registration() {
               setFormFields({ ...formFields, code: evt.target.value })
             }
             pattern={'\\d{6}'}
-            disabled={!isSentCode}
+            disabled={!isVerificationSent}
           />
 
           <ButtonsWrapper>
@@ -270,12 +206,16 @@ function Registration() {
               }}
               type="button"
               buttonStyle="secondary"
-              disabled={!isValidForm || isSentCode || isSending}
+              disabled={!isValidForm || isVerificationSent || isSending}
             >
               {!isSending ? 'Отправить код' : 'Отправка...'}
             </Button>
 
-            <Button type="submit" buttonStyle="primary" disabled={!isSentCode}>
+            <Button
+              type="submit"
+              buttonStyle="primary"
+              disabled={!isVerificationSent}
+            >
               Зарегистрироваться
             </Button>
           </ButtonsWrapper>
