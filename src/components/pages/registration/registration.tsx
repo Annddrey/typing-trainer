@@ -7,6 +7,7 @@ import { useAppDispatch, useAppSelector } from '@/components/app/hooks';
 import {
   confirmRegistration,
   requestVerification,
+  resetError,
 } from '@/features/user/user-slice';
 import { validationForm } from './utils';
 import {
@@ -17,10 +18,14 @@ import {
   StyledForm,
   StyledTitle,
 } from './styled';
+import { useNavigate } from 'react-router-dom';
+import { AppRoute } from '@/consts';
 
 function Registration() {
   const dispatch = useAppDispatch();
-  const { user, isVerificationSent } = useAppSelector((state) => state.user);
+  const { user, isVerificationSent, error } = useAppSelector(
+    (state) => state.user
+  );
   const [isSending, setIsSending] = useState(false);
   const [isAlert, setAlert] = useState(false);
   const alertTimerRef = useRef<number>(null);
@@ -37,6 +42,14 @@ function Registration() {
     repeatPassword: '',
     code: '',
   });
+
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (user) {
+      navigate(AppRoute.PROGRAM);
+    }
+  }, [user, navigate]);
 
   useEffect(() => {
     return () => {
@@ -67,6 +80,7 @@ function Registration() {
   };
 
   const handleSendCode = async () => {
+    setIsSending(true);
     try {
       const resultAction = await dispatch(
         requestVerification({
@@ -191,11 +205,12 @@ function Registration() {
             autocomplete="one-time-code"
             required
             height={36}
-            onChange={(evt) =>
-              setFormFields({ ...formFields, code: evt.target.value })
-            }
+            onChange={(evt) => {
+              setFormFields({ ...formFields, code: evt.target.value });
+              if (error) dispatch(resetError());
+            }}
             pattern={'\\d{6}'}
-            disabled={!isVerificationSent}
+            disabled={!isVerificationSent || isSending}
           />
 
           <ButtonsWrapper>

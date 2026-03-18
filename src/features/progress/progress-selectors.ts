@@ -43,27 +43,20 @@ export const selectProgramProgress = createSelector(
   (programProgress, program) => {
     if (!programProgress || !program) return 0;
 
-    const allAchievementInProgress = Object.values(
-      programProgress.exercises
-    ).flatMap((e) => Object.values(e));
+    const totalExercises = program.sections.reduce(
+      (sum, s) =>
+        sum +
+        s.subsections.reduce((ssSum, ss) => ssSum + ss.exercises.length, 0),
+      0
+    );
 
-    let totalExercises = 0;
+    const numberAchievements = Object.values(programProgress.exercises)
+      .flatMap((ex) => Object.values(ex))
+      .filter(Boolean).length;
 
-    for (const section of program.sections) {
-      for (const subsection of section.subsections) {
-        totalExercises += subsection.exercises.length;
-      }
-    }
-
-    const numberAchievements = allAchievementInProgress.reduce((total, a) => {
-      if (a) total++;
-      return total;
-    }, 0);
-
-    if (numberAchievements === 0 || totalExercises === 0) return 0;
+    if (totalExercises === 0) return 0;
 
     const result = (numberAchievements * 100) / (totalExercises * 3);
-
     return Math.round(result);
   }
 );

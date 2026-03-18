@@ -12,15 +12,15 @@ import Testing from '../pages/testing/testing';
 import { fetchPrograms } from '@/features/programs/program-slice';
 import { useAppDispatch, useAppSelector } from './hooks';
 import { useGetUserProgressQuery } from '@/features/progress/progress-api';
+import { checkAuth } from '@/features/user/user-slice';
 
 function App() {
   const dispatch = useAppDispatch();
-  // const user = useAppSelector((state) => state.user.user);
-  // useGetUserProgressQuery(undefined, { skip: !user });
-
-  useGetUserProgressQuery();
+  const user = useAppSelector((state) => state.user.user);
+  useGetUserProgressQuery(undefined, { skip: !user });
 
   useEffect(() => {
+    dispatch(checkAuth());
     dispatch(fetchPrograms());
   }, [dispatch]);
 

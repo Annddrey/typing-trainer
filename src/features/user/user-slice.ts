@@ -1,5 +1,9 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { progressApi } from '../progress/progress-api';
+import {
+  clearLocalProgress,
+  GUEST_STORAGE_KEY,
+} from '../progress/progress-slice';
 
 interface UserState {
   user: User | null;
@@ -14,6 +18,24 @@ const initialState: UserState = {
   isVerificationSent: false,
   error: null,
 };
+
+export const checkAuth = createAsyncThunk(
+  'user/checkAuth',
+  async (_, { rejectWithValue }) => {
+    try {
+      const response = await fetch('/api/users/me');
+
+      if (!response.ok) return null;
+
+      const user = await response.json();
+      return user as User;
+    } catch (error) {
+      return rejectWithValue(
+        error instanceof Error ? error.message : 'Auth check failed'
+      );
+    }
+  }
+);
 
 export const requestVerification = createAsyncThunk(
   'user/requestVerification',
@@ -47,7 +69,10 @@ export const requestVerification = createAsyncThunk(
 
 export const confirmRegistration = createAsyncThunk(
   'user/confirmRegistration',
-  async (data: { email: string; code: string }, { rejectWithValue }) => {
+  async (
+    data: { email: string; code: string },
+    { rejectWithValue, dispatch }
+  ) => {
     try {
       const response = await fetch('/api/users/register/confirm', {
         method: 'POST',
@@ -55,6 +80,8 @@ export const confirmRegistration = createAsyncThunk(
         body: JSON.stringify(data),
       });
       if (!response.ok) throw new Error('Invalid code or server error');
+      dispatch(clearLocalProgress());
+      localStorage.removeItem(GUEST_STORAGE_KEY);
       return (await response.json()) as User;
     } catch (error) {
       if (error instanceof Error) {
@@ -67,19 +94,31 @@ export const confirmRegistration = createAsyncThunk(
 
 export const loginUser = createAsyncThunk(
   'user/login',
-  async (credentials: { email: string; password: string }, { dispatch }) => {
-    const response = await fetch('/api/users/login', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(credentials),
-    });
+  async (
+    credentials: { email: string; password: string },
+    { rejectWithValue, dispatch }
+  ) => {
+    try {
+      const response = await fetch('/api/users/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(credentials),
+      });
 
-    if (!response.ok) throw new Error('Login error');
+      if (!response.ok) throw new Error('Login error');
+      dispatch(clearLocalProgress());
+      localStorage.removeItem(GUEST_STORAGE_KEY);
 
-    dispatch(progressApi.util.resetApiState());
-    dispatch(progressApi.util.invalidateTags(['Progress']));
+      dispatch(progressApi.util.resetApiState());
+      dispatch(progressApi.util.invalidateTags(['Progress']));
 
-    return (await response.json()) as User;
+      return (await response.json()) as User;
+    } catch (error) {
+      if (error instanceof Error) {
+        return rejectWithValue(error.message);
+      }
+      return rejectWithValue('An unknown error occurred');
+    }
   }
 );
 
@@ -87,6 +126,7 @@ export const logoutUser = createAsyncThunk(
   'user/logout',
   async (_, { dispatch }) => {
     await fetch('/api/users/logout', { method: 'POST' });
+    dispatch(userSlice.actions.setUser(null));
     dispatch(progressApi.util.resetApiState());
     return null;
   }
@@ -99,10 +139,16 @@ const userSlice = createSlice({
     setUser: (state, action: PayloadAction<User | null>) => {
       state.user = action.payload;
     },
+    resetError: (state) => {
+      state.error = null;
+    },
   },
 
   extraReducers: (builder) => {
     builder
+      .addCase(checkAuth.fulfilled, (state, action) => {
+        state.user = action.payload;
+      })
       .addCase(requestVerification.fulfilled, (state) => {
         state.isVerificationSent = true;
       })
@@ -117,13 +163,18 @@ const userSlice = createSlice({
         state.user = null;
         state.isVerificationSent = false;
         state.error = null;
-        state.isLoading = false;
       })
       .addMatcher(
         (action) => action.type.endsWith('/pending'),
         (state) => {
           state.isLoading = true;
           state.error = null;
+        }
+      )
+      .addMatcher(
+        (action) => action.type.endsWith('/fulfilled'),
+        (state) => {
+          state.isLoading = false;
         }
       )
       .addMatcher(
@@ -136,5 +187,5 @@ const userSlice = createSlice({
   },
 });
 
-export const { setUser } = userSlice.actions;
+export const { resetError } = userSlice.actions;
 export default userSlice.reducer;
