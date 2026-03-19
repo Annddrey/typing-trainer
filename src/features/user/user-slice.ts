@@ -70,7 +70,11 @@ export const requestVerification = createAsyncThunk(
 export const confirmRegistration = createAsyncThunk(
   'user/confirmRegistration',
   async (
-    data: { email: string; code: string },
+    data: {
+      email: string;
+      code: string;
+      localProgress: { progress: ProgramProgress[] };
+    },
     { rejectWithValue, dispatch }
   ) => {
     try {

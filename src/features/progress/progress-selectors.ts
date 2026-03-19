@@ -11,7 +11,8 @@ const INIT_PROGRESS = {
 
 const EMPTY_ARRAY: ProgramProgress[] = [];
 
-const selectLocalProgress = (state: RootState) => state.progress.localItems;
+export const selectLocalProgress = (state: RootState) =>
+  state.progress.localItems;
 
 const selectServerProgress = (state: RootState) =>
   progressApi.endpoints.getUserProgress.select()(state).data ?? EMPTY_ARRAY;

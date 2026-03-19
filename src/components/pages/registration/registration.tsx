@@ -10,6 +10,9 @@ import {
   resetError,
 } from '@/features/user/user-slice';
 import { validationForm } from './utils';
+import { useNavigate } from 'react-router-dom';
+import { AppRoute } from '@/consts';
+import { selectLocalProgress } from '@/features/progress/progress-selectors';
 import {
   AlertWrapper,
   ButtonsWrapper,
@@ -18,11 +21,10 @@ import {
   StyledForm,
   StyledTitle,
 } from './styled';
-import { useNavigate } from 'react-router-dom';
-import { AppRoute } from '@/consts';
 
 function Registration() {
   const dispatch = useAppDispatch();
+  const progress = useAppSelector(selectLocalProgress);
   const { user, isVerificationSent, error } = useAppSelector(
     (state) => state.user
   );
@@ -103,6 +105,9 @@ function Registration() {
       confirmRegistration({
         email: formFields.email,
         code: formFields.code,
+        localProgress: {
+          progress: progress,
+        },
       })
     );
   };
