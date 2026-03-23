@@ -24,15 +24,14 @@ export const Text = styled(P)`
   margin: auto 0;
   text-align: center;
   font-size: 0.75rem;
-  line-height: 1.5rem;
   font-weight: 700;
   letter-spacing: 0.05rem;
   word-spacing: 0.1rem;
   color: ${({ theme }) => theme.colors.textPrimary};
+  white-space: pre-wrap;
 
   @media (min-width: ${Breakpoints.Tablet}) {
     font-size: 1rem;
-    line-height: 1.5;
     letter-spacing: 0.1rem;
     word-spacing: 0.12rem;
   }
@@ -50,38 +49,20 @@ export const CompletedText = styled.span`
 export const TargetSymbol = styled(motion.span)`
   position: relative;
   z-index: 0;
+  display: inline-block;
+  line-height: inherit;
+  white-space: pre;
+  vertical-align: top;
 `;
 
 export const ErrorHighlight = styled(motion.span)`
   display: none;
   position: absolute;
+  left: -0.25rem;
   top: 0;
-  left: -0.125rem;
   right: 0;
   bottom: 0;
-  margin-left: -10%;
   border-radius: 0.25rem;
   background-color: ${({ theme }) => theme.colors.error};
   z-index: -1;
-`;
-
-export const TextCursor = styled.span<{ $isBlink: boolean }>`
-  position: absolute;
-  left: -0.125rem;
-  top: 50%;
-  transform: translate(-60%, -60%);
-  width: 0.0625rem;
-  height: 1rem;
-  border-radius: 0.3125rem;
-  background-color: #000000;
-  ${({ $isBlink }) => $isBlink && 'animation: blink 1s step-end infinite;'}
-
-  @media (min-width: ${Breakpoints.Tablet}) {
-    height: 1.25rem;
-    width: 0.075rem;
-  }
-  @media (min-width: ${Breakpoints.Desktop}) {
-    height: 1.875rem;
-    width: 0.1rem;
-  }
 `;

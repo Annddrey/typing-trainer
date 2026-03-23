@@ -4,10 +4,10 @@ import Checkbox from '@/components/ui/checkbox/checkbox';
 import { VisuallyHiddenText } from '@/components/styled';
 
 interface KeyboardSettinsProps {
-  onSave: () => void;
-  onCancel: () => void;
   newKeyboardSettings: KeyboardSettings;
   onChangeSettings: (_newSettings: KeyboardSettings) => void;
+  onSave: () => void;
+  onCancel: () => void;
 }
 
 function KeyboardSettins({
@@ -55,15 +55,13 @@ function KeyboardSettins({
           }
         />
       </Fieldset>
+
       <ButtonsWrapper>
-        <Button
-          type="button"
-          buttonStyle="secondary"
-          onClick={() => onCancel()}
-        >
+        <Button type="button" buttonStyle="secondary" onClick={onCancel}>
           Отмена
         </Button>
-        <Button type="button" buttonStyle="primary" onClick={() => onSave()}>
+
+        <Button type="button" buttonStyle="primary" onClick={onSave}>
           Сохранить
         </Button>
       </ButtonsWrapper>

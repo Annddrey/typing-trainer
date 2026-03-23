@@ -10,6 +10,7 @@ import useTestingTracker from '@/utils/hooks/testing-tracker';
 import Popup from '@/components/ui/popup/popup';
 import { usePopupController } from '@/utils/hooks';
 import { wrapText } from '@/utils/helpers';
+import TestingResult from '@/components/blocks/testing-result/testing-result';
 import {
   ControlOptionsWrapper,
   GridCell,
@@ -29,31 +30,31 @@ function Testing() {
   const { layoutOptions, handleSelect, selectedIndex } =
     useProgramSelectOptions();
 
-  const [isResultPopup, setIsResultPopup] = usePopupController(
-    resultPopupRef.current
-  );
+  const handleClose = useCallback(() => handleResetRef.current?.(), []);
+  const [isResultPopup, setIsResultPopup] = usePopupController({
+    popup: resultPopupRef.current,
+    onDownEsc: handleClose,
+  });
+  const handleResetRef = useRef<() => void>(null);
 
-  const completionHandler = useCallback(() => {
+  const handleCompletion = useCallback(() => {
+    setIsInputEnabled(false);
     setIsResultPopup(true);
   }, [setIsResultPopup]);
-
-  const { targetSymbolCoordinates, isPressedKey, reset } = useTestingTracker(
-    text,
-    10000,
-    completionHandler
-  );
+  const { accuracy, cpm, targetSymbolCoordinates, isPressedKey, reset } =
+    useTestingTracker({
+      strings: text,
+      timeMs: 30000,
+      onComplete: handleCompletion,
+    });
 
   const handleReset = useCallback(() => {
     reset();
-    if (document.activeElement instanceof HTMLElement)
-      document.activeElement.blur();
-  }, [reset]);
-
-  const handleResultPopupClose = useCallback(() => {
     setIsResultPopup(false);
-    reset();
-  }, [setIsResultPopup, reset]);
+    setIsInputEnabled(true);
+  }, [reset, setIsResultPopup]);
 
+  handleResetRef.current = handleReset;
   return (
     <>
       <SectionWrapper>
@@ -120,13 +121,18 @@ function Testing() {
           </GridTable>
         </TableWrapper>
       </SectionWrapper>
+
       <Popup
         isActive={isResultPopup}
         ariaLabelledby="results-title"
         ref={resultPopupRef}
-        onClickClose={handleResultPopupClose}
+        onClickClose={handleReset}
       >
-        d
+        <TestingResult
+          accuracy={accuracy.toString()}
+          speed={`${cpm}с/м`}
+          onClickAgain={handleReset}
+        />
       </Popup>
     </>
   );

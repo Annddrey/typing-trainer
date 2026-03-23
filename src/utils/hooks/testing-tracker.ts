@@ -1,25 +1,33 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { setDelayedState, setTimedState } from '@/utils/helpers';
 
-type CompleteHandler = () => void;
+interface TestingTrackerProps {
+  strings: string[];
+  timeMs: number;
+  onTypo?: () => void;
+  onComplete?: () => void;
+}
 
-function useTestingTracker(
-  strings: string[],
-  time: number,
-  onComplete?: CompleteHandler
-) {
+function useTestingTracker({
+  strings,
+  timeMs,
+  onTypo,
+  onComplete,
+}: TestingTrackerProps) {
   const [targetSymbolCoordinates, setTargetSymbolCoordinates] = useState([
     0, 0,
   ]);
-  const [numErrors, setNumErrors] = useState(0);
+  const [accuracy, setAccuracy] = useState(0);
+  const [cpm, setCpm] = useState(0);
   const [isTimeOut, setIsTimeOut] = useState(false);
   const [isPressedKey, setIsPressedKey] = useState(false);
   const typingTimerRef = useRef<ReturnType<typeof setTimeout>>(null);
   const pressKeyTimerRef = useRef<ReturnType<typeof setTimeout>>(null);
+  const numberTyposRef = useRef(0);
 
   useEffect(() => {
     setTargetSymbolCoordinates([0, 0]);
-    setNumErrors(0);
+    setAccuracy(0);
     setIsTimeOut(false);
     setIsPressedKey(false);
 
@@ -31,7 +39,7 @@ function useTestingTracker(
 
   const statesRef = useRef({
     targetSymbolCoordinates,
-    numErrors,
+    accuracy,
     isTimeOut,
     isPressedKey,
   });
@@ -39,24 +47,43 @@ function useTestingTracker(
   useEffect(() => {
     statesRef.current = {
       targetSymbolCoordinates,
-      numErrors,
+      accuracy,
       isTimeOut,
       isPressedKey,
     };
   });
 
   useEffect(() => {
+    const currentStates = statesRef.current;
+    const [strIndex, symbolIndex] = currentStates.targetSymbolCoordinates;
+
+    let typedCount = 0;
+    for (const [i, str] of strings.entries()) {
+      if (i < strIndex) typedCount += str.length;
+      else if (i === strIndex) {
+        typedCount += symbolIndex;
+        break;
+      }
+    }
+
+    let accuracy = 0;
+    if (typedCount !== 0)
+      accuracy = (typedCount / (typedCount + numberTyposRef.current)) * 100;
+    setAccuracy(Math.round(accuracy));
+
+    const minutes = timeMs / 60000;
+    setCpm(typedCount / minutes);
+
     if (isTimeOut) {
       if (onComplete) onComplete();
     }
-  }, [isTimeOut, onComplete]);
+  }, [isTimeOut, onComplete, strings, timeMs]);
 
   const handleKeydown = useCallback(
     (evt: KeyboardEvent) => {
       const pressedKey = evt.key;
       const currentStates = statesRef.current;
-      const strIndex = currentStates.targetSymbolCoordinates[0];
-      const symbolIndex = currentStates.targetSymbolCoordinates[1];
+      const [strIndex, symbolIndex] = currentStates.targetSymbolCoordinates;
       const currentStr = strings[strIndex];
 
       if (pressedKey === ' ') evt.preventDefault();
@@ -64,15 +91,16 @@ function useTestingTracker(
       if (evt.ctrlKey || evt.altKey || evt.metaKey) return;
       if (pressedKey.length !== 1 && pressedKey !== 'Enter') return;
 
-      if (
+      const isCorrectKey =
         pressedKey === currentStr[symbolIndex] ||
-        (pressedKey === 'Enter' && currentStr[symbolIndex] === '\n')
-      ) {
+        (pressedKey === 'Enter' && currentStr[symbolIndex] === '\n');
+
+      if (isCorrectKey) {
         if (strIndex === 0 && symbolIndex === 0) {
           typingTimerRef.current = setDelayedState<boolean>(
             setIsTimeOut,
             true,
-            time,
+            timeMs,
             typingTimerRef.current
           );
         }
@@ -93,16 +121,21 @@ function useTestingTracker(
             setTargetSymbolCoordinates([strIndex + 1, 0]);
           }
         }
+      } else if (!(strIndex === 0 && symbolIndex === 0)) {
+        numberTyposRef.current += 1;
+        if (onTypo) onTypo();
       }
     },
-    [strings, time]
+    [strings, timeMs, onTypo]
   );
 
   const reset = useCallback(() => {
     setTargetSymbolCoordinates([0, 0]);
-    setNumErrors(0);
+    setAccuracy(0);
+    setCpm(0);
     setIsTimeOut(false);
     setIsPressedKey(false);
+    numberTyposRef.current = 0;
 
     if (typingTimerRef.current) clearTimeout(typingTimerRef.current);
 
@@ -118,7 +151,13 @@ function useTestingTracker(
     return () => document.removeEventListener('keydown', handleKeydown);
   }, [handleKeydown]);
 
-  return { targetSymbolCoordinates, isPressedKey, reset };
+  return {
+    accuracy,
+    cpm,
+    targetSymbolCoordinates,
+    isPressedKey,
+    reset,
+  };
 }
 
 export default useTestingTracker;

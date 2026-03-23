@@ -1,10 +1,10 @@
 import React, { forwardRef, useImperativeHandle } from 'react';
 import { useTheme } from 'styled-components';
 import { useAnimationControls } from 'motion/react';
+import TextCursor from '../text-cursor/text-cursor';
 import {
   CompletedText,
   StyledExerciseText,
-  TextCursor,
   Text,
   TargetSymbol,
   ErrorHighlight,
@@ -45,7 +45,16 @@ const ExerciseText = forwardRef<ExerciseTextRef, ExerciseTextProps>(
         <Text>
           <CompletedText>{completedText}</CompletedText>
           <TargetSymbol animate={targetSymbolErrorAnimation}>
-            <TextCursor $isBlink={isCursorBlinks} />
+            <TextCursor
+              layoutId="cursor"
+              transition={{
+                type: 'spring',
+                stiffness: 800,
+                damping: 35,
+                mass: 0.5,
+              }}
+              $isBlink={isCursorBlinks}
+            />
             {targetSymbol}
             <ErrorHighlight animate={errorHighlightAnimation} />
           </TargetSymbol>

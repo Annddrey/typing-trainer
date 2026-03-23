@@ -5,10 +5,10 @@ export const Form = styled.form`
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2rem;
+  gap: 3rem;
 
   @media (min-width: ${Breakpoints.Desktop}) {
-    gap: 2.5rem;
+    gap: 4rem;
   }
 `;
 

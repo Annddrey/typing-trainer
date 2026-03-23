@@ -10,9 +10,9 @@ import Login from '@/components/blocks/login/login';
 function PageWrapper() {
   const loginPopupRef = useRef(null);
 
-  const [isActiveLoginPopup, setLoginPopupState] = usePopupController(
-    loginPopupRef.current
-  );
+  const [isActiveLoginPopup, setLoginPopupState] = usePopupController({
+    popup: loginPopupRef.current,
+  });
 
   return (
     <>

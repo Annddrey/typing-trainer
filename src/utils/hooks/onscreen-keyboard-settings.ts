@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 function useOnscreenKeyboardSettings() {
   const [keyboardSettings, setKeyboardSettings] = useState<KeyboardSettings>({
@@ -7,28 +7,29 @@ function useOnscreenKeyboardSettings() {
     isShowKeyboard: true,
   });
 
-  const originalSettingsStatesRef = useRef(keyboardSettings);
+  const savedSettingsRef = useRef(keyboardSettings);
+  const currentSettingsRef = useRef(keyboardSettings);
 
-  const changeSettingHandler = useCallback(
-    (newSettings: KeyboardSettings) => {
-      setKeyboardSettings(newSettings);
-    },
-    [setKeyboardSettings]
-  );
+  useEffect(() => {
+    currentSettingsRef.current = keyboardSettings;
+  }, [keyboardSettings]);
+
+  const changeSettingHandler = useCallback((newSettings: KeyboardSettings) => {
+    setKeyboardSettings(newSettings);
+  }, []);
 
   const saveSettingHandler = useCallback(() => {
-    originalSettingsStatesRef.current = keyboardSettings;
-  }, [keyboardSettings]);
+    savedSettingsRef.current = currentSettingsRef.current;
+  }, []);
 
   const cancelSettingHandler = useCallback(() => {
-    if (originalSettingsStatesRef.current !== keyboardSettings)
-      setKeyboardSettings(originalSettingsStatesRef.current);
-  }, [keyboardSettings]);
+    setKeyboardSettings(savedSettingsRef.current);
+  }, []);
 
   return {
     keyboardSettings,
     changeSettingHandler,
-    saveHandler: saveSettingHandler,
+    saveSettingHandler,
     cancelSettingHandler,
   };
 }

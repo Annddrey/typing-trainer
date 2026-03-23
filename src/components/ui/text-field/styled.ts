@@ -1,6 +1,7 @@
 import styled from 'styled-components';
 import { Breakpoints } from '@/consts';
 import { P } from '@/components/styled';
+import { motion } from 'motion/react';
 
 export const StyledTextField = styled.div`
   position: relative;
@@ -78,8 +79,13 @@ export const CompletedText = styled.span`
   color: ${({ theme }) => theme.colors.textMuted};
 `;
 
-export const TargetSymbol = styled.span`
+export const TargetSymbol = styled(motion.span)`
   position: relative;
+  z-index: 0;
+  display: inline-block;
+  line-height: inherit;
+  white-space: pre;
+  vertical-align: top;
 `;
 
 export const TextCursor = styled.span<{ $isBlink: boolean }>`

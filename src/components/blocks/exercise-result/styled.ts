@@ -4,11 +4,11 @@ import styled from 'styled-components';
 
 export const StyledResult = styled.div`
   & > *:not(:nth-last-child(2)):not(:last-child) {
-    margin-bottom: 2rem;
+    margin-bottom: 4rem;
   }
 
   & > *:last-child {
-    margin-top: 2rem;
+    margin-top: 4rem;
   }
 
   @media (min-width: ${Breakpoints.Desktop}) {
@@ -40,7 +40,7 @@ export const Achievement = styled(P)`
   color: ${({ theme }) => theme.colors.secondary};
 
   & > svg {
-    height: 2rem;
+    height: 3rem;
   }
 
   @media (min-width: ${Breakpoints.Desktop}) {
@@ -65,27 +65,17 @@ export const AchievementsListItem = styled(Li)<{ $isDone: boolean }>`
 export const AchievementText = styled.span`
   font-size: 0.75rem;
   color: ${({ theme }) => theme.colors.textMuted};
+
+  @media (min-width: ${Breakpoints.Desktop}) {
+    font-size: 1rem;
+  }
 `;
 
 export const ResultList = styled(Ul)`
   display: grid;
   grid-template-columns: 1fr;
-  gap: 0.625rem;
+  gap: 1.5rem;
   width: 100%;
-`;
-
-export const ResultText = styled(P)`
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0.3125rem 0.75rem;
-  border-radius: 1.25rem;
-  font-size: 1rem;
-  background-color: ${({ theme }) => theme.colors.secondary};
-
-  @media (min-width: ${Breakpoints.Desktop}) {
-    font-size: 1.5rem;
-  }
 `;
 
 export const ButtonsWrapper = styled.div`

@@ -4,8 +4,8 @@ import {
   StyledText,
   StyledTextField,
   TargetSymbol,
-  TextCursor,
 } from './styled';
+import TextCursor from '../text-cursor/text-cursor';
 
 interface TextFieldProps {
   strings: string[];
@@ -61,7 +61,16 @@ function TextField({
                 <span ref={currentStrRef} key={i}>
                   <CompletedText>{completedText}</CompletedText>
                   <TargetSymbol>
-                    <TextCursor $isBlink={isCursorBlinks} />
+                    <TextCursor
+                      layoutId="cursor"
+                      transition={{
+                        type: 'spring',
+                        stiffness: 800,
+                        damping: 35,
+                        mass: 0.5,
+                      }}
+                      $isBlink={isCursorBlinks}
+                    />
                     {targetSymbol}
                   </TargetSymbol>
                   {remainingText}

@@ -1,18 +1,22 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { setTimedState } from '@/utils/helpers';
 
-type ErrorHandler = () => void;
-type CompleteHandler = (_result: ExerciseResault) => void;
+interface TypingTrackerProps {
+  text: string;
+  isInputEnabled: boolean;
+  onType: () => void;
+  onComplete: (_result: ExerciseResault) => void;
+}
 
-function useTypingTracker(
-  text: string,
-  isInputEnabled: boolean,
-  errorHandler: ErrorHandler,
-  onComplete: CompleteHandler
-) {
+function useTypingTracker({
+  text,
+  isInputEnabled,
+  onType,
+  onComplete,
+}: TypingTrackerProps) {
   const [remainingText, setRemainingText] = useState(text);
   const [completedText, setCompletedText] = useState('');
-  const [errorCount, setNumberErrors] = useState(0);
+  const [numberTypos, setNumberTypos] = useState(0);
   const [isPressedKey, setIsPressedKey] = useState(false);
   const [cpm, setCpm] = useState<number | null>(null);
   const [start, setStart] = useState(0);
@@ -21,7 +25,7 @@ function useTypingTracker(
   useEffect(() => {
     setRemainingText(text);
     setCompletedText('');
-    setNumberErrors(0);
+    setNumberTypos(0);
     setCpm(null);
     setStart(0);
 
@@ -35,7 +39,7 @@ function useTypingTracker(
     isInputEnabled,
     completedText,
     remainingText,
-    errorCount,
+    numberTypos,
     isPressedKey,
     cpm,
     start,
@@ -46,7 +50,7 @@ function useTypingTracker(
       isInputEnabled,
       completedText,
       remainingText,
-      errorCount,
+      numberTypos,
       isPressedKey,
       cpm,
       start,
@@ -111,22 +115,22 @@ function useTypingTracker(
           const seconds = (end - current.start) / 1000;
           const newCpm = Math.round((newCompleted.length / seconds) * 60);
           setCpm(newCpm);
-          onComplete({ mistakes: current.errorCount, speed: newCpm });
+          onComplete({ mistakes: current.numberTypos, speed: newCpm });
         }
       } else if (current.remainingText !== '' && current.completedText !== '') {
-        setNumberErrors(current.errorCount + 1);
-        errorHandler();
+        setNumberTypos(current.numberTypos + 1);
+        onType();
       } else if (current.remainingText !== '') {
-        errorHandler();
+        onType();
       }
     },
-    [onComplete, errorHandler]
+    [onComplete, onType]
   );
 
   const reset = useCallback(() => {
     setCompletedText('');
     setRemainingText(text);
-    setNumberErrors(0);
+    setNumberTypos(0);
     setCpm(null);
   }, [text]);
 
@@ -140,7 +144,7 @@ function useTypingTracker(
   return {
     completedText,
     remainingText,
-    errorCount,
+    numberTypos,
     reset,
     isPressedKey,
     cpm,

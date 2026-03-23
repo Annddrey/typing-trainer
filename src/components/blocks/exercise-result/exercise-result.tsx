@@ -1,9 +1,9 @@
-import React from 'react';
 import ThreeStartsImg from '@/assets/three-starts.svg';
 import LightningImg from '@/assets/lightning.svg';
 import StartImg from '@/assets/star.svg';
 import { Li } from '@/components/styled';
 import Button from '@/components/ui/button/button';
+import StatItem from '@/components/ui/stat-Item/stat-Item';
 import {
   Achievement,
   AchievementsList,
@@ -11,7 +11,6 @@ import {
   AchievementText,
   ButtonsWrapper,
   ResultList,
-  ResultText,
   StyledResult,
 } from './styled';
 
@@ -58,16 +57,10 @@ function ExerciseResult({
 
       <ResultList>
         <Li>
-          <ResultText>
-            <span>Ошибок</span>
-            <span>{numberTypos}</span>
-          </ResultText>
+          <StatItem label="Ошибок" value={numberTypos.toString()} />
         </Li>
         <Li>
-          <ResultText>
-            <span>Скорость</span>
-            <span>{cpm !== null ? cpm : ''}с/м</span>
-          </ResultText>
+          <StatItem label="Скорость" value={`${cpm !== null ? cpm : ''}с/м`} />
         </Li>
       </ResultList>
 

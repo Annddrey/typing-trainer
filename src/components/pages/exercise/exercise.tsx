@@ -26,6 +26,8 @@ import {
   selectIsLoading,
 } from '@/features/programs/program-selectors';
 import { useSaveExerciseProgressMutation } from '@/features/progress/progress-api';
+import { updateExerciseProgress } from '@/features/progress/progress-slice';
+import { selectAllProgressData } from '@/features/progress/progress-selectors';
 import {
   ControlOptionsList,
   ControlOptionsListItem,
@@ -34,31 +36,26 @@ import {
   LoadingLineWrapper,
   SectionInner,
 } from './styled';
-import { updateExerciseProgress } from '@/features/progress/progress-slice';
-import { selectAllProgressData } from '@/features/progress/progress-selectors';
 
 function Exercise() {
   const dispatch = useAppDispatch();
   const currentExercise = useAppSelector(selectCurrentExercise);
   const currentProgram = useAppSelector(selectCurrentProgram);
+  const allProgress = useAppSelector(selectAllProgressData);
   const isLoading = useAppSelector(selectIsLoading);
   const user = useAppSelector((state) => state.user.user);
-
-  const allProgress = useAppSelector(selectAllProgressData);
-
-  const [saveProgress] = useSaveExerciseProgressMutation();
-
-  const navigate = useNavigate();
-  const errorAnimControls = useRef<ExerciseTextRef>(null);
-  const resultsPopupRef = useRef<HTMLDialogElement>(null);
-  const settingsPopupRef = useRef<HTMLDialogElement>(null);
   const [isInputEnabled, setIsInputEnabled] = useState(true);
   const [achievements, setAchievements] = useState<ExerciseProgress>({
     minMistakes: false,
     noMistakes: false,
     targetSpeed: false,
   });
+  const errorAnimControls = useRef<ExerciseTextRef>(null);
+  const resultsPopupRef = useRef<HTMLDialogElement>(null);
+  const settingsPopupRef = useRef<HTMLDialogElement>(null);
+  const [saveProgress] = useSaveExerciseProgressMutation();
 
+  const navigate = useNavigate();
   useEffect(() => {
     if (!isLoading && !currentExercise) {
       navigate(AppRoute.PROGRAM, { replace: true });
@@ -68,23 +65,33 @@ function Exercise() {
   const {
     keyboardSettings,
     changeSettingHandler,
-    saveHandler,
+    saveSettingHandler,
     cancelSettingHandler,
   } = useOnscreenKeyboardSettings();
 
-  const [isActiveResultPopup, setResultPopupState] = usePopupController(
-    resultsPopupRef.current
+  const escPopupResultHandler = useCallback(
+    () => setIsInputEnabled(true),
+    [setIsInputEnabled]
   );
+  const [isActiveResultPopup, setResultPopupState] = usePopupController({
+    popup: resultsPopupRef.current,
+    onDownEsc: escPopupResultHandler,
+  });
 
-  const [isActiveSettingsPopup, setSettingsPopupState] = usePopupController(
-    settingsPopupRef.current
-  );
+  const escPopupSettingsHandler = useCallback(() => {
+    setIsInputEnabled(true);
+    cancelSettingHandler();
+  }, [cancelSettingHandler]);
+  const [isActiveSettingsPopup, setSettingsPopupState] = usePopupController({
+    popup: settingsPopupRef.current,
+    onDownEsc: escPopupSettingsHandler,
+  });
 
-  const errorHandler = () => {
+  const typoHandler = () => {
     errorAnimControls.current?.triggerErrorAnimation();
   };
 
-  const onComplete = (result: ExerciseResault) => {
+  const completeHandler = (result: ExerciseResault) => {
     if (!currentExercise || !currentProgram || !allProgress) return;
 
     const programProgress = allProgress.find(
@@ -124,13 +131,19 @@ function Exercise() {
     setAchievements(newResult);
   };
 
-  const { completedText, remainingText, errorCount, isPressedKey, cpm, reset } =
-    useTypingTracker(
-      currentExercise?.text ? currentExercise.text : '',
-      isInputEnabled,
-      errorHandler,
-      onComplete
-    );
+  const {
+    completedText,
+    remainingText,
+    numberTypos,
+    isPressedKey,
+    cpm,
+    reset,
+  } = useTypingTracker({
+    text: currentExercise?.text ? currentExercise.text : '',
+    isInputEnabled,
+    onType: typoHandler,
+    onComplete: completeHandler,
+  });
 
   const resetHandler = useCallback(() => {
     reset();
@@ -218,7 +231,7 @@ function Exercise() {
             newKeyboardSettings={keyboardSettings}
             onChangeSettings={changeSettingHandler}
             onSave={() => {
-              saveHandler();
+              saveSettingHandler();
               setSettingsPopupState(false);
             }}
             onCancel={() => {
@@ -239,7 +252,7 @@ function Exercise() {
           </VisuallyHiddenText>
           <ExerciseResult
             cpm={cpm}
-            numberTypos={errorCount}
+            numberTypos={numberTypos}
             achievements={achievements}
             goals={{
               numberTypos: currentExercise.goals.minMistakes,

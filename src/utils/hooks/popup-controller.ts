@@ -1,13 +1,12 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 
-function usePopupController(popup: HTMLDialogElement | null) {
+interface PopupControllerProps {
+  popup: HTMLDialogElement | null;
+  onDownEsc?: () => void;
+}
+
+function usePopupController({ popup, onDownEsc }: PopupControllerProps) {
   const [state, setState] = useState(false);
-
-  const closeHandler = useCallback(() => {
-    setState(false);
-    if (document.activeElement instanceof HTMLElement)
-      document.activeElement.blur();
-  }, [setState]);
 
   useEffect(() => {
     if (state) {
@@ -18,9 +17,13 @@ function usePopupController(popup: HTMLDialogElement | null) {
   }, [state, popup]);
 
   useEffect(() => {
+    const closeHandler = () => {
+      if (onDownEsc) onDownEsc();
+      setState(false);
+    };
     popup?.addEventListener('close', closeHandler);
     return () => popup?.removeEventListener('close', closeHandler);
-  }, [closeHandler, popup]);
+  }, [popup, onDownEsc]);
 
   return [state, setState] as const;
 }

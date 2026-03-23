@@ -29,28 +29,28 @@ export const PopupBackground = styled.dialog`
 
 export const StyledPopup = styled.div`
   position: relative;
-  padding: 3.125rem;
+  padding: 2rem;
   border-radius: 2.1875rem;
   background-color: ${({ theme }) => theme.colors.surface};
 
   @media (min-width: ${Breakpoints.Desktop}) {
-    padding: 6.25rem;
+    padding: 3.125rem;
     border-radius: 3.75rem;
   }
 `;
 
 export const CloseButtonWrapper = styled.div`
   position: absolute;
-  top: 1.75rem;
-  right: 1.75rem;
+  top: 1.5rem;
+  right: 1.5rem;
   width: 0.875rem;
   margin-top: -0.4rem;
   margin-right: -0.4rem;
 
   @media (min-width: ${Breakpoints.Desktop}) {
-    top: 2.75rem;
-    right: 2.75rem;
-    width: 1.25rem;
+    top: 2.125rem;
+    right: 2.125rem;
+    width: 1.125rem;
   }
 
   & > * {
