@@ -1,9 +1,14 @@
-import React, { useCallback, useRef, useState } from 'react';
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import SectionWrapper from '@/components/layout/section-wrapper/section-wrapper';
 import ResetImg from '@/assets/reset.svg';
 import SVGButton from '@/components/ui/svg-button/svg-button';
 import TextField from '@/components/ui/text-field/text-field';
-import testingText from '@/mocks/testing-text';
 import Select from '@/components/ui/select/select';
 import { useProgramSelectOptions } from '@/utils/hooks';
 import useTestingTracker from '@/utils/hooks/testing-tracker';
@@ -11,6 +16,8 @@ import Popup from '@/components/ui/popup/popup';
 import { usePopupController } from '@/utils/hooks';
 import { wrapText } from '@/utils/helpers';
 import TestingResult from '@/components/blocks/testing-result/testing-result';
+import { useAppDispatch, useAppSelector } from '@/components/app/hooks';
+import { fetchNewText } from '@/features/testing/testing-slice';
 import {
   ControlOptionsWrapper,
   GridCell,
@@ -24,8 +31,16 @@ import {
 } from './styled';
 
 function Testing() {
+  const dispatch = useAppDispatch();
+
+  const lang = useAppSelector((state) => state.programs.currentProgramLang);
+  useEffect(() => {
+    if (lang !== '') dispatch(fetchNewText());
+  }, [lang, dispatch]);
+
+  const currentText = useAppSelector((state) => state.testing.currentText);
+  const text = useMemo(() => wrapText(currentText, 35), [currentText]);
   const resultPopupRef = useRef(null);
-  const [text, setText] = useState(wrapText(testingText, 35));
   const [isInputEnabled, setIsInputEnabled] = useState(true);
   const { layoutOptions, handleSelect, selectedIndex } =
     useProgramSelectOptions();
@@ -52,7 +67,8 @@ function Testing() {
     reset();
     setIsResultPopup(false);
     setIsInputEnabled(true);
-  }, [reset, setIsResultPopup]);
+    dispatch(fetchNewText());
+  }, [reset, setIsResultPopup, dispatch]);
 
   handleResetRef.current = handleReset;
   return (

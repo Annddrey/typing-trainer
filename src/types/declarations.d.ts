@@ -12,18 +12,8 @@ declare module '*.svg?url' {
 type TypingProgram = {
   id: number;
   name: string;
+  language: string;
   sections: ProgramSection[];
-};
-
-type ExerciseGoals = {
-  minMistakes: number;
-  targetSpeed: number;
-};
-
-type Exercise = {
-  id: number;
-  text: string;
-  goals: ExerciseGoals;
 };
 
 type ProgramSection = {
@@ -38,6 +28,17 @@ type ProgramSubsection = {
   name: string;
   description: string;
   exercises: Exercise[];
+};
+
+type ExerciseGoals = {
+  minMistakes: number;
+  targetSpeed: number;
+};
+
+type Exercise = {
+  id: number;
+  text: string;
+  goals: ExerciseGoals;
 };
 
 type ExerciseTextRef = {
@@ -89,4 +90,13 @@ type User = {
 type SelectOption = {
   value: string;
   label: string;
+};
+
+type TextIds = {
+  [id: number]: number; // Timestamp;
+};
+
+type TestTextResponse = {
+  id: number;
+  text: string;
 };

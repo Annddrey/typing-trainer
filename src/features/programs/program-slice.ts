@@ -4,6 +4,7 @@ import { getAllExercises, getNextExerciseId } from './utils';
 interface ProgramState {
   items: TypingProgram[];
   currentProgramId: number | null;
+  currentProgramLang: string;
   currentExerciseId: number | null;
   isLoading: boolean;
 }
@@ -11,6 +12,7 @@ interface ProgramState {
 const initialState: ProgramState = {
   items: [],
   currentProgramId: null,
+  currentProgramLang: '',
   currentExerciseId: null,
   isLoading: false,
 };
@@ -48,12 +50,14 @@ const programSlice = createSlice({
     setPrograms: (state, action: PayloadAction<TypingProgram[]>) => {
       state.items = action.payload;
 
-      if (state.items.length > 0 && state.currentProgramId) {
+      if (state.items.length > 0 && state.currentProgramId !== null) {
         state.currentProgramId = state.items[0].id;
       }
     },
     selectProgram: (state, action: PayloadAction<number>) => {
       state.currentProgramId = action.payload;
+      const program = state.items.find((p) => p.id === action.payload);
+      state.currentProgramLang = program?.language || '';
       state.currentExerciseId = null;
     },
     setCurrentExerciseId: (state, action: PayloadAction<number | null>) => {
@@ -83,6 +87,7 @@ const programSlice = createSlice({
 
         if (state.items.length > 0 && state.currentProgramId === null) {
           state.currentProgramId = state.items[0].id;
+          state.currentProgramLang = state.items[0].language;
         }
       })
       .addCase(fetchPrograms.rejected, (state) => {

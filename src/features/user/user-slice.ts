@@ -5,20 +5,6 @@ import {
   GUEST_STORAGE_KEY,
 } from '../progress/progress-slice';
 
-interface UserState {
-  user: User | null;
-  isLoading: boolean;
-  isVerificationSent: boolean;
-  error: string | null;
-}
-
-const initialState: UserState = {
-  user: null,
-  isLoading: false,
-  isVerificationSent: false,
-  error: null,
-};
-
 export const checkAuth = createAsyncThunk(
   'user/checkAuth',
   async (_, { rejectWithValue }) => {
@@ -136,6 +122,20 @@ export const logoutUser = createAsyncThunk(
   }
 );
 
+interface UserState {
+  user: User | null;
+  isLoading: boolean;
+  isVerificationSent: boolean;
+  error: string | null;
+}
+
+const initialState: UserState = {
+  user: null,
+  isLoading: false,
+  isVerificationSent: false,
+  error: null,
+};
+
 const userSlice = createSlice({
   name: 'user',
   initialState: initialState,
@@ -184,7 +184,7 @@ const userSlice = createSlice({
       .addMatcher(
         (action) => action.type.endsWith('/rejected'),
         (state, action: PayloadAction<string | undefined>) => {
-          state.error = action.payload || 'Произошла ошибка';
+          state.error = action.payload || 'An error has occurred';
           state.isLoading = false;
         }
       );
