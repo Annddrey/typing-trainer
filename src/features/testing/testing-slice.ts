@@ -4,7 +4,7 @@ import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 export const EXCLUDE_TEXT_IDS = 'exclude_test_text_ids';
 
 export const fetchNewText = createAsyncThunk<
-  TestTextResponse,
+  TestText,
   void,
   { rejectValue: string }
 >('testing/fetchNewText', async (_, { getState, rejectWithValue }) => {
@@ -28,7 +28,7 @@ export const fetchNewText = createAsyncThunk<
       );
     }
 
-    return (await response.json()) as TestTextResponse;
+    return (await response.json()) as TestText;
   } catch (error) {
     if (error instanceof Error) {
       return rejectWithValue(error.message);

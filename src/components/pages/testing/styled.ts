@@ -10,7 +10,7 @@ export const SectionSpacing = css`
   }
 `;
 
-export const TestingSection = styled.div`
+export const TestingSectionStyled = styled.div`
   margin: 0 auto;
   width: fit-content;
 

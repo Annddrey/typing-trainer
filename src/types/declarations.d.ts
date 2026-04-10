@@ -96,7 +96,17 @@ type TextIds = {
   [id: number]: number; // Timestamp;
 };
 
-type TestTextResponse = {
+type TestText = {
   id: number;
   text: string;
 };
+
+type TestResultResponse = {
+  id: number;
+  layoutId: number;
+  accuracy: number;
+  cpm: number;
+  createdAt: string;
+};
+
+type TestResult = Omit<TestResultResponse, 'id' | 'createdAt'>;

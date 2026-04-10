@@ -4,13 +4,15 @@ import { setDelayedState, setTimedState } from '@/utils/helpers';
 interface TestingTrackerProps {
   strings: string[];
   timeMs: number;
+  layoutId: number;
   onTypo?: () => void;
-  onComplete?: () => void;
+  onComplete?: (_result: TestResult) => void;
 }
 
 function useTestingTracker({
   strings,
   timeMs,
+  layoutId,
   onTypo,
   onComplete,
 }: TestingTrackerProps) {
@@ -69,15 +71,16 @@ function useTestingTracker({
     let accuracy = 0;
     if (typedCount !== 0)
       accuracy = (typedCount / (typedCount + numberTyposRef.current)) * 100;
-    setAccuracy(Math.round(accuracy));
+    setAccuracy(Math.round(accuracy * 100) / 100);
 
     const minutes = timeMs / 60000;
-    setCpm(typedCount / minutes);
+    const cpm = typedCount / minutes;
+    setCpm(cpm);
 
     if (isTimeOut) {
-      if (onComplete) onComplete();
+      if (onComplete) onComplete({ layoutId, accuracy, cpm });
     }
-  }, [isTimeOut, onComplete, strings, timeMs]);
+  }, [isTimeOut, onComplete, strings, timeMs, layoutId]);
 
   const handleKeydown = useCallback(
     (evt: KeyboardEvent) => {
@@ -147,7 +150,6 @@ function useTestingTracker({
 
   useEffect(() => {
     document.addEventListener('keydown', handleKeydown);
-
     return () => document.removeEventListener('keydown', handleKeydown);
   }, [handleKeydown]);
 

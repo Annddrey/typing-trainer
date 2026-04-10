@@ -22,14 +22,15 @@ function ProgramProgress() {
         </CardTitle>
 
         <LayoutList>
-          {allProgress.map((programProgress) => (
-            <LayoutListItem key={programProgress.programId}>
-              <ProgressItem
-                programId={programProgress.programId}
-                programs={allPrograms}
-              />
-            </LayoutListItem>
-          ))}
+          {allPrograms &&
+            allProgress.map((programProgress) => (
+              <LayoutListItem key={programProgress.programId}>
+                <ProgressItem
+                  programId={programProgress.programId}
+                  programs={allPrograms}
+                />
+              </LayoutListItem>
+            ))}
         </LayoutList>
       </ProgramProgressCardInner>
     </Card>

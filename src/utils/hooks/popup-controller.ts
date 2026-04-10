@@ -17,12 +17,12 @@ function usePopupController({ popup, onDownEsc }: PopupControllerProps) {
   }, [state, popup]);
 
   useEffect(() => {
-    const closeHandler = () => {
-      if (onDownEsc) onDownEsc();
+    const handleEsc = () => {
+      onDownEsc?.();
       setState(false);
     };
-    popup?.addEventListener('close', closeHandler);
-    return () => popup?.removeEventListener('close', closeHandler);
+    popup?.addEventListener('cancel', handleEsc);
+    return () => popup?.removeEventListener('cancel', handleEsc);
   }, [popup, onDownEsc]);
 
   return [state, setState] as const;

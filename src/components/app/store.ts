@@ -1,18 +1,22 @@
-import { configureStore, Middleware } from '@reduxjs/toolkit';
+import {
+  configureStore,
+  Middleware,
+  createListenerMiddleware,
+} from '@reduxjs/toolkit';
+import userReducer from '@/features/user/user-slice';
 import programReducer from '@/features/programs/program-slice';
 import progressReducer, {
   clearLocalProgress,
   GUEST_STORAGE_KEY,
   updateExerciseProgress,
 } from '@/features/progress/progress-slice';
-import userReducer from '@/features/user/user-slice';
-import { progressApi } from '@/features/progress/progress-api';
 import testingReducer, {
   cleanupOldIds,
   EXCLUDE_TEXT_IDS,
   fetchNewText,
 } from '@/features/testing/testing-slice';
-import { createListenerMiddleware } from '@reduxjs/toolkit';
+import { progressApi } from '@/features/progress/progress-api';
+import { testResultsApi } from '@/features/test-results/test-results-api';
 
 const listenerMiddleware = createListenerMiddleware();
 
@@ -36,7 +40,7 @@ const progressMiddleware: Middleware = (store) => (next) => (action) => {
 listenerMiddleware.startListening({
   actionCreator: fetchNewText.pending,
   effect: (_, listenerApi) => {
-    listenerApi.dispatch(cleanupOldIds(1000 * 60 * 60 * 6));
+    listenerApi.dispatch(cleanupOldIds(10000));
   },
 });
 
@@ -55,15 +59,17 @@ export const store = configureStore({
   reducer: {
     user: userReducer,
     programs: programReducer,
-    testing: testingReducer,
     progress: progressReducer,
+    testing: testingReducer,
     [progressApi.reducerPath]: progressApi.reducer,
+    [testResultsApi.reducerPath]: testResultsApi.reducer,
   },
 
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware()
       .prepend(listenerMiddleware.middleware)
       .concat(progressApi.middleware)
+      .concat(testResultsApi.middleware)
       .concat(progressMiddleware),
 });
 

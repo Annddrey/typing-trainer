@@ -87,49 +87,60 @@ function Exercise() {
     onDownEsc: escPopupSettingsHandler,
   });
 
-  const typoHandler = () => {
+  const typoHandler = useCallback(() => {
     errorAnimControls.current?.triggerErrorAnimation();
-  };
+  }, []);
 
-  const completeHandler = (result: ExerciseResault) => {
-    if (!currentExercise || !currentProgram || !allProgress) return;
+  const completeHandler = useCallback(
+    (result: ExerciseResault) => {
+      if (!currentExercise || !currentProgram || !allProgress) return;
 
-    const programProgress = allProgress.find(
-      (p) => p.programId === currentProgram.id
-    );
+      const programProgress = allProgress.find(
+        (p) => p.programId === currentProgram.id
+      );
 
-    const prevResult = programProgress?.exercises[currentExercise.id] || {
-      minMistakes: false,
-      noMistakes: false,
-      targetSpeed: false,
-    };
+      const prevResult = programProgress?.exercises[currentExercise.id] || {
+        minMistakes: false,
+        noMistakes: false,
+        targetSpeed: false,
+      };
 
-    const newResult = calculateResults(
-      prevResult,
-      result,
-      currentExercise.goals
-    );
+      const newResult = calculateResults(
+        prevResult,
+        result,
+        currentExercise.goals
+      );
 
-    if (user) {
-      saveProgress({
-        programId: currentProgram.id,
-        exerciseId: currentExercise.id,
-        ...newResult,
-      });
-    } else {
-      dispatch(
-        updateExerciseProgress({
+      if (user) {
+        saveProgress({
           programId: currentProgram.id,
           exerciseId: currentExercise.id,
-          results: newResult,
-        })
-      );
-    }
+          ...newResult,
+        });
+      } else {
+        dispatch(
+          updateExerciseProgress({
+            programId: currentProgram.id,
+            exerciseId: currentExercise.id,
+            results: newResult,
+          })
+        );
+      }
 
-    setResultPopupState(true);
-    setIsInputEnabled(false);
-    setAchievements(newResult);
-  };
+      setResultPopupState(true);
+      setIsInputEnabled(false);
+      setAchievements(newResult);
+    },
+    [
+      allProgress,
+      currentExercise,
+      dispatch,
+      currentProgram,
+      saveProgress,
+      setResultPopupState,
+      user,
+    ]
+  );
 
   const {
     completedText,

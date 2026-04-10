@@ -1,22 +1,6 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { getAllExercises, getNextExerciseId } from './utils';
 
-interface ProgramState {
-  items: TypingProgram[];
-  currentProgramId: number | null;
-  currentProgramLang: string;
-  currentExerciseId: number | null;
-  isLoading: boolean;
-}
-
-const initialState: ProgramState = {
-  items: [],
-  currentProgramId: null,
-  currentProgramLang: '',
-  currentExerciseId: null,
-  isLoading: false,
-};
-
 export const fetchPrograms = createAsyncThunk<
   TypingProgram[],
   void,
@@ -39,6 +23,22 @@ export const fetchPrograms = createAsyncThunk<
     return rejectWithValue('An unknown error occurred');
   }
 });
+
+interface ProgramState {
+  items: TypingProgram[];
+  currentProgramId: number | null;
+  currentProgramLang: string;
+  currentExerciseId: number | null;
+  isLoading: boolean;
+}
+
+const initialState: ProgramState = {
+  items: [],
+  currentProgramId: null,
+  currentProgramLang: '',
+  currentExerciseId: null,
+  isLoading: false,
+};
 
 const programSlice = createSlice({
   name: 'programs',
