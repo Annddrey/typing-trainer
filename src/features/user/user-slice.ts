@@ -4,6 +4,7 @@ import {
   clearLocalProgress,
   GUEST_STORAGE_KEY,
 } from '../progress/progress-slice';
+import { testResultsApi } from '../test-results/test-results-api';
 
 export const checkAuth = createAsyncThunk(
   'user/checkAuth',
@@ -99,8 +100,10 @@ export const loginUser = createAsyncThunk(
       dispatch(clearLocalProgress());
       localStorage.removeItem(GUEST_STORAGE_KEY);
 
-      dispatch(progressApi.util.resetApiState());
       dispatch(progressApi.util.invalidateTags(['Progress']));
+      dispatch(
+        testResultsApi.util.invalidateTags([{ type: 'TestResult', id: 'LIST' }])
+      );
 
       return (await response.json()) as User;
     } catch (error) {
@@ -118,6 +121,7 @@ export const logoutUser = createAsyncThunk(
     await fetch('/api/users/logout', { method: 'POST' });
     dispatch(userSlice.actions.setUser(null));
     dispatch(progressApi.util.resetApiState());
+    dispatch(testResultsApi.util.resetApiState());
     return null;
   }
 );

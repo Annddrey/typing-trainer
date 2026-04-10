@@ -12,6 +12,7 @@ export const testResultsApi = createApi({
       query: (params) => ({ url: '', params }),
       providesTags: (result, error, { layoutId }) => [
         { type: 'TestResult', id: layoutId },
+        { type: 'TestResult', id: 'LIST' },
       ],
     }),
     saveTestResult: builder.mutation<void, TestResult>({

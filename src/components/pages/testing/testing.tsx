@@ -11,12 +11,14 @@ import {
 } from './styled';
 
 function Testing() {
+  const user = useAppSelector((state) => state.user.user);
   const currentProgramId = useAppSelector(
     (state) => state.programs.currentProgramId
   );
+  const isSkip = currentProgramId === null || !user;
   const { data: testResults } = useGetTestResultsQuery(
     { layoutId: currentProgramId!, size: 5 },
-    { skip: currentProgramId === null }
+    { skip: isSkip }
   );
 
   return (
@@ -28,24 +30,28 @@ function Testing() {
           ''
         )}
 
-        <TableWrapper>
-          <GridTable>
-            <GridRow>
-              <GridHeader>Дата</GridHeader>
-              <GridHeader>Точность %</GridHeader>
-              <GridHeader>Скорость с/м</GridHeader>
-            </GridRow>
-            {testResults?.map((result) => (
-              <GridRow key={result.id}>
-                <GridCell>
-                  {new Date(result.createdAt).toLocaleDateString('ru-RU')}
-                </GridCell>
-                <GridCell>{result.accuracy}</GridCell>
-                <GridCell>{result.cpm}</GridCell>
+        {isSkip ? (
+          ''
+        ) : (
+          <TableWrapper>
+            <GridTable>
+              <GridRow>
+                <GridHeader>Дата</GridHeader>
+                <GridHeader>Точность %</GridHeader>
+                <GridHeader>Скорость с/м</GridHeader>
               </GridRow>
-            ))}
-          </GridTable>
-        </TableWrapper>
+              {testResults?.map((result) => (
+                <GridRow key={result.id}>
+                  <GridCell>
+                    {new Date(result.createdAt).toLocaleDateString('ru-RU')}
+                  </GridCell>
+                  <GridCell>{result.accuracy}</GridCell>
+                  <GridCell>{result.cpm}</GridCell>
+                </GridRow>
+              ))}
+            </GridTable>
+          </TableWrapper>
+        )}
       </SectionWrapper>
     </>
   );
