@@ -90,7 +90,7 @@ export const loginUser = createAsyncThunk(
     { rejectWithValue, dispatch }
   ) => {
     try {
-      const response = await fetch('/api/users/login', {
+      const response = await fetch('/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(credentials),
@@ -118,7 +118,7 @@ export const loginUser = createAsyncThunk(
 export const logoutUser = createAsyncThunk(
   'user/logout',
   async (_, { dispatch }) => {
-    await fetch('/api/users/logout', { method: 'POST' });
+    await fetch('/api/auth/logout', { method: 'POST' });
     dispatch(userSlice.actions.setUser(null));
     dispatch(progressApi.util.resetApiState());
     dispatch(testResultsApi.util.resetApiState());

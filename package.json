@@ -4,7 +4,6 @@
   "type": "module",
   "description": "Typing trainer application",
   "main": "webpack.config.js",
-  "proxy": "http://localhost:8080",
   "dependencies": {
     "@reduxjs/toolkit": "^2.11.2",
     "motion": "^12.27.5",
