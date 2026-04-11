@@ -32,7 +32,7 @@ export const requestVerification = createAsyncThunk(
   ) => {
     try {
       const response = await fetch(
-        'http://localhost:8080/api/users/register/verification',
+        'http://localhost:8080/api/auth/register/verification',
         {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -65,7 +65,7 @@ export const confirmRegistration = createAsyncThunk(
     { rejectWithValue, dispatch }
   ) => {
     try {
-      const response = await fetch('/api/users/register/confirm', {
+      const response = await fetch('/api/auth/register/confirm', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
