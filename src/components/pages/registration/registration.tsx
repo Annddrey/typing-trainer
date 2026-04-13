@@ -21,6 +21,7 @@ import {
   StyledForm,
   StyledTitle,
 } from './styled';
+import { handleBlur } from '@/utils/helpers';
 
 function Registration() {
   const dispatch = useAppDispatch();
@@ -74,12 +75,6 @@ function Registration() {
   const isValidForm = useMemo(() => {
     return Object.values(validateForm).every((value) => value === '');
   }, [validateForm]);
-
-  const handleBlur = (
-    field: 'username' | 'email' | 'password' | 'repeatPassword'
-  ) => {
-    setTouched((prev) => ({ ...prev, [field]: true }));
-  };
 
   const handleSendCode = async () => {
     setIsSending(true);
@@ -138,7 +133,7 @@ function Registration() {
             onChange={(evt) =>
               setFormFields({ ...formFields, username: evt.target.value })
             }
-            onBlur={() => handleBlur('username')}
+            onBlur={() => handleBlur('username', setTouched)}
             autocomplete="username"
             errorText={touched.username ? validateForm.username : undefined}
             disabled={isVerificationSent}
@@ -155,7 +150,7 @@ function Registration() {
             onChange={(evt) =>
               setFormFields({ ...formFields, email: evt.target.value })
             }
-            onBlur={() => handleBlur('email')}
+            onBlur={() => handleBlur('email', setTouched)}
             autocomplete="email"
             errorText={touched.email ? validateForm.email : undefined}
             disabled={isVerificationSent}
@@ -174,7 +169,7 @@ function Registration() {
                 password: evt.target.value,
               })
             }
-            onBlur={() => handleBlur('password')}
+            onBlur={() => handleBlur('password', setTouched)}
             autocomplete="new-password"
             errorText={touched.password ? validateForm.password : undefined}
             disabled={isVerificationSent}
@@ -193,7 +188,7 @@ function Registration() {
                 repeatPassword: evt.target.value,
               })
             }
-            onBlur={() => handleBlur('repeatPassword')}
+            onBlur={() => handleBlur('repeatPassword', setTouched)}
             autocomplete="new-password"
             errorText={
               touched.repeatPassword ? validateForm.repeatPassword : undefined

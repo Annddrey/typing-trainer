@@ -1,10 +1,10 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { progressApi } from '../progress/progress-api';
+import { testResultsApi } from '../test-results/test-results-api';
 import {
   clearLocalProgress,
   GUEST_STORAGE_KEY,
 } from '../progress/progress-slice';
-import { testResultsApi } from '../test-results/test-results-api';
 
 export const checkAuth = createAsyncThunk(
   'user/checkAuth',
@@ -126,6 +126,28 @@ export const logoutUser = createAsyncThunk(
   }
 );
 
+export const updateUsername = createAsyncThunk(
+  'user/updateUsername',
+  async (credentials: { username: string }, { rejectWithValue }) => {
+    try {
+      const response = await fetch('/api/users/me/username', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(credentials),
+      });
+
+      if (!response.ok) throw new Error('Update username error');
+
+      return (await response.json()) as User;
+    } catch (error) {
+      if (error instanceof Error) {
+        return rejectWithValue(error.message);
+      }
+      return rejectWithValue('An unknown error occurred');
+    }
+  }
+);
+
 interface UserState {
   user: User | null;
   isLoading: boolean;
@@ -171,6 +193,9 @@ const userSlice = createSlice({
         state.user = null;
         state.isVerificationSent = false;
         state.error = null;
+      })
+      .addCase(updateUsername.fulfilled, (state, action) => {
+        state.user = action.payload;
       })
       .addMatcher(
         (action) => action.type.endsWith('/pending'),

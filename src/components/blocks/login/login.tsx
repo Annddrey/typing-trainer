@@ -12,16 +12,13 @@ import {
   LoginTitle,
 } from './styled';
 import { loginUser, logoutUser } from '@/features/user/user-slice';
+import { handleBlur } from '@/utils/helpers';
 
 function Login() {
   const dispatch = useAppDispatch();
   const [touched, setTouched] = useState({ email: false, password: false });
   const [emailInput, setEmailInput] = useState('');
   const [passwordInput, setPasswordInput] = useState('');
-
-  const handleBlur = (field: 'email' | 'password') => {
-    setTouched((prev) => ({ ...prev, [field]: true }));
-  };
 
   const validateForm = useMemo(() => {
     const newErrors = {
@@ -56,7 +53,6 @@ function Login() {
 
   return (
     <Form
-      encType="application/json"
       onSubmit={(evt) => {
         evt.preventDefault();
         signUpHandler();
@@ -74,7 +70,7 @@ function Login() {
           onChange={(evt) => {
             setEmailInput(evt.target.value);
           }}
-          onBlur={() => handleBlur('email')}
+          onBlur={() => handleBlur('email', setTouched)}
           errorText={touched.email ? validateForm.emailError : undefined}
         />
 
@@ -86,7 +82,7 @@ function Login() {
           onChange={(evt) => {
             setPasswordInput(evt.target.value);
           }}
-          onBlur={() => handleBlur('password')}
+          onBlur={() => handleBlur('password', setTouched)}
           errorText={touched.password ? validateForm.passwordError : undefined}
         />
       </FieldWrapper>

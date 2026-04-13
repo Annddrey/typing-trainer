@@ -1,7 +1,10 @@
-import { Dispatch, SetStateAction } from 'react';
+export const handleBlur = <T extends Record<string, boolean>>(
+  field: keyof T,
+  setTouched: React.Dispatch<React.SetStateAction<T>>
+) => setTouched((prev) => ({ ...prev, [field]: true }));
 
 export const setTimedState = (
-  stateSetter: Dispatch<SetStateAction<boolean>>,
+  stateSetter: React.Dispatch<React.SetStateAction<boolean>>,
   settingState: boolean,
   delayMs: number,
   prevTimer?: ReturnType<typeof setTimeout> | null
@@ -16,7 +19,7 @@ export const setTimedState = (
 };
 
 export const setDelayedState = <StateType>(
-  stateSetter: Dispatch<SetStateAction<StateType>>,
+  stateSetter: React.Dispatch<React.SetStateAction<StateType>>,
   value: StateType,
   delayMs: number,
   prevTimer?: ReturnType<typeof setTimeout> | null
