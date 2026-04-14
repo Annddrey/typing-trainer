@@ -148,6 +148,29 @@ export const updateUsername = createAsyncThunk(
   }
 );
 
+export const deleteAccount = createAsyncThunk(
+  'user/deleteAccount',
+  async (_, { rejectWithValue, dispatch }) => {
+    try {
+      const response = await fetch('/api/users/me', {
+        method: 'DELETE',
+      });
+
+      if (!response.ok) throw new Error('User deletion error');
+
+      dispatch(userSlice.actions.setUser(null));
+      dispatch(progressApi.util.resetApiState());
+      dispatch(testResultsApi.util.resetApiState());
+      return null;
+    } catch (error) {
+      if (error instanceof Error) {
+        return rejectWithValue(error.message);
+      }
+      return rejectWithValue('An unknown error occurred');
+    }
+  }
+);
+
 interface UserState {
   user: User | null;
   isLoading: boolean;

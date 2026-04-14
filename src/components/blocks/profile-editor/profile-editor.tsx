@@ -1,13 +1,15 @@
 import { VisuallyHiddenText } from '@/components/styled';
-import { Form } from './styled';
+import { ButtonsWrapper, Form } from './styled';
 import InputField from '@/components/ui/input-field/input-field';
 import { useMemo, useState } from 'react';
 import { handleBlur } from '@/utils/helpers';
 import Button from '@/components/ui/button/button';
 import { useAppDispatch } from '@/components/app/hooks';
-import { updateUsername } from '@/features/user/user-slice';
+import { deleteAccount, updateUsername } from '@/features/user/user-slice';
+import { useTheme } from 'styled-components';
 
 function ProfileEditor() {
+  const theme = useTheme();
   const dispatch = useAppDispatch();
   const [usernameInput, setUsernameInput] = useState('');
   const [touched, setTouched] = useState({ username: false });
@@ -35,6 +37,9 @@ function ProfileEditor() {
     dispatch(updateUsername(dataRequest));
   };
 
+  const handleDelete = async () => {
+    dispatch(deleteAccount());
+  };
   return (
     <Form
       onSubmit={(evt) => {
@@ -56,9 +61,21 @@ function ProfileEditor() {
         errorText={touched.username ? validateForm.usernameError : undefined}
       />
 
-      <Button type="submit" as="button" buttonStyle="primary">
-        Сохранить
-      </Button>
+      <ButtonsWrapper>
+        <Button
+          style={{
+            backgroundColor: theme.colors.error,
+          }}
+          onClick={handleDelete}
+          as="button"
+          buttonStyle="primary"
+        >
+          Удалить аккаунт
+        </Button>
+        <Button type="submit" as="button" buttonStyle="primary">
+          Сохранить
+        </Button>
+      </ButtonsWrapper>
     </Form>
   );
 }
