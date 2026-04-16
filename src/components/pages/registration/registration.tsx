@@ -4,24 +4,18 @@ import InputField from '@/components/ui/input-field/input-field';
 import Button from '@/components/ui/button/button';
 import Alert from '@/components/ui/alert/alert';
 import { useAppDispatch, useAppSelector } from '@/components/app/hooks';
+import { validationForm } from './utils';
+import { useNavigate } from 'react-router-dom';
+import { AppRoute } from '@/consts';
+import { selectLocalProgress } from '@/features/progress/progress-selectors';
+import { handleBlur } from '@/utils/helpers';
 import {
   confirmRegistration,
   requestVerification,
   resetError,
 } from '@/features/user/user-slice';
-import { validationForm } from './utils';
-import { useNavigate } from 'react-router-dom';
-import { AppRoute } from '@/consts';
-import { selectLocalProgress } from '@/features/progress/progress-selectors';
-import {
-  AlertWrapper,
-  ButtonsWrapper,
-  CodeTimer,
-  SectionInner,
-  StyledForm,
-  StyledTitle,
-} from './styled';
-import { handleBlur } from '@/utils/helpers';
+import { AuthForm, AuthTitle, AuthWrapper } from '@/components/styled';
+import { AlertWrapper, ButtonsWrapper, CodeTimer } from './styled';
 
 function Registration() {
   const dispatch = useAppDispatch();
@@ -50,7 +44,7 @@ function Registration() {
 
   useEffect(() => {
     if (user) {
-      navigate(AppRoute.PROGRAM);
+      navigate(AppRoute.PROFILE, { replace: true });
     }
   }, [user, navigate]);
 
@@ -109,15 +103,15 @@ function Registration() {
 
   return user === null ? (
     <SectionWrapper>
-      <SectionInner>
+      <AuthWrapper>
         <AlertWrapper>
           <Alert role="status" isOff={!isAlert}>
             Код отправлен на ваш email. Проверьте почту (включая папку «Спам»).
           </Alert>
         </AlertWrapper>
 
-        <StyledTitle>Регистрация</StyledTitle>
-        <StyledForm
+        <AuthTitle level={1}>Регистрация</AuthTitle>
+        <AuthForm
           onSubmit={(evt) => {
             evt.preventDefault();
             handleConfirm();
@@ -234,8 +228,8 @@ function Registration() {
               Зарегистрироваться
             </Button>
           </ButtonsWrapper>
-        </StyledForm>
-      </SectionInner>
+        </AuthForm>
+      </AuthWrapper>
     </SectionWrapper>
   ) : (
     <p>Вы уже вошли в систему</p>

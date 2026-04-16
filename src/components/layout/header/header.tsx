@@ -15,12 +15,10 @@ import {
   NavButtonWrapper,
   LinkImgWrapper,
 } from './styled';
+import { AppRoute } from '@/consts';
+import { DefaultLink } from '@/components/styled';
 
-interface HeaderProps {
-  onClickLogin: () => void;
-}
-
-function Header({ onClickLogin }: HeaderProps) {
+function Header() {
   const [stateMenu, setStateMenu] = useState(false);
 
   return (
@@ -45,9 +43,9 @@ function Header({ onClickLogin }: HeaderProps) {
           <UserMenu $isActive={stateMenu}>
             <UserMenuItem>
               <Button
-                type="button"
+                as={DefaultLink}
+                to={AppRoute.LOGIN}
                 buttonStyle="secondary"
-                onClick={onClickLogin}
               >
                 <LinkImgWrapper>
                   <LogInImg aria-hidden="true" focusable="false" />

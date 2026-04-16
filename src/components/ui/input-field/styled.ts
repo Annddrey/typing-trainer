@@ -45,10 +45,6 @@ export const Input = styled.input<{ $height: number }>`
   box-sizing: border-box;
   transition: border-color 0.2s ease-out;
 
-  &:-webkit-autofill {
-    background-color: ${({ theme }) => theme.colors.primaryLight} !important;
-  }
-
   &::placeholder {
     color: ${({ theme }) => theme.colors.textMuted};
   }

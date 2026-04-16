@@ -1,38 +1,6 @@
 import { Breakpoints } from '@/consts';
 import styled from 'styled-components';
 
-export const Form = styled.form`
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 3rem;
-
-  @media (min-width: ${Breakpoints.Desktop}) {
-    gap: 4rem;
-  }
-`;
-
-export const LoginTitle = styled.h2`
-  margin: 0 auto;
-  font-size: 1.25rem;
-  line-height: 1;
-  color: ${({ theme }) => theme.colors.textPrimary};
-
-  @media (min-width: ${Breakpoints.Desktop}) {
-    font-size: 1.5rem;
-  }
-`;
-
-export const FieldWrapper = styled.div`
-  display: flex;
-  flex-direction: column;
-  align-items: start;
-  border: none;
-  gap: 1.5rem;
-  margin: 0;
-  padding: 0;
-`;
-
 export const SignupButton = styled.button`
   border: none;
   background-color: #00000000;
