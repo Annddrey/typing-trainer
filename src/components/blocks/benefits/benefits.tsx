@@ -1,17 +1,7 @@
-import React from 'react';
-import Title from '@/components/ui/title/title';
-import { DefaultLink } from '@/components/styled';
-import Button from '@/components/ui/button/button';
+import { VisuallyHiddenText } from '@/components/styled';
 import FeatureCard from '@/components/ui/feature-card/feature-card';
 import SectionWrapper from '@/components/layout/section-wrapper/section-wrapper';
-import {
-  StyledSection,
-  SectionInner,
-  TitleWrapper,
-  StyledUl,
-  ButtonWrapper,
-  StyledLi,
-} from './styled';
+import { StyledSection, SectionInner, StyledUl, StyledLi } from './styled';
 
 interface Props {
   benefits: Benefit[];
@@ -22,11 +12,9 @@ function Benefits({ benefits }: Props) {
     <StyledSection>
       <SectionWrapper>
         <SectionInner>
-          <TitleWrapper>
-            <Title level={2} size={'medium'}>
-              Почему стоит освоить слепую печать?
-            </Title>
-          </TitleWrapper>
+          <VisuallyHiddenText as="h2">
+            Почему стоит освоить слепую печать?
+          </VisuallyHiddenText>
 
           <StyledUl>
             {benefits &&
@@ -36,12 +24,6 @@ function Benefits({ benefits }: Props) {
                 </StyledLi>
               ))}
           </StyledUl>
-
-          <ButtonWrapper>
-            <Button as={DefaultLink} isWithArrow to={'/'}>
-              Узнай, как
-            </Button>
-          </ButtonWrapper>
         </SectionInner>
       </SectionWrapper>
     </StyledSection>

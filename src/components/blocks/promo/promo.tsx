@@ -1,34 +1,26 @@
 import React from 'react';
 import Title from '@/components/ui/title/title';
 import SectionWrapper from '@/components/layout/section-wrapper/section-wrapper';
-import {
-  SectionInner,
-  StyledDescription,
-  StyledKeyboard,
-  StyledSection,
-  TitleWrapper,
-} from './styled';
+import HeroImg from '@/assets/hero-img.jpg';
+
+import { SectionInner, StyledImg, TitleWrapper } from './styled';
+import Description from '@/components/ui/description/description';
 
 function Promo() {
   return (
-    <StyledSection>
-      <SectionWrapper>
-        <SectionInner>
-          <TitleWrapper>
-            <Title level={1} size={'big'}>
-              Освой слепую печать — печатай уверенно и легко
-            </Title>
-          </TitleWrapper>
+    <SectionWrapper>
+      <SectionInner>
+        <TitleWrapper>
+          <Title level={1} size={'big'}>
+            Слепая печать.
+          </Title>
 
-          <StyledDescription>
-            Слепая печать — это способ набирать текст, не глядя на клавиатуру.
-            Ты используешь все пальцы, движения становятся автоматическими, а
-            внимание остаётся на смысле слов.
-          </StyledDescription>
-          <StyledKeyboard />
-        </SectionInner>
-      </SectionWrapper>
-    </StyledSection>
+          <Description size="big">Учитесь быстро и точно печатать.</Description>
+        </TitleWrapper>
+
+        <StyledImg src={HeroImg} />
+      </SectionInner>
+    </SectionWrapper>
   );
 }
 

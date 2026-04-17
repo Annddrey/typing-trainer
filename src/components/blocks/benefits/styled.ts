@@ -1,7 +1,10 @@
-import { Li, Ul } from '@/components/styled';
-import { StyledArticle } from '@/components/ui/feature-card/styled';
-import { Breakpoints } from '@/consts';
 import styled from 'styled-components';
+import { Li, Ul } from '@/components/styled';
+import { ImgWrapper } from '@/components/ui/feature-card/styled';
+import CircleImg from '@/assets/circle.svg?url';
+import SquareImg from '@/assets/square.svg?url';
+import Triangle from '@/assets/triangle.svg?url';
+import { Breakpoints } from '@/consts';
 
 export const StyledSection = styled.section`
   padding: 1.875rem 0;
@@ -20,41 +23,48 @@ export const SectionInner = styled.div`
   align-items: center;
 `;
 
-export const TitleWrapper = styled.div`
-  max-width: 22.1875rem;
-  margin-bottom: ${({ theme }) => theme.spacing.md};
-
-  @media (min-width: ${Breakpoints.Tablet}) {
-    margin-bottom: ${({ theme }) => theme.spacing.lg};
-  }
-
-  @media (min-width: ${Breakpoints.Desktop}) {
-    max-width: 37.5rem;
-    margin-bottom: ${({ theme }) => theme.spacing.xl};
-  }
-`;
-
 export const StyledUl = styled(Ul)`
   display: grid;
   grid-template-columns: 1fr;
-  row-gap: ${({ theme }) => theme.spacing.md};
   width: 100%;
+  gap: 40px;
 
   @media (min-width: ${Breakpoints.Tablet}) {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr 1fr 1fr;
     gap: 20px;
   }
-  @media (min-width: ${Breakpoints.Tablet}) {
-    gap: 36px;
+
+  @media (min-width: ${Breakpoints.Desktop}) {
+    gap: 40px;
   }
 `;
 
 export const StyledLi = styled(Li)`
-  display: flex;
-  flex-direction: column;
+  & > article > ${ImgWrapper}::before {
+    width: 4rem;
+    height: 4rem;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+  }
 
-  & > ${StyledArticle} {
-    flex: 1;
+  &:nth-child(3n + 1) > article > ${ImgWrapper}::before {
+    background-image: url(${SquareImg});
+  }
+
+  &:nth-child(3n + 2) > article > ${ImgWrapper}::before {
+    background-image: url(${CircleImg});
+  }
+
+  &:nth-child(3n) > article > ${ImgWrapper}::before {
+    background-image: url(${Triangle});
+  }
+
+  @media (min-width: ${Breakpoints.Desktop}) {
+    & > article > ${ImgWrapper}::before {
+      width: 6rem;
+      height: 6rem;
+    }
   }
 `;
 

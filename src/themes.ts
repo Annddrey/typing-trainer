@@ -1,7 +1,7 @@
 export const theme = {
   colors: {
-    bg: '#FAFAFA',
-    surface: '#FFFFFF',
+    bg: '#FFFFFF',
+    surface: '#F5F5F5',
 
     surfaceAlt1: '#DCFCE7',
     surfaceAlt2: '#EEF5FF',
@@ -14,16 +14,15 @@ export const theme = {
     secondaryHover: '#F4F4F4',
     secondaryLight: '#EBF4FF',
 
-    textPrimary: '#171717',
-    textSecondary: '#525252',
-    textMuted: '#737373',
+    textPrimary: '#000000',
+    textSecondary: '#999999',
+    textMuted: '#c4c4c4',
     textPrimaryDarkBg: '#FFFFFF',
 
     shadow: '#00000012',
 
-    border: '#E5E7EB',
+    border: '#EEEEEE',
     borderStrong: '#D1D5DB',
-
     buttonDark: '#0F0F0F',
     buttonDarkHover: '#16A34A',
 
@@ -49,15 +48,15 @@ export const theme = {
 
   typography: {
     titleSizes: {
-      big: '1.875rem',
-      medium: '1.5625rem',
-      small: '1.25rem',
-      verySmall: '0.9375rem',
+      big: '2.5rem',
+      medium: '2rem',
+      small: '1.5rem',
+      verySmall: '1rem',
     },
 
     titleMultipliers: {
-      tablet: 1.2,
-      desktop: 1.6,
+      mobile: 0.75,
+      tablet: 0.9,
     },
 
     fontSizes: {
@@ -87,20 +86,4 @@ export const theme = {
   },
 
   oneRem: 16,
-
-  mixsins: {
-    flexCenter: `
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    `,
-    flexCenterV: `
-      display: flex;
-      align-items: center;
-    `,
-    flexCenterH: `
-      display: flex;
-      justify-content: center;
-    `,
-  },
 };

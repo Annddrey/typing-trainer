@@ -49,8 +49,8 @@ declare module 'styled-components' {
       };
 
       titleMultipliers: {
+        mobile: number;
         tablet: number;
-        desktop: number;
       };
 
       fontSizes: {
@@ -80,11 +80,5 @@ declare module 'styled-components' {
     };
 
     oneRem: number;
-
-    mixsins: {
-      flexCenter: string;
-      flexCenterH: string;
-      flexCenterV: string;
-    };
   }
 }

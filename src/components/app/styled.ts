@@ -14,10 +14,11 @@ html, body, #root {
 
 body {
   min-height: 100vh;
-  font-family: 'Roboto', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-size: 0.875rem;
   font-weight: 400;
   line-height: 1.25;
+  letter-spacing: -0.02em;
   color: ${(props) => props.theme.colors.textSecondary};
   background-color: ${(props) => props.theme.colors.bg};
 }

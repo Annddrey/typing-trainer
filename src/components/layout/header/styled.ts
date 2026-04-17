@@ -8,8 +8,6 @@ interface Props {
 
 export const StyledHeader = styled.header`
   color: ${({ theme }) => theme.colors.textPrimary};
-  background-color: ${({ theme }) => theme.colors.surface};
-  box-shadow: 0 0.125rem 0.25rem ${({ theme }) => theme.colors.shadow};
   z-index: 1;
 
   @media (max-width: ${Breakpoints.OnlyMobile}) {
@@ -47,13 +45,12 @@ export const HeaderInner = styled.div`
     right: 0;
     grid-template-columns: 1fr;
     height: auto;
-    box-shadow: 0 2px 4px #00000012;
-    background-color: ${({ theme }) => theme.colors.surface};
   }
 `;
 
 export const LogoWrapper = styled.div`
-  ${({ theme }) => theme.mixsins.flexCenterV}
+  display: flex;
+  align-items: center;
 
   @media (max-width: ${Breakpoints.OnlyMobile}) {
     position: absolute;
@@ -73,7 +70,9 @@ export const NavButtonWrapper = styled.div`
 `;
 
 export const NavWrapper = styled.div<Props>`
-  ${({ theme }) => theme.mixsins.flexCenter}
+  display: flex;
+  justify-content: center;
+  align-items: center;
 
   @media (max-width: ${Breakpoints.OnlyMobile}) {
     display: ${({ $isActive }) => ($isActive ? 'block' : 'none')};
@@ -81,7 +80,7 @@ export const NavWrapper = styled.div<Props>`
 `;
 
 export const UserMenu = styled(Ul)<Props>`
-  display: flex;y;
+  display: flex;
   flex-direction: column;
 
   @media (max-width: ${Breakpoints.OnlyMobile}) {
@@ -90,7 +89,8 @@ export const UserMenu = styled(Ul)<Props>`
   }
 
   @media (min-width: ${Breakpoints.Tablet}) {
-    ${({ theme }) => theme.mixsins.flexCenterV}
+    display: flex;
+    align-items: center;
     justify-content: end;
     flex-direction: row;
   }

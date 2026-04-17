@@ -6,21 +6,31 @@ export const StyledArticle = styled.article`
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-bottom: ${({ theme }) => theme.spacing.md};
-  border-bottom: 0.0625rem solid ${({ theme }) => theme.colors.borderStrong};
+  gap: 1.25rem;
 
   @media (min-width: ${Breakpoints.Tablet}) {
     align-items: start;
-    padding: 2.25rem;
-    border-radius: 1.5rem;
-    border: none;
-    background-color: ${({ theme }) => theme.colors.surface};
-    box-shadow: 0 4px 12px ${({ theme }) => theme.colors.shadow};
   }
 
   @media (min-width: ${Breakpoints.Desktop}) {
-    padding: 3.125rem;
-    border-radius: 2.5rem;
+  }
+`;
+
+export const ImgWrapper = styled.div`
+  position: relative;
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  background-color: ${({ theme }) => theme.colors.surface};
+  border-radius: 1.25rem;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    overflow: hidden;
+    z-index: 0;
   }
 `;
 
@@ -41,25 +51,17 @@ export const StyledImg = styled.img`
   }
 `;
 
-export const TitleWrapper = styled.div`
-  & > * {
-    text-align: start;
-  }
+export const TextWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  text-align: start;
 `;
 
 export const Description = styled(P)`
-  margin-top: 0.625rem;
-  text-align: center;
-  line-height: 1.21;
-
-  @media (min-width: ${Breakpoints.Tablet}) {
-    margin-top: 1rem;
-    text-align: start;
-  }
+  line-height: 1.4em;
 
   @media (min-width: ${Breakpoints.Desktop}) {
-    font-size: 1.375rem;
-    text-align: start;
-    margin-top: 1.375rem;
+    font-size: 1.25rem;
   }
 `;

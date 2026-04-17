@@ -1,19 +1,17 @@
 import React from 'react';
 import Title from '../title/title';
-import { Description, StyledArticle, StyledImg, TitleWrapper } from './styled';
+import { Description, ImgWrapper, StyledArticle, TextWrapper } from './styled';
 
-function FeatureCard({ src, title, description }: Benefit) {
+function FeatureCard({ title, description }: Benefit) {
   return (
     <StyledArticle>
-      <StyledImg src={src} alt={title} />
-
-      <TitleWrapper>
-        <Title level={3} size={'verySmall'}>
+      <ImgWrapper></ImgWrapper>
+      <TextWrapper>
+        <Title level={3} size={'small'}>
           {title}
         </Title>
-      </TitleWrapper>
-
-      <Description>{description}</Description>
+        <Description>{description}</Description>
+      </TextWrapper>
     </StyledArticle>
   );
 }
