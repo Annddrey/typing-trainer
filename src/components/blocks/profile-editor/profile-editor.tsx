@@ -51,7 +51,7 @@ function ProfileEditor() {
 
       <InputField
         value={usernameInput}
-        labelText="имя пользователя"
+        labelText="Логин"
         type="text"
         required
         onChange={(evt) => {

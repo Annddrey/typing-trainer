@@ -11,7 +11,7 @@ export const StyledTextField = styled.div`
   height: 21.75rem;
   overflow-y: hidden;
   color: ${({ theme }) => theme.colors.textPrimary};
-  background-color: ${({ theme }) => theme.colors.surface};
+  background-color: ${({ theme }) => theme.colors.surfaceAlt3};
   border-radius: 2rem;
   box-shadow: 0 0 1rem ${({ theme }) => theme.colors.shadow};
   box-sizing: border-box;
@@ -26,7 +26,7 @@ export const StyledTextField = styled.div`
     top: 0;
     background: linear-gradient(
       to bottom,
-      ${({ theme }) => theme.colors.surface} 70%,
+      ${({ theme }) => theme.colors.surfaceAlt3} 70%,
       #00000000
     );
     z-index: 1;
@@ -41,7 +41,7 @@ export const StyledTextField = styled.div`
     bottom: 0;
     background: linear-gradient(
       to top,
-      ${({ theme }) => theme.colors.surface} 70%,
+      ${({ theme }) => theme.colors.surfaceAlt3} 70%,
       #00000000
     );
     z-index: 1;

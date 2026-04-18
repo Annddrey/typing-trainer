@@ -7,6 +7,7 @@ declare module 'styled-components' {
 
       surfaceAlt1: string;
       surfaceAlt2: string;
+      surfaceAlt3: string;
 
       primary: string;
       primaryHover: string;
@@ -19,6 +20,7 @@ declare module 'styled-components' {
       textPrimary: string;
       textSecondary: string;
       textMuted: string;
+      textLight: string;
       textPrimaryDarkBg: string;
 
       shadow: string;

@@ -7,7 +7,7 @@ export const StyledExerciseText = styled.div`
   padding: 0.1875rem 0.625rem;
   border-radius: 0.9375rem;
   box-shadow: 0 0 12px #0000001a;
-  background-color: ${({ theme }) => theme.colors.surface};
+  background-color: ${({ theme }) => theme.colors.surfaceAlt3};
 
   @media (min-width: ${Breakpoints.Tablet}) {
     padding: 0.5rem 1rem;

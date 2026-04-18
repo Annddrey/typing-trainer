@@ -4,7 +4,7 @@ import { Breakpoints } from '@/consts';
 import { P } from '@/components/styled';
 
 export const CardTitle = styled(Title)`
-  font-weight: 500;
+  font-weight: 700;
   color: ${({ theme }) => theme.colors.textSecondary};
 `;
 
@@ -45,10 +45,6 @@ export const AvatarWrapper = styled.div`
 export const UserNameWrapper = styled.div`
   align-self: end;
   justify-self: start;
-
-  & > ${CardTitle} {
-    font-weight: 400;
-  }
 `;
 
 export const UserEmail = styled(P)`
@@ -56,6 +52,7 @@ export const UserEmail = styled(P)`
   justify-self: start;
   font-size: 1rem;
   line-height: 1;
+  font-weight: 500;
   color: ${({ theme }) => theme.colors.textMuted};
 `;
 

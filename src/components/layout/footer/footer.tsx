@@ -1,13 +1,74 @@
-import React from 'react';
-import { P } from '@/components/styled';
-import { FooterWrapper, StyledFooter } from './styled';
+import Logo from '@/components/ui/logo/logo';
+import SectionWrapper from '../section-wrapper/section-wrapper';
+import { DefaultLink } from '@/components/styled';
+import {
+  FooterHeader,
+  FooterInner,
+  FooterNav,
+  FooterNavItem,
+  FooterNavList,
+  FooterNavWrapper,
+  StyledFooter,
+} from './styled';
 
 function Footer() {
   return (
     <StyledFooter>
-      <FooterWrapper>
-        <P style={{ margin: 'auto' }}>Сopyright</P>
-      </FooterWrapper>
+      <SectionWrapper>
+        <FooterInner>
+          <Logo />
+
+          <FooterNavWrapper>
+            <FooterNav>
+              <FooterHeader>Ресурсы</FooterHeader>
+
+              <FooterNavList>
+                <FooterNavItem>
+                  <DefaultLink to={'#'}>Инструкции</DefaultLink>
+                </FooterNavItem>
+                <FooterNavItem>
+                  <DefaultLink to={'#'}>Советы</DefaultLink>
+                </FooterNavItem>
+                <FooterNavItem>
+                  <DefaultLink to={'#'}>FAQ</DefaultLink>
+                </FooterNavItem>
+              </FooterNavList>
+            </FooterNav>
+
+            <FooterNav>
+              <FooterHeader>О проекте</FooterHeader>
+
+              <FooterNavList>
+                <FooterNavItem>
+                  <DefaultLink to={'#'}>Контакты</DefaultLink>
+                </FooterNavItem>
+                <FooterNavItem>
+                  <DefaultLink to={'#'}>Разработчик</DefaultLink>
+                </FooterNavItem>
+                <FooterNavItem>
+                  <DefaultLink to={'#'}>Новости</DefaultLink>
+                </FooterNavItem>
+              </FooterNavList>
+            </FooterNav>
+
+            <FooterNav>
+              <FooterHeader>Следите за нами</FooterHeader>
+
+              <FooterNavList>
+                <FooterNavItem>
+                  <DefaultLink to={'#'}>Telegram</DefaultLink>
+                </FooterNavItem>
+                <FooterNavItem>
+                  <DefaultLink to={'#'}>VK</DefaultLink>
+                </FooterNavItem>
+                <FooterNavItem>
+                  <DefaultLink to={'#'}>YouTube</DefaultLink>
+                </FooterNavItem>
+              </FooterNavList>
+            </FooterNav>
+          </FooterNavWrapper>
+        </FooterInner>
+      </SectionWrapper>
     </StyledFooter>
   );
 }

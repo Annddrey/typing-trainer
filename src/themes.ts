@@ -5,8 +5,9 @@ export const theme = {
 
     surfaceAlt1: '#DCFCE7',
     surfaceAlt2: '#EEF5FF',
+    surfaceAlt3: '#FFFFFF',
 
-    primary: '#16A34A',
+    primary: '#02AB37',
     primaryHover: '#15803D',
     primaryLight: '#DCFCE7',
 
@@ -17,6 +18,7 @@ export const theme = {
     textPrimary: '#000000',
     textSecondary: '#999999',
     textMuted: '#c4c4c4',
+    textLight: '#FFFFFF',
     textPrimaryDarkBg: '#FFFFFF',
 
     shadow: '#00000012',

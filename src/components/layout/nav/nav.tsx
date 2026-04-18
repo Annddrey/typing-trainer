@@ -10,14 +10,14 @@ function Nav() {
     <>
       <StyledNav>
         <StyledUl>
-          <StyledLi $isCurrentPage={AppRoute.MAIN === location.pathname}>
-            <NavLink to={AppRoute.MAIN}>Обучение</NavLink>
+          <StyledLi $isCurrentPage={AppRoute.PROFILE === location.pathname}>
+            <NavLink to={AppRoute.PROFILE}>Обучение</NavLink>
           </StyledLi>
           <StyledLi $isCurrentPage={AppRoute.PROGRAM === location.pathname}>
             <NavLink to={AppRoute.PROGRAM}>Тренажоры</NavLink>
           </StyledLi>
-          <StyledLi $isCurrentPage={AppRoute.PROFILE === location.pathname}>
-            <NavLink to={AppRoute.PROFILE}>Тестирование</NavLink>
+          <StyledLi $isCurrentPage={AppRoute.TESTING === location.pathname}>
+            <NavLink to={AppRoute.TESTING}>Тестирование</NavLink>
           </StyledLi>
         </StyledUl>
       </StyledNav>

@@ -4,7 +4,7 @@ import { DefaultLink, Li, Ul } from '@/components/styled';
 import Title from '@/components/ui/title/title';
 
 export const CardTitle = styled(Title)`
-  font-weight: 500;
+  font-weight: 700;
   color: ${({ theme }) => theme.colors.textSecondary};
 `;
 

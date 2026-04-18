@@ -45,7 +45,7 @@ function Header() {
               <Button
                 as={DefaultLink}
                 to={AppRoute.LOGIN}
-                buttonStyle="secondary"
+                buttonStyle="primary"
               >
                 <LinkImgWrapper>
                   <LogInImg aria-hidden="true" focusable="false" />

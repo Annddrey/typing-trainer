@@ -1,34 +1,71 @@
-import { P } from '@/components/styled';
+import { Li, Ul } from '@/components/styled';
 import { Breakpoints } from '@/consts';
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
+
+const LayoutStyles = css`
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+
+  @media (min-width: ${Breakpoints.Tablet}) {
+    flex-direction: row;
+  }
+`;
 
 export const StyledFooter = styled.footer`
   margin-top: auto;
-  color: ${({ theme }) => theme.colors.textPrimary};
-  z-index: 1;
-  min-height: 3.75rem;
-`;
-
-export const FooterWrapper = styled.div`
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: inherit;
-  padding: ${({ theme }) => theme.spacing.xs}
-    ${({ theme }) => theme.pageSpacing.basic};
-  box-sizing: border-box;
+  padding: 3.125rem 0;
 
   @media (min-width: ${Breakpoints.Tablet}) {
-    margin: 0 ${({ theme }) => theme.pageSpacing.tabletMargin};
-  }
-
-  @media (min-width: ${Breakpoints.Desktop}) {
-    max-width: 77.5rem;
-    margin: 0 auto;
-    width: 100%;
+    padding: 6.25rem 0;
   }
 `;
 
-export const Сopyright = styled(P)`
-  fotn-size: 16px;
+export const FooterInner = styled.div`
+  ${LayoutStyles}
+  gap: 2.5rem;
+
+  @media (min-width: ${Breakpoints.Tablet}) {
+    flex-direction: row;
+  }
+`;
+
+export const FooterNavWrapper = styled.div`
+  ${LayoutStyles}
+  gap: 2.5rem;
+
+  @media (min-width: ${Breakpoints.Tablet}) {
+    margin-left: auto;
+  }
+`;
+
+export const FooterNav = styled.nav`
+  font-size: 1rem;
+  font-weight: 500;
+`;
+
+export const FooterHeader = styled.h2`
+  font-size: inherit;
+  font-weight: inherit;
+  color: ${({ theme }) => theme.colors.textPrimary};
+  margin: 0;
+  margin-bottom: 0.625rem;
+`;
+
+export const FooterNavList = styled(Ul)`
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+`;
+
+export const FooterNavItem = styled(Li)`
+  transition: color 0.2s ease-out;
+
+  &:hover {
+    color: ${({ theme }) => theme.colors.primaryHover};
+  }
+
+  &:active {
+    color: ${({ theme }) => theme.colors.primaryLight};
+  }
 `;

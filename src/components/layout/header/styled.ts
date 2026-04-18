@@ -9,6 +9,7 @@ interface Props {
 export const StyledHeader = styled.header`
   color: ${({ theme }) => theme.colors.textPrimary};
   z-index: 1;
+  min-height: 4rem;
 
   @media (max-width: ${Breakpoints.OnlyMobile}) {
     min-height: 3.125rem;
@@ -23,19 +24,16 @@ export const HeaderWrapper = styled.div<Props>`
 
   @media (min-width: ${Breakpoints.Tablet}) {
     margin: 0 ${({ theme }) => theme.pageSpacing.tabletMargin};
-  }
-
-  @media (min-width: ${Breakpoints.Desktop}) {
-    max-width: 77.5rem;
-    margin: 0 auto;
     padding-top: 0.75rem;
     padding-bottom: 0.75rem;
+    max-width: 77.5rem;
+    margin: 0 auto;
   }
 `;
 
 export const HeaderInner = styled.div`
-  display: grid;
-  grid-template-columns: 1fr 0 4fr 1fr;
+  display: flex;
+  flex-wrap: wrap;
   height: 100%;
 
   @media (max-width: ${Breakpoints.OnlyMobile}) {
@@ -51,6 +49,7 @@ export const HeaderInner = styled.div`
 export const LogoWrapper = styled.div`
   display: flex;
   align-items: center;
+  margin-right: 1rem;
 
   @media (max-width: ${Breakpoints.OnlyMobile}) {
     position: absolute;
@@ -93,6 +92,7 @@ export const UserMenu = styled(Ul)<Props>`
     align-items: center;
     justify-content: end;
     flex-direction: row;
+    margin-left: auto;
   }
 `;
 

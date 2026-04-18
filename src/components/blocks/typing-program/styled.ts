@@ -2,7 +2,7 @@ import DropdownList from '@/components/ui/dropdown-list/dropdown-list';
 import styled from 'styled-components';
 
 export const StyledSection = styled.div`
-  padding: 0.625rem 0;
+  padding: 0.625rem 0 6.25rem;
 `;
 
 export const ProgramList = styled.ol.attrs(() => ({
