@@ -13,7 +13,7 @@ interface InputFieldProps {
   onChange?: React.ChangeEventHandler<HTMLInputElement>;
   onBlur?: React.FocusEventHandler<HTMLInputElement>;
   height?: number;
-  autocomplete?: string;
+  autocomplete?: React.HTMLInputAutoCompleteAttribute;
   min?: number;
   max?: number;
   inputmode?:

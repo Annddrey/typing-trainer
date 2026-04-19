@@ -13,8 +13,11 @@ export const checkAuth = createAsyncThunk(
       const response = await fetch('/api/users/me');
 
       if (!response.ok) return null;
+      const text = await response.text();
 
-      const user = await response.json();
+      if (!text) return null;
+
+      const user = JSON.parse(text);
       return user as User;
     } catch (error) {
       return rejectWithValue(
@@ -161,6 +164,50 @@ export const deleteAccount = createAsyncThunk(
       dispatch(userSlice.actions.setUser(null));
       dispatch(progressApi.util.resetApiState());
       dispatch(testResultsApi.util.resetApiState());
+      return null;
+    } catch (error) {
+      if (error instanceof Error) {
+        return rejectWithValue(error.message);
+      }
+      return rejectWithValue('An unknown error occurred');
+    }
+  }
+);
+
+export const forgotPassword = createAsyncThunk(
+  'user/forgotPassword',
+  async (credentials: ForgotPasswordRequest, { rejectWithValue }) => {
+    try {
+      const response = await fetch('/api/auth/password/forgot', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(credentials),
+      });
+
+      if (!response.ok) throw new Error('Update password error');
+
+      return null;
+    } catch (error) {
+      if (error instanceof Error) {
+        return rejectWithValue(error.message);
+      }
+      return rejectWithValue('An unknown error occurred');
+    }
+  }
+);
+
+export const resetPassword = createAsyncThunk(
+  'user/resetPassword',
+  async (credentials: ResetPasswordRequest, { rejectWithValue }) => {
+    try {
+      const response = await fetch('/api/auth/password/reset', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(credentials),
+      });
+
+      if (!response.ok) throw new Error('Update password error (confirm)');
+
       return null;
     } catch (error) {
       if (error instanceof Error) {

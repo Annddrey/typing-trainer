@@ -1,0 +1,49 @@
+import SectionWrapper from '@/components/layout/section-wrapper/section-wrapper';
+import { AuthTitle, AuthWrapper } from '@/components/styled';
+import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { AppRoute } from '@/consts';
+import ForgotPasswordStep1 from './forgot-password-step1';
+import ForgotPasswordStep2 from './forgot-password-step2';
+import { useAppDispatch } from '@/components/app/hooks';
+import { resetError } from '@/features/user/user-slice';
+
+function PasswordRecoveryFlow() {
+  const dispatch = useAppDispatch();
+  const navigate = useNavigate();
+  const [step, setStep] = useState<1 | 2>(1);
+  const [email, setEmail] = useState('');
+
+  useEffect(() => {
+    dispatch(resetError());
+  }, [dispatch]);
+
+  const handleStep1Success = (userEmail: string) => {
+    setEmail(userEmail);
+    setStep(2);
+  };
+
+  const handleStep2Success = () => {
+    navigate(AppRoute.LOGIN, { replace: true });
+  };
+
+  return (
+    <SectionWrapper>
+      <AuthWrapper>
+        <AuthTitle level={1}>Восстановление пароля</AuthTitle>
+
+        {step === 1 && <ForgotPasswordStep1 onSuccess={handleStep1Success} />}
+
+        {step === 2 && (
+          <ForgotPasswordStep2
+            email={email}
+            onSuccess={handleStep2Success}
+            onBack={() => setStep(1)}
+          />
+        )}
+      </AuthWrapper>
+    </SectionWrapper>
+  );
+}
+
+export default PasswordRecoveryFlow;

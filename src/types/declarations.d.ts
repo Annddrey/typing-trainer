@@ -134,4 +134,14 @@ type TestResultResponse = {
   createdAt: string;
 };
 
+type ForgotPasswordRequest = {
+  email: string;
+};
+
+type ResetPasswordRequest = {
+  email: string;
+  code: string;
+  newPassword: string;
+};
+
 type TestResult = Omit<TestResultResponse, 'id' | 'createdAt'>;

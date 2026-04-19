@@ -6,7 +6,7 @@ import { AppRoute } from '@/consts';
 import { useAppDispatch, useAppSelector } from '@/components/app/hooks';
 import { handleBlur } from '@/utils/helpers';
 import SectionWrapper from '@/components/layout/section-wrapper/section-wrapper';
-import { loginUser, logoutUser } from '@/features/user/user-slice';
+import { loginUser, logoutUser, resetError } from '@/features/user/user-slice';
 import {
   AuthForm,
   AuthTitle,
@@ -22,6 +22,10 @@ function Login() {
   const [emailInput, setEmailInput] = useState('');
   const [passwordInput, setPasswordInput] = useState('');
   const { user } = useAppSelector((state) => state.user);
+
+  useEffect(() => {
+    dispatch(resetError());
+  }, [dispatch]);
 
   //   useEffect(() => {
   //     if (user) {

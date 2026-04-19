@@ -14,7 +14,7 @@ import { useAppDispatch, useAppSelector } from './hooks';
 import { useGetUserProgressQuery } from '@/features/progress/progress-api';
 import { checkAuth } from '@/features/user/user-slice';
 import Login from '../pages/login/login';
-import ChangePassword from '../pages/change-password/change-password';
+import PasswordRecoveryFlow from '@/components/pages/password-recovery-flow/password-recovery-flow';
 
 function App() {
   const dispatch = useAppDispatch();
@@ -36,7 +36,7 @@ function App() {
           <Route path={AppRoute.EXERCISE} element={<Exercise />} />
           <Route path={AppRoute.REGISTRATION} element={<Registration />} />
           <Route path={AppRoute.LOGIN} element={<Login />} />
-          <Route path={AppRoute.PASSWORD} element={<ChangePassword />} />
+          <Route path={AppRoute.PASSWORD} element={<PasswordRecoveryFlow />} />
           <Route path={AppRoute.PROFILE} element={<Profile />} />
           <Route path={AppRoute.TESTING} element={<Testing />} />
         </Route>
