@@ -1,29 +1,29 @@
-import React, { useState } from 'react';
+import SectionWrapper from '@/components/layout/section-wrapper/section-wrapper';
 import Logo from '@/components/ui/logo/logo';
 import Nav from '@/components/layout/nav/nav';
-import NavButton from '@/components/ui/nav-button/nav-button';
-import LogInImg from '@/assets/log-in.svg';
 import Button from '@/components/ui/button/button';
-import {
-  StyledHeader,
-  HeaderWrapper,
-  LogoWrapper,
-  NavWrapper,
-  UserMenu,
-  UserMenuItem,
-  HeaderInner,
-  NavButtonWrapper,
-  LinkImgWrapper,
-} from './styled';
-import { AppRoute } from '@/consts';
 import { DefaultLink } from '@/components/styled';
+import LoginImg from '@/assets/login.svg';
+import { AppRoute } from '@/consts';
+import {
+  HeaderInner,
+  HeaderMenuWrapper,
+  LoginButtonImgWrapper,
+  LogoWrapper,
+  NavButtonWrapper,
+  NavWrapper,
+  StyledHeader,
+  UserMenuItem,
+  UserMenuList,
+} from './styled';
+import { useState } from 'react';
+import NavButton from '@/components/ui/nav-button/nav-button';
 
 function Header() {
-  const [stateMenu, setStateMenu] = useState(false);
-
+  const [isOpenedMenu, setIsOpenedMenu] = useState(true);
   return (
     <StyledHeader>
-      <HeaderWrapper $isActive={stateMenu}>
+      <SectionWrapper>
         <HeaderInner>
           <LogoWrapper>
             <Logo />
@@ -31,31 +31,33 @@ function Header() {
 
           <NavButtonWrapper>
             <NavButton
-              onClick={() => setStateMenu(!stateMenu)}
-              $isClosed={!stateMenu}
+              onClick={() => setIsOpenedMenu((prev) => !prev)}
+              isClosed={!isOpenedMenu}
             />
           </NavButtonWrapper>
 
-          <NavWrapper $isActive={stateMenu}>
-            <Nav />
-          </NavWrapper>
-
-          <UserMenu $isActive={stateMenu}>
-            <UserMenuItem>
-              <Button
-                as={DefaultLink}
-                to={AppRoute.LOGIN}
-                buttonStyle="primary"
-              >
-                <LinkImgWrapper>
-                  <LogInImg aria-hidden="true" focusable="false" />
-                </LinkImgWrapper>
-                Вход
-              </Button>
-            </UserMenuItem>
-          </UserMenu>
+          <HeaderMenuWrapper $isOpened={isOpenedMenu}>
+            <NavWrapper>
+              <Nav />
+            </NavWrapper>
+            <UserMenuList>
+              <UserMenuItem>
+                {}
+                <Button
+                  as={DefaultLink}
+                  to={AppRoute.REGISTRATION}
+                  buttonStyle="primary"
+                >
+                  <LoginButtonImgWrapper>
+                    <LoginImg />
+                  </LoginButtonImgWrapper>
+                  Вход
+                </Button>
+              </UserMenuItem>
+            </UserMenuList>
+          </HeaderMenuWrapper>
         </HeaderInner>
-      </HeaderWrapper>
+      </SectionWrapper>
     </StyledHeader>
   );
 }

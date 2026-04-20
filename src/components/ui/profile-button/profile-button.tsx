@@ -1,12 +1,11 @@
-import React from 'react';
-import ProfileImg from '@/assets/profile-button.svg';
-import { ButtonWrapper } from './styled';
+import ProfileImg from '@/assets/default-avatar.svg';
+import { StyledButton } from './styled';
 
 function ProfileButton() {
   return (
-    <ButtonWrapper>
+    <StyledButton aria-label="Меню пользователя">
       <ProfileImg aria-hidden="true" focusable="false" />
-    </ButtonWrapper>
+    </StyledButton>
   );
 }
 

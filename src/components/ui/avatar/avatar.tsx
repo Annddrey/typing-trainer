@@ -11,7 +11,7 @@ function Avatar({ width }: AvatarProps) {
   return (
     <StyledLabel $width={width}>
       <StyledImg src={DefaultAvatarImg} />
-      <VisuallyHiddenInput type="file" />
+      <VisuallyHiddenInput type="file" disabled />
     </StyledLabel>
   );
 }
