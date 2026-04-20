@@ -7,6 +7,7 @@ export const SignupButton = styled.button`
   color: ${({ theme }) => theme.colors.primary};
   text-decoration: underline;
   transition: color 0.2s ease-out;
+  margin-top: 4rem;
 
   &:hover {
     color: ${({ theme }) => theme.colors.primaryHover};
@@ -26,10 +27,10 @@ export const ButtonsWrapper = styled.div`
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 0.3125rem;
+  gap: 1rem;
   width: 100%;
 
   @media (min-width: ${Breakpoints.Desktop}) {
-    gap: 1rem;
+    gap: 3rem;
   }
 `;

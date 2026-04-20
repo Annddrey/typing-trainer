@@ -15,7 +15,7 @@ export const AuthForm = styled.form`
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.25rem;
+  gap: 1.5rem;
   max-width: 25rem;
 
   @media (min-width: ${Breakpoints.Desktop}) {

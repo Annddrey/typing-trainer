@@ -24,7 +24,7 @@ function useProgramSelectOptions() {
 
   const handleSelect = (index: number) => {
     if (index >= 0 && programs.length > 0) {
-      dispatch(selectProgram(programs[index].id));
+      dispatch(selectProgram(+layoutOptions[index].value));
     }
   };
 

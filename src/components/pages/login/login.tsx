@@ -6,7 +6,7 @@ import { AppRoute } from '@/consts';
 import { useAppDispatch, useAppSelector } from '@/components/app/hooks';
 import { handleBlur } from '@/utils/helpers';
 import SectionWrapper from '@/components/layout/section-wrapper/section-wrapper';
-import { loginUser, logoutUser, resetError } from '@/features/user/user-slice';
+import { loginUser, resetError } from '@/features/user/user-slice';
 import {
   AuthForm,
   AuthTitle,
@@ -27,11 +27,11 @@ function Login() {
     dispatch(resetError());
   }, [dispatch]);
 
-  //   useEffect(() => {
-  //     if (user) {
-  //       navigate(AppRoute.PROFILE, { replace: true });
-  //     }
-  //   }, [user, navigate]);
+  useEffect(() => {
+    if (user) {
+      navigate(AppRoute.PROFILE, { replace: true });
+    }
+  }, [user, navigate]);
 
   const validateForm = useMemo(() => {
     const newErrors = {
@@ -103,24 +103,19 @@ function Login() {
             }
           />
           <ButtonsWrapper>
-            <SignupButton as={DefaultLink} to={AppRoute.REGISTRATION}>
-              Регистрация
-            </SignupButton>
+            <Button
+              as={DefaultLink}
+              to={AppRoute.REGISTRATION}
+              buttonStyle="secondary"
+            >
+              Зарегистрироваться
+            </Button>
 
             <Button type="submit" as="button" buttonStyle="primary">
               Вход
             </Button>
           </ButtonsWrapper>
         </AuthForm>
-
-        <Button
-          type="button"
-          as="button"
-          buttonStyle="primary"
-          onClick={() => dispatch(logoutUser())}
-        >
-          Выход
-        </Button>
 
         <SignupButton as={DefaultLink} to={AppRoute.PASSWORD}>
           Забыл пароль
