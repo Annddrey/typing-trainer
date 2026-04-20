@@ -25,7 +25,7 @@ export const AuthForm = styled.form`
 `;
 
 export const AuthTitle = styled(Title)`
-  font-size: 2rem;
+  font-size: 1.75rem;
   line-height: 2rem;
   margin-bottom: 2.8125rem;
 `;

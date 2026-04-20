@@ -22,7 +22,8 @@ export const GridRow = styled.div.attrs({ role: 'row' })`
 export const GridHeader = styled.div.attrs({ role: 'columnheader' })`
   font-size: 0.75rem;
   align-self: end;
-  font-weight: 700;
+  text-align: center;
+  font-weight: 500;
 
   &:first-child {
     text-align: start;

@@ -3,8 +3,9 @@ import { AuthForm } from '@/components/styled';
 import Button from '@/components/ui/button/button';
 import InputField from '@/components/ui/input-field/input-field';
 import { resetError, resetPassword } from '@/features/user/user-slice';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { ButtonsWrapper } from '../registration/styled';
+import { handleBlur } from '@/utils/helpers';
 
 interface ForgotPasswordStep2Props {
   email: string;
@@ -21,6 +22,7 @@ function ForgotPasswordStep2({
   const [code, setCode] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const { isLoading, error } = useAppSelector((state) => state.user);
+  const [touched, setTouched] = useState({ newPassword: false });
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -37,6 +39,20 @@ function ForgotPasswordStep2({
     dispatch(resetError());
     onBack();
   };
+
+  const validateForm = useMemo(() => {
+    const newErrors = {
+      passwordError: '',
+    };
+
+    if (!newPassword) {
+      newErrors.passwordError = 'Пароль обязателен';
+    } else if (newPassword.length < 6) {
+      newErrors.passwordError = 'Пароль минимум 6 символов';
+    }
+
+    return newErrors;
+  }, [newPassword]);
 
   return (
     <AuthForm
@@ -67,6 +83,8 @@ function ForgotPasswordStep2({
         required
         height={36}
         onChange={(evt) => setNewPassword(evt.target.value)}
+        onBlur={() => handleBlur('newPassword', setTouched)}
+        errorText={touched.newPassword ? validateForm.passwordError : undefined}
       />
 
       {error && <div style={{ color: 'red' }}>{error}</div>}
@@ -76,7 +94,11 @@ function ForgotPasswordStep2({
           Назад
         </Button>
 
-        <Button type="submit" buttonStyle="primary">
+        <Button
+          type="submit"
+          buttonStyle="primary"
+          disabled={isLoading || validateForm.passwordError !== ''}
+        >
           {isLoading ? 'Сохранение...' : 'Сменить пароль'}
         </Button>
       </ButtonsWrapper>

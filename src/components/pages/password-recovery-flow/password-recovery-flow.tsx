@@ -5,18 +5,20 @@ import { useNavigate } from 'react-router-dom';
 import { AppRoute } from '@/consts';
 import ForgotPasswordStep1 from './forgot-password-step1';
 import ForgotPasswordStep2 from './forgot-password-step2';
-import { useAppDispatch } from '@/components/app/hooks';
+import { useAppDispatch, useAppSelector } from '@/components/app/hooks';
 import { resetError } from '@/features/user/user-slice';
 
 function PasswordRecoveryFlow() {
   const dispatch = useAppDispatch();
+  const user = useAppSelector((state) => state.user.user);
   const navigate = useNavigate();
   const [step, setStep] = useState<1 | 2>(1);
   const [email, setEmail] = useState('');
 
   useEffect(() => {
     dispatch(resetError());
-  }, [dispatch]);
+    if (user) navigate(AppRoute.PROFILE, { replace: true });
+  }, [dispatch, navigate, user]);
 
   const handleStep1Success = (userEmail: string) => {
     setEmail(userEmail);
