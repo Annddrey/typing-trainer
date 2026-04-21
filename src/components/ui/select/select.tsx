@@ -1,4 +1,5 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
+import { useTheme } from 'styled-components';
 import {
   DropdownImg,
   OptionItem,
@@ -6,7 +7,6 @@ import {
   SelectContainer,
   SelectTrigger,
 } from './styled';
-import { useTheme } from 'styled-components';
 
 interface SelectProps {
   name: string;

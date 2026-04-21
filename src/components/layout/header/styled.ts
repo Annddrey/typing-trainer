@@ -66,6 +66,8 @@ export const UserMenuList = styled(Ul)`
 
 export const UserMenuItem = styled(Li)``;
 
+export const ProfileListItem = styled.span``;
+
 export const LoginButtonImgWrapper = styled.span`
   height: auto;
   width: 0.75rem;

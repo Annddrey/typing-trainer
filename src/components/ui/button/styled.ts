@@ -56,46 +56,52 @@ const baseStyles = css`
 
 const PrimaryButtonStyles = css`
   ${baseStyles}
-  color: ${({ theme }) => theme.colors.textPrimaryDarkBg};
-  background-color: ${({ theme }) => theme.colors.primary};
 
-  & > ${SpanForArrow} {
-    color: inherit;
-  }
+  && {
+    color: ${({ theme }) => theme.colors.textPrimaryDarkBg};
+    background-color: ${({ theme }) => theme.colors.primary};
 
-  &:hover {
-    background-color: ${({ theme }) => theme.colors.primaryHover};
-  }
+    & > ${SpanForArrow} {
+      color: inherit;
+    }
 
-  &:active:not(:disabled) {
-    background-color: ${({ theme }) => theme.colors.primaryLight};
+    &:hover {
+      background-color: ${({ theme }) => theme.colors.primaryHover};
+    }
+
+    &:active:not(:disabled) {
+      background-color: ${({ theme }) => theme.colors.primaryLight};
+    }
   }
 `;
 
 const SecondaryButtonStyles = css`
   ${baseStyles}
-  color: ${({ theme }) => theme.colors.primary};
-  border: 0.125rem solid ${({ theme }) => theme.colors.primary};
-  background-color: #00000000;
-  padding: 0.5rem 1rem;
 
-  & > ${SpanForArrow} {
-    color: inherit;
-  }
-
-  &:hover {
-    color: ${({ theme }) => theme.colors.primaryHover};
-    border-color: ${({ theme }) => theme.colors.primaryHover};
-  }
-
-  &:active:not(:disabled) {
-    color: ${({ theme }) => theme.colors.primaryLight};
-    border-color: ${({ theme }) => theme.colors.primaryLight};
+  && {
+    color: ${({ theme }) => theme.colors.primary};
+    border: 0.125rem solid ${({ theme }) => theme.colors.primary};
     background-color: #00000000;
-  }
+    padding: 0.5rem 1rem;
 
-  @media (min-width: ${Breakpoints.Desktop}) {
-    padding: 0.625rem 1.125rem;
+    & > ${SpanForArrow} {
+      color: inherit;
+    }
+
+    &:hover {
+      color: ${({ theme }) => theme.colors.primaryHover};
+      border-color: ${({ theme }) => theme.colors.primaryHover};
+    }
+
+    &:active:not(:disabled) {
+      color: ${({ theme }) => theme.colors.primaryLight};
+      border-color: ${({ theme }) => theme.colors.primaryLight};
+      background-color: #00000000;
+    }
+
+    @media (min-width: ${Breakpoints.Desktop}) {
+      padding: 0.625rem 1.125rem;
+    }
   }
 `;
 

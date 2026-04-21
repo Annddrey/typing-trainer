@@ -19,7 +19,7 @@ function useProgramSelectOptions() {
       : [];
 
   let selectedIndex: number | undefined = currentProgram
-    ? programs.findIndex((program) => program.id === currentProgram.id)
+    ? layoutOptions.findIndex((option) => +option.value === currentProgram.id)
     : -1;
 
   const handleSelect = (index: number) => {

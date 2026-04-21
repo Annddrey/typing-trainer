@@ -20,26 +20,24 @@ import { useState } from 'react';
 import NavButton from '@/components/ui/nav-button/nav-button';
 import { useAppDispatch, useAppSelector } from '@/components/app/hooks';
 import ProfileButton from '@/components/ui/profile-button/profile-button';
-import Dropdown from '@/components/ui/dropdown/dropdown';
+import Dropdown, { MenuItem } from '@/components/ui/dropdown/dropdown';
 import { logoutUser } from '@/features/user/user-slice';
 
 function Header() {
   const dispatch = useAppDispatch();
   const user = useAppSelector((state) => state.user.user);
   const [isOpenedMenu, setIsOpenedMenu] = useState(false);
-  const profileButton = <ProfileButton />;
+  const profileButton = <ProfileButton isButton={false} />;
 
-  const userMenu = [
-    <DefaultLink key={'profile'} to={AppRoute.PROFILE}>
-      Профиль
-    </DefaultLink>,
-    <Button
-      key={'logout'}
-      buttonStyle="primary"
-      onClick={() => dispatch(logoutUser())}
-    >
-      Выйти
-    </Button>,
+  const userMenu: MenuItem[] = [
+    {
+      children: 'Профиль',
+      to: AppRoute.PROFILE,
+    },
+    {
+      children: 'Выйти',
+      onClick: () => dispatch(logoutUser()),
+    },
   ];
 
   return (
