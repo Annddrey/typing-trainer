@@ -1,5 +1,6 @@
 export const AppRoute = {
   MAIN: '/',
+  THEORY: '/theory',
   PROGRAM: '/program',
   EXERCISE: '/exercise',
   REGISTRATION: '/registration',

@@ -15,6 +15,7 @@ import { useGetUserProgressQuery } from '@/features/progress/progress-api';
 import { checkAuth } from '@/features/user/user-slice';
 import Login from '../pages/login/login';
 import PasswordRecoveryFlow from '@/components/pages/password-recovery-flow/password-recovery-flow';
+import Theory from '../pages/theory/theory';
 
 function App() {
   const dispatch = useAppDispatch();
@@ -32,6 +33,7 @@ function App() {
       <Routes>
         <Route path={AppRoute.MAIN} element={<PageWrapper />}>
           <Route index element={<MainPage />} />
+          <Route path={AppRoute.THEORY} index element={<Theory />} />
           <Route path={AppRoute.PROGRAM} element={<Program />} />
           <Route path={AppRoute.EXERCISE} element={<Exercise />} />
           <Route path={AppRoute.REGISTRATION} element={<Registration />} />

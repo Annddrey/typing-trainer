@@ -19,4 +19,5 @@ export const SectionInner = styled.div`
 export const Text = styled(P)`
   width: 17.5rem;
   text-align: center;
+  color: ${({ theme }) => theme.colors.textSecondary};
 `;

@@ -1,3 +1,4 @@
+import { Breakpoints } from '@/consts';
 import { createGlobalStyle } from 'styled-components';
 
 export const GlobalStyle = createGlobalStyle`
@@ -17,10 +18,18 @@ body {
   font-family: 'Inter', sans-serif;
   font-size: 0.875rem;
   font-weight: 400;
-  line-height: 1.25;
+  line-height: 1.5;
   letter-spacing: -0.02em;
-  color: ${(props) => props.theme.colors.textSecondary};
+  color: ${(props) => props.theme.colors.textPrimary};
   background-color: ${(props) => props.theme.colors.bg};
+
+  @media (min-width: ${Breakpoints.Tablet}) {
+    font-size: 1rem;
+  }
+
+  @media (min-width: ${Breakpoints.Desktop}) {
+    font-size: 1.125rem;
+  }
 }
 
 #root {

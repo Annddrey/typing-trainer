@@ -6,8 +6,8 @@ interface DescriptionProps {
   children: React.ReactNode;
 }
 
-function Description({ size, children }: DescriptionProps) {
+function TitleDescription({ size, children }: DescriptionProps) {
   return <StyledDescription $size={size}>{children}</StyledDescription>;
 }
 
-export default Description;
+export default TitleDescription;

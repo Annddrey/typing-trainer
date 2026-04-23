@@ -7,8 +7,8 @@ export const KeyRowsList = styled(Ul)`
   flex-direction: column;
   width: 18.75rem;
   gap: 0.1168rem;
-  font-weight: 700;
-  color: ${({ theme }) => theme.colors.textLight};
+  font-weight: 500;
+  color: #5f5f5f;
 
   @media (min-width: ${Breakpoints.Tablet}) {
     width: 43rem;

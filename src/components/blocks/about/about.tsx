@@ -1,7 +1,7 @@
 import SectionWrapper from '@/components/layout/section-wrapper/section-wrapper';
 import { Br, HeadingWrapper, Sectioninner } from './styled';
 import Title from '@/components/ui/title/title';
-import Description from '@/components/ui/description/description';
+import TitleDescription from '@/components/ui/title-description/title-description';
 
 function About() {
   return (
@@ -14,11 +14,11 @@ function About() {
             быстроты и точности набора <Br />
             текста без зрительного контроля.
           </Title>
-          <Description size="medium">
+          <TitleDescription size="medium">
             Освойте навык, который <Br />
             поможет вам работать быстрее, <Br />
             эффективнее и с меньшим стрессом.
-          </Description>
+          </TitleDescription>
         </HeadingWrapper>
       </Sectioninner>
     </SectionWrapper>

@@ -50,7 +50,7 @@ function Dropdown({ trigger, menuItems }: DropdownProps) {
   const closeMenu = () => {
     setIsOpen(false);
     setActiveIndex(null);
-    triggerRef.current?.focus(); // 🔥 возврат фокуса
+    triggerRef.current?.focus({ preventScroll: true });
   };
 
   const handleTriggerKeyDown = (e: KeyboardEvent) => {

@@ -60,6 +60,7 @@ export const FooterNavList = styled(Ul)`
 
 export const FooterNavItem = styled(Li)`
   transition: color 0.2s ease-out;
+  color: ${({ theme }) => theme.colors.textSecondary};
 
   &:hover {
     color: ${({ theme }) => theme.colors.primaryHover};

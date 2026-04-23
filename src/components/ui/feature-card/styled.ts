@@ -60,6 +60,7 @@ export const TextWrapper = styled.div`
 
 export const Description = styled(P)`
   line-height: 1.4em;
+  color: ${({ theme }) => theme.colors.textSecondary};
 
   @media (min-width: ${Breakpoints.Desktop}) {
     font-size: 1.25rem;

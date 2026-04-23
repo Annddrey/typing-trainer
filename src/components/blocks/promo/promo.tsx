@@ -4,7 +4,7 @@ import SectionWrapper from '@/components/layout/section-wrapper/section-wrapper'
 import HeroImg from '@/assets/hero-img.jpg';
 
 import { SectionInner, StyledImg, TitleWrapper } from './styled';
-import Description from '@/components/ui/description/description';
+import TitleDescription from '@/components/ui/title-description/title-description';
 
 function Promo() {
   return (
@@ -15,7 +15,9 @@ function Promo() {
             Слепая печать.
           </Title>
 
-          <Description size="big">Учитесь быстро и точно печатать.</Description>
+          <TitleDescription size="big">
+            Учитесь быстро и точно печатать.
+          </TitleDescription>
         </TitleWrapper>
 
         <StyledImg src={HeroImg} />
