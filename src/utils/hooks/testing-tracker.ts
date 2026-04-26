@@ -2,17 +2,19 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { setDelayedState, setTimedState } from '@/utils/helpers';
 
 interface TestingTrackerProps {
-  strings: string[];
+  words: string[];
   timeMs: number;
   layoutId: number;
+  isInputEnabled: boolean;
   onTypo?: () => void;
   onComplete?: (_result: TestResult) => void;
 }
 
 function useTestingTracker({
-  strings,
+  words,
   timeMs,
   layoutId,
+  isInputEnabled,
   onTypo,
   onComplete,
 }: TestingTrackerProps) {
@@ -37,9 +39,10 @@ function useTestingTracker({
       clearTimeout(pressKeyTimerRef.current);
       pressKeyTimerRef.current = null;
     }
-  }, [strings]);
+  }, [words]);
 
   const statesRef = useRef({
+    isInputEnabled,
     targetSymbolCoordinates,
     accuracy,
     isTimeOut,
@@ -48,6 +51,7 @@ function useTestingTracker({
 
   useEffect(() => {
     statesRef.current = {
+      isInputEnabled,
       targetSymbolCoordinates,
       accuracy,
       isTimeOut,
@@ -57,12 +61,12 @@ function useTestingTracker({
 
   useEffect(() => {
     const currentStates = statesRef.current;
-    const [strIndex, symbolIndex] = currentStates.targetSymbolCoordinates;
+    const [wordIndex, symbolIndex] = currentStates.targetSymbolCoordinates;
 
     let typedCount = 0;
-    for (const [i, str] of strings.entries()) {
-      if (i < strIndex) typedCount += str.length;
-      else if (i === strIndex) {
+    for (const [i, str] of words.entries()) {
+      if (i < wordIndex) typedCount += str.length;
+      else if (i === wordIndex) {
         typedCount += symbolIndex;
         break;
       }
@@ -80,14 +84,17 @@ function useTestingTracker({
     if (isTimeOut) {
       if (onComplete) onComplete({ layoutId, accuracy, cpm });
     }
-  }, [isTimeOut, onComplete, strings, timeMs, layoutId]);
+  }, [isTimeOut, onComplete, words, timeMs, layoutId]);
 
   const handleKeydown = useCallback(
     (evt: KeyboardEvent) => {
       const pressedKey = evt.key;
       const currentStates = statesRef.current;
-      const [strIndex, symbolIndex] = currentStates.targetSymbolCoordinates;
-      const currentStr = strings[strIndex];
+
+      if (!currentStates.isInputEnabled) return;
+
+      const [wordIndex, symbolIndex] = currentStates.targetSymbolCoordinates;
+      const currentWord = words[wordIndex];
 
       if (pressedKey === ' ') evt.preventDefault();
 
@@ -95,11 +102,11 @@ function useTestingTracker({
       if (pressedKey.length !== 1 && pressedKey !== 'Enter') return;
 
       const isCorrectKey =
-        pressedKey === currentStr[symbolIndex] ||
-        (pressedKey === 'Enter' && currentStr[symbolIndex] === '\n');
+        pressedKey === currentWord[symbolIndex] ||
+        (pressedKey === 'Enter' && currentWord[symbolIndex] === '\n');
 
       if (isCorrectKey) {
-        if (strIndex === 0 && symbolIndex === 0) {
+        if (wordIndex === 0 && symbolIndex === 0) {
           typingTimerRef.current = setDelayedState<boolean>(
             setIsTimeOut,
             true,
@@ -118,18 +125,20 @@ function useTestingTracker({
         if (!currentStates.isTimeOut) {
           const nextSymbolIndex = symbolIndex + 1;
 
-          if (nextSymbolIndex < currentStr.length) {
+          if (nextSymbolIndex < currentWord.length) {
             setTargetSymbolCoordinates((prev) => [prev[0], nextSymbolIndex]);
-          } else if (strIndex + 1 < strings.length) {
-            setTargetSymbolCoordinates([strIndex + 1, 0]);
+          } else if (wordIndex + 1 < words.length) {
+            setTargetSymbolCoordinates([wordIndex + 1, 0]);
           }
         }
-      } else if (!(strIndex === 0 && symbolIndex === 0)) {
+      } else if (!(wordIndex === 0 && symbolIndex === 0)) {
         numberTyposRef.current += 1;
+        if (onTypo) onTypo();
+      } else {
         if (onTypo) onTypo();
       }
     },
-    [strings, timeMs, onTypo]
+    [words, timeMs, onTypo]
   );
 
   const reset = useCallback(() => {

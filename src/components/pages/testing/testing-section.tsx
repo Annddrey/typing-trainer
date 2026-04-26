@@ -1,11 +1,11 @@
 import SVGButton from '@/components/ui/svg-button/svg-button';
 import Select from '@/components/ui/select/select';
-import TextField from '@/components/ui/text-field/text-field';
+import StyledTestText from '@/components/ui/typing-text/test-text';
 import ResetImg from '@/assets/reset.svg';
 import { usePopupController, useProgramSelectOptions } from '@/utils/hooks';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useAppDispatch, useAppSelector } from '@/components/app/hooks';
-import { wrapText } from '@/utils/helpers';
+import { textSeparation } from '@/utils/helpers';
 import useTestingTracker from '@/utils/hooks/testing-tracker';
 import { useSaveTestResultMutation } from '@/features/test-results/test-results-api';
 import { fetchNewText } from '@/features/testing/testing-slice';
@@ -27,8 +27,9 @@ function TestingSection({ programId }: TestingSectionProps) {
   const [isInputEnabled, setIsInputEnabled] = useState(true);
   const lang = useAppSelector((state) => state.programs.currentProgramLang);
   const currentText = useAppSelector((state) => state.testing.currentText);
-  const text = useMemo(() => wrapText(currentText, 35), [currentText]);
+  const text = useMemo(() => textSeparation(currentText, 35), [currentText]);
   const [saveTestResult] = useSaveTestResultMutation();
+  const errorAnimControls = useRef<TypingTextRef>(null);
   const { layoutOptions, handleSelect, selectedIndex } =
     useProgramSelectOptions();
 
@@ -48,11 +49,16 @@ function TestingSection({ programId }: TestingSectionProps) {
     [saveTestResult, setIsInputEnabled, setIsResultPopup]
   );
 
+  const handleTypo = useCallback(() => {
+    errorAnimControls.current?.triggerErrorAnimation();
+  }, []);
   const { accuracy, cpm, targetSymbolCoordinates, isPressedKey, reset } =
     useTestingTracker({
-      strings: text,
+      words: text,
       timeMs: 10000,
       layoutId: programId,
+      isInputEnabled,
+      onTypo: handleTypo,
       onComplete: handleCompletion,
     });
 
@@ -94,10 +100,11 @@ function TestingSection({ programId }: TestingSectionProps) {
           </SelectLayoutWrapper>
         </ControlOptionsWrapper>
 
-        <TextField
-          currentStr={targetSymbolCoordinates[0]}
+        <StyledTestText
+          ref={errorAnimControls}
+          currentWord={targetSymbolCoordinates[0]}
           currentSymbol={targetSymbolCoordinates[1]}
-          strings={text}
+          words={text}
           isCursorBlinks={!isPressedKey && isInputEnabled}
         />
       </TestingSectionStyled>

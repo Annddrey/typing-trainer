@@ -82,10 +82,10 @@ function useTypingTracker({
       const current = statesRef.current;
       const pressedKey = evt.key;
       const expectedChar = current.remainingText[0];
+      if (!current.isInputEnabled) return;
 
       if (pressedKey === ' ') evt.preventDefault();
 
-      if (!current.isInputEnabled) return;
       if (evt.ctrlKey || evt.altKey || evt.metaKey) return;
 
       if (pressedKey.length !== 1 && pressedKey !== 'Enter') return;

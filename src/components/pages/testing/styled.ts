@@ -60,7 +60,7 @@ export const TableWrapper = styled.div`
 export const GridTable = styled.div.attrs({ role: 'table' })`
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  border: 0.125rem solid ${({ theme }) => theme.colors.border};
+  border: 0.0625rem solid ${({ theme }) => theme.colors.border};
   border-radius: 2rem;
   overflow: hidden;
   font-size: 0.75rem;
@@ -88,10 +88,10 @@ export const GridRow = styled.div.attrs({ role: 'row' })`
   }
 
   &:nth-child(odd) > * {
-    background-color: ${({ theme }) => theme.colors.bg};
+    background-color: ${({ theme }) => theme.colors.surface};
   }
   &:nth-child(even) > * {
-    background-color: ${({ theme }) => theme.colors.surface};
+    background-color: ${({ theme }) => theme.colors.surfaceAlt3};
   }
 
   @media (min-width: ${Breakpoints.Desktop}) {

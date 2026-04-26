@@ -1,11 +1,11 @@
-import React, { forwardRef, useImperativeHandle } from 'react';
+import { forwardRef, useImperativeHandle } from 'react';
 import { useTheme } from 'styled-components';
 import { useAnimationControls } from 'motion/react';
-import TextCursor from '../text-cursor/text-cursor';
+import TextCursor from '@/components/ui/text-cursor/text-cursor';
 import {
   CompletedText,
+  ExerciseTextField,
   StyledExerciseText,
-  Text,
   TargetSymbol,
   ErrorHighlight,
 } from './styled';
@@ -16,14 +16,14 @@ interface ExerciseTextProps {
   isCursorBlinks: boolean;
 }
 
-const ExerciseText = forwardRef<ExerciseTextRef, ExerciseTextProps>(
+const ExerciseText = forwardRef<TypingTextRef, ExerciseTextProps>(
   function ExerciseText({ completedText, remainingText, isCursorBlinks }, ref) {
     const targetSymbolErrorAnimation = useAnimationControls();
     const errorHighlightAnimation = useAnimationControls();
-    const theme = useTheme();
-    const INITIAL_COLOR = theme.colors.textPrimary;
     const targetSymbol = remainingText[0];
     const remainingT = remainingText.slice(1);
+    const theme = useTheme();
+    const INITIAL_COLOR = theme.colors.textPrimary;
 
     useImperativeHandle(ref, () => ({
       triggerErrorAnimation: () => {
@@ -41,8 +41,8 @@ const ExerciseText = forwardRef<ExerciseTextRef, ExerciseTextProps>(
     }));
 
     return (
-      <StyledExerciseText>
-        <Text>
+      <ExerciseTextField>
+        <StyledExerciseText>
           <CompletedText>{completedText}</CompletedText>
           <TargetSymbol animate={targetSymbolErrorAnimation}>
             <TextCursor
@@ -55,12 +55,12 @@ const ExerciseText = forwardRef<ExerciseTextRef, ExerciseTextProps>(
               }}
               $isBlink={isCursorBlinks}
             />
-            {targetSymbol}
             <ErrorHighlight animate={errorHighlightAnimation} />
+            {targetSymbol}
           </TargetSymbol>
           {remainingT}
-        </Text>
-      </StyledExerciseText>
+        </StyledExerciseText>
+      </ExerciseTextField>
     );
   }
 );

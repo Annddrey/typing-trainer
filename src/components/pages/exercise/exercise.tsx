@@ -3,7 +3,7 @@ import ResetButtonImg from '@/assets/reset.svg';
 import SettingsButtonImg from '@/assets/settings.svg';
 import ExerciseResult from '@/components/blocks/exercise-result/exercise-result';
 import SectionWrapper from '@/components/layout/section-wrapper/section-wrapper';
-import ExerciseText from '@/components/ui/exercise-text/exercise-text';
+import StyledExerciseText from '@/components/ui/typing-text/exercise-text';
 import LoadingLine from '@/components/ui/loading-line/loading-line';
 import SVGButton from '@/components/ui/svg-button/svg-button';
 import Keyboard from '@/components/ui/keyboard/keyboard';
@@ -50,7 +50,7 @@ function Exercise() {
     noMistakes: false,
     targetSpeed: false,
   });
-  const errorAnimControls = useRef<ExerciseTextRef>(null);
+  const errorAnimControls = useRef<TypingTextRef>(null);
   const resultsPopupRef = useRef<HTMLDialogElement>(null);
   const settingsPopupRef = useRef<HTMLDialogElement>(null);
   const [saveProgress] = useSaveExerciseProgressMutation();
@@ -219,7 +219,7 @@ function Exercise() {
             </ControlOptionsList>
 
             <ExerciseTextWrapper>
-              <ExerciseText
+              <StyledExerciseText
                 ref={errorAnimControls}
                 completedText={completedText}
                 remainingText={remainingText}

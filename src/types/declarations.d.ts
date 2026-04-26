@@ -66,7 +66,7 @@ type Exercise = {
   goals: ExerciseGoals;
 };
 
-type ExerciseTextRef = {
+type TypingTextRef = {
   triggerErrorAnimation: () => void;
 };
 

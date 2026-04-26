@@ -70,6 +70,7 @@ export const ProfileListItem = styled.span``;
 
 export const LoginButtonImgWrapper = styled.span`
   height: auto;
-  width: 0.75rem;
+  width: 1rem;
   margin-right: 0.625rem;
+  line-height: 0;
 `;
