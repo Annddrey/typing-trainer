@@ -1,5 +1,6 @@
 import styled from 'styled-components';
 import { Li, P, Ul } from '@/components/styled';
+import { Breakpoints } from '@/consts';
 
 export const StyledHeader = styled.header`
   padding: 5rem 0 2.5rem;
@@ -64,35 +65,54 @@ export const StyledLi = styled(Li)`
 export const KeyBoardShowCase = styled.div`
   display: flex;
   justify-content: center;
-  gap: 0.625rem;
+  gap: 0.25rem;
   margin: 3rem 0;
   flex-wrap: wrap;
+
+  @media (min-width: ${Breakpoints.Tablet}) {
+    gap: 0.625rem;
+  }
 `;
 
 export const Key = styled.div`
-  width: 4rem;
-  height: 4rem;
+  width: 2rem;
+  height: 2rem;
   background-color: ${({ theme }) => theme.colors.surface};
   border: 0.125rem solid ${({ theme }) => theme.colors.borderStrong};
-  border-radius: 1.125rem;
+  border-radius: 0.75rem;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   color: #2c3e50;
   position: relative;
+
+  @media (min-width: ${Breakpoints.Tablet}) {
+    width: 4rem;
+    height: 4rem;
+    border-radius: 1.125rem;
+  }
 `;
 
 export const EngKeySimbol = styled.span`
-  font-size: 1.4rem;
+  font-size: 0.75rem;
   font-weight: 700;
   line-height: 1;
+
+  @media (min-width: ${Breakpoints.Tablet}) {
+    font-size: 1.4rem;
+  }
 `;
 
 export const RusKeySimbol = styled.span`
-  font-size: 0.85rem;
+  font-size: 0.5rem;
   color: #7f8c8d;
-  margin-top: 0.125px;
+  margin-top: 0.0625rem;
+
+  @media (min-width: ${Breakpoints.Tablet}) {
+    font-size: 0.85rem;
+    margin-top: 0.125rem;
+  }
 `;
 
 export const KeyBump = styled(Key)`
@@ -102,11 +122,19 @@ export const KeyBump = styled(Key)`
   &::after {
     content: '';
     position: absolute;
-    bottom: 0.375rem;
-    width: 1.5rem;
-    height: 0.25rem;
+    bottom: 0.1875rem;
+    width: 1rem;
+    height: 0.125rem;
     background-color: ${({ theme }) => theme.colors.primary};
     border-radius: 0.125rem;
+  }
+
+  @media (min-width: ${Breakpoints.Tablet}) {
+    &::after {
+      width: 1.5rem;
+      height: 0.25rem;
+      bottom: 0.375rem;
+    }
   }
 `;
 
@@ -120,7 +148,6 @@ export const ImportantBox = styled.div`
 
   & p {
     margin: 0;
-    font-size:;
   }
 `;
 
