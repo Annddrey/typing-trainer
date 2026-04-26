@@ -9,9 +9,16 @@ import { useDispatch } from 'react-redux';
 interface ProgramSectionProps {
   programId: number;
   exerciseId: number;
+  number: number;
+  name: string;
 }
 
-function ProgramItem({ programId, exerciseId }: ProgramSectionProps) {
+function ProgramItem({
+  programId,
+  exerciseId,
+  number,
+  name,
+}: ProgramSectionProps) {
   const dispatch = useDispatch();
   const progress = useAppSelector((state) =>
     selectExerciseProgress(state, programId, exerciseId)
@@ -20,6 +27,7 @@ function ProgramItem({ programId, exerciseId }: ProgramSectionProps) {
     <DefaultLink
       to={AppRoute.EXERCISE}
       onClick={() => dispatch(setCurrentExerciseId(exerciseId))}
+      aria-label={`Открыть упражнение ${number}, ${name}`}
     >
       <AchievementRings
         oneRing={progress.minMistakes}

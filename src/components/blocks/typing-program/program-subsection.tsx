@@ -33,7 +33,12 @@ function ProgramSubsection({
       {subsection.exercises.map((exercise, ei) => {
         return (
           <Li key={`${subsection.id}-${ei}`}>
-            <ProgramItem programId={programId} exerciseId={exercise.id} />
+            <ProgramItem
+              programId={programId}
+              exerciseId={exercise.id}
+              number={ei + 1}
+              name={`${subsection.name}`}
+            />
           </Li>
         );
       })}

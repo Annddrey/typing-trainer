@@ -1,20 +1,13 @@
 import styled from 'styled-components';
-import { StyledTitle } from '../title/styled';
-
-interface DropdownListProps {
-  $height?: number;
-  $isOpen: boolean;
-}
-
-interface DropdownListWrapperProps {
-  $bgColor?: string;
-  $height?: number;
-  $isShadow?: boolean;
-}
+import { StyledTitle } from '@/components/ui/title/styled';
 
 const defaultHeight = 55;
 
-export const DropdownListWrapper = styled.div<DropdownListWrapperProps>`
+export const DropdownListWrapper = styled.div<{
+  $bgColor?: string;
+  $height?: number;
+  $isShadow?: boolean;
+}>`
   position: relative;
   overflow: hidden;
   border-radius: ${({ theme, $height: height }) =>
@@ -69,7 +62,10 @@ export const TitleWrapper = styled.div<{ $progress: number; $height: number }>`
   }
 `;
 
-export const ListWrapper = styled.div<DropdownListProps>`
+export const ListWrapper = styled.div<{
+  $height?: number;
+  $isOpen: boolean;
+}>`
   z-index: 0;
   display: grid;
   grid-template-rows: 0fr;
@@ -86,7 +82,10 @@ export const ListWrapper = styled.div<DropdownListProps>`
 
 export const StyledDropdownList = styled.ol.attrs(() => ({
   role: 'list',
-}))<DropdownListProps>`
+}))<{
+  $height?: number;
+  $isOpen: boolean;
+}>`
   list-style-type: none;
   padding: 0;
   margin: 0;
@@ -107,7 +106,10 @@ export const StyledDropdownList = styled.ol.attrs(() => ({
       : ''}
 `;
 
-export const DropdownButton = styled.button<DropdownListProps>`
+export const DropdownButton = styled.button<{
+  $height?: number;
+  $isOpen: boolean;
+}>`
   border: 0;
   padding: 0.5rem;
   margin-right: -0.5rem;

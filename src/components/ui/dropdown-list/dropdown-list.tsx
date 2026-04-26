@@ -1,4 +1,4 @@
-import React, { useState, useId } from 'react';
+import React, { useState, useId, useContext } from 'react';
 import DropdownButtonImg from '@/assets/dropdown-button.svg';
 import Title, { HeadingTag } from '@/components/ui/title/title';
 import {
@@ -20,6 +20,8 @@ interface DropdownListProps {
   progress?: number;
 }
 
+const DropdownContext = React.createContext(true);
+
 function DropdownList({
   title,
   titleLevel,
@@ -30,7 +32,10 @@ function DropdownList({
   className,
   progress = 0.01,
 }: DropdownListProps) {
-  const [listState, SetState] = useState(false);
+  const parentOpen = useContext(DropdownContext);
+  const [isOpen, SetIsOpen] = useState(false);
+
+  const isVisible = parentOpen && isOpen;
 
   const baseId = useId();
   const titleId = `${baseId}-title`;
@@ -46,45 +51,44 @@ function DropdownList({
   }
 
   return (
-    <DropdownListWrapper
-      $height={height}
-      $isShadow={isShadow}
-      $bgColor={bgColor}
-      role="region"
-      aria-label="Выпадающий список"
-    >
-      <TitleWrapper $height={height} $progress={progress}>
-        <Title id={titleId} size={'verySmall'} level={titleLevel}>
-          {title}
-        </Title>
+    <DropdownContext.Provider value={isVisible}>
+      <DropdownListWrapper
+        $height={height}
+        $isShadow={isShadow}
+        $bgColor={bgColor}
+        aria-labelledby={titleId}
+      >
+        <TitleWrapper $height={height} $progress={progress}>
+          <Title id={titleId} size={'verySmall'} level={titleLevel}>
+            {title}
+          </Title>
 
-        <DropdownButton
-          $height={height}
-          onClick={() => SetState(!listState)}
-          $isOpen={listState}
-          aria-expanded={listState}
-          aria-controls={contentId}
-          aria-labelledby={titleId}
-          aria-label={listState ? 'Свернуть список' : 'Развернуть список'}
-        >
-          <DropdownButtonImg aria-hidden="true" focusable="false" />
-        </DropdownButton>
-      </TitleWrapper>
+          <DropdownButton
+            $height={height}
+            onClick={() => SetIsOpen(!isOpen)}
+            $isOpen={isOpen}
+            aria-expanded={isOpen}
+            aria-controls={contentId}
+            aria-label={`${isOpen ? 'Свернуть' : 'Развернуть'} ${title}`}
+          >
+            <DropdownButtonImg aria-hidden="true" focusable="false" />
+          </DropdownButton>
+        </TitleWrapper>
 
-      <ListWrapper $height={height} $isOpen={listState}>
-        <StyledDropdownList
-          className={className}
-          $height={height}
-          $isOpen={listState}
-          id={contentId}
-          role="listbox"
-          aria-labelledby={titleId}
-          aria-hidden={!listState}
-        >
-          {children}
-        </StyledDropdownList>
-      </ListWrapper>
-    </DropdownListWrapper>
+        <ListWrapper $height={height} $isOpen={isVisible}>
+          <StyledDropdownList
+            className={className}
+            $height={height}
+            $isOpen={isVisible}
+            id={contentId}
+            aria-labelledby={titleId}
+            aria-hidden={!isVisible}
+          >
+            {children}
+          </StyledDropdownList>
+        </ListWrapper>
+      </DropdownListWrapper>
+    </DropdownContext.Provider>
   );
 }
 
