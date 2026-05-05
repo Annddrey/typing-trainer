@@ -23,6 +23,9 @@ function ProfileEditor() {
       newErrors.usernameError = 'Логин обязателен';
     else if (usernameInput.length < 3)
       newErrors.usernameError = 'Логин минимум 3 символа';
+    else if (!/^[\p{L}0-9._-]+$/u.test(usernameInput))
+      newErrors.usernameError =
+        'Используйте только буквы, цифры и символы . _ -';
 
     return newErrors;
   }, [usernameInput]);

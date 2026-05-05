@@ -1,8 +1,8 @@
+import { useState } from 'react';
 import { VisuallyHiddenText } from '@/components/styled';
 import { ButtonWrapper, Description, Fieldset, Form, Title } from './styled';
 import Radio from '@/components/ui/radio/radio';
 import Button from '@/components/ui/button/button';
-import { useState } from 'react';
 import { useAppDispatch, useAppSelector } from '@/components/app/hooks';
 import { useResolveProgressMutation } from '@/features/progress/progress-api';
 import { selectLocalProgress } from '@/features/progress/progress-selectors';

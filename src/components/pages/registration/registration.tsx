@@ -135,10 +135,12 @@ function Registration() {
           }).unwrap();
 
           dispatch(clearLocalProgress());
-          navigate(AppRoute.PROFILE, { replace: true });
+          navigate(AppRoute.PROGRAM, { replace: true });
         } catch (error) {
           handleSetAlert(String(error), 10000);
         }
+      } else if (resultType === 'REGISTERED') {
+        navigate(AppRoute.PROGRAM, { replace: true });
       }
     } catch (error) {
       handleSetAlert(String(error), 10000);
@@ -290,7 +292,7 @@ function Registration() {
         <SelectProgress
           onSelectStrategy={() => {
             setIsSelectProgressPopup(false);
-            navigate(AppRoute.PROFILE, { replace: true });
+            navigate(AppRoute.PROGRAM, { replace: true });
           }}
         />
       </Popup>
