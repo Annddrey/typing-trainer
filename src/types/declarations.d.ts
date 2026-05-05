@@ -145,3 +145,20 @@ type ResetPasswordRequest = {
 };
 
 type TestResult = Omit<TestResultResponse, 'id' | 'createdAt'>;
+
+type ProgressMergeStrategy = 'USE_LOCAL' | 'USE_REMOTE';
+
+type ProgressResolveRequest = {
+  strategy: ProgressMergeStrategy;
+  localProgress?: {
+    progress: ProgramProgress[];
+  };
+};
+
+type RegisterResultType = 'REGISTERED' | 'RESTORED';
+
+type ConfirmationResponse = {
+  user: User;
+  resultType: RegisterResultType;
+  hasRemoteProgress: boolean;
+};

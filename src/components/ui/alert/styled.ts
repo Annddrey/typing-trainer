@@ -8,7 +8,7 @@ export const StyledAlert = styled.div<{ $isError: boolean; $isOff: boolean }>`
   line-height: 1rem;
   max-width: max-content;
   border-radius: 1.5rem;
-  color: ${({ theme }) => theme.colors.textSecondary};
+  color: ${({ theme }) => theme.colors.primary};
   background-color: ${({ theme, $isError }) =>
     !$isError ? theme.colors.primaryLight : theme.colors.error};
   box-shadow: 0 4px 12px ${({ theme }) => theme.colors.shadow};

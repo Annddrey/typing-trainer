@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import SectionWrapper from '@/components/layout/section-wrapper/section-wrapper';
 import InputField from '@/components/ui/input-field/input-field';
 import Button from '@/components/ui/button/button';
@@ -8,24 +8,33 @@ import { validationForm } from './utils';
 import { useNavigate } from 'react-router-dom';
 import { AppRoute } from '@/consts';
 import { selectLocalProgress } from '@/features/progress/progress-selectors';
-import { handleBlur } from '@/utils/helpers';
+import { handleBlur, setTimedState } from '@/utils/helpers';
+import Checkbox from '@/components/ui/checkbox/checkbox';
+import Popup from '@/components/ui/popup/popup';
+import { usePopupController } from '@/utils/hooks';
+import SelectProgress from '@/components/blocks/select-progress/select-progress';
+import { useResolveProgressMutation } from '@/features/progress/progress-api';
+import { clearLocalProgress } from '@/features/progress/progress-slice';
 import {
   confirmRegistration,
   requestVerification,
   resetError,
 } from '@/features/user/user-slice';
 import { AuthForm, AuthTitle, AuthWrapper } from '@/components/styled';
-import { AlertWrapper, ButtonsWrapper, CodeTimer } from './styled';
+import { AlertWrapper, ButtonsWrapper } from './styled';
 
 function Registration() {
   const dispatch = useAppDispatch();
-  const progress = useAppSelector(selectLocalProgress);
+  const localProgress = useAppSelector(selectLocalProgress);
+  const [resolveProgress] = useResolveProgressMutation();
   const { user, isVerificationSent, error } = useAppSelector(
     (state) => state.user
   );
+  const [isSaveProgress, setIsSaveProgress] = useState(false);
   const [isSending, setIsSending] = useState(false);
   const [isAlert, setAlert] = useState(false);
-  const alertTimerRef = useRef<number>(null);
+  const [alertText, setAlerText] = useState('');
+  const alertTimerRef = useRef<ReturnType<typeof setTimeout>>(null);
   const [touched, setTouched] = useState({
     username: false,
     email: false,
@@ -43,25 +52,20 @@ function Registration() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (user) {
-      navigate(AppRoute.PROFILE, { replace: true });
-    }
-  }, [user, navigate]);
-
-  useEffect(() => {
     return () => {
       if (alertTimerRef.current) clearTimeout(alertTimerRef.current);
     };
   }, []);
 
-  const handleSetAlert = () => {
-    setAlert(true);
-
-    if (alertTimerRef.current) clearTimeout(alertTimerRef.current);
-
-    alertTimerRef.current = window.setTimeout(() => {
-      setAlert(false);
-    }, 10000);
+  const handleSetAlert = (text: string, delayMs: number) => {
+    setAlerText(text);
+    alertTimerRef.current = setTimedState(
+      setAlert,
+      true,
+      false,
+      delayMs,
+      alertTimerRef.current
+    );
   };
 
   const validateForm = useMemo(() => validationForm(formFields), [formFields]);
@@ -73,166 +77,224 @@ function Registration() {
   const handleSendCode = async () => {
     setIsSending(true);
     try {
-      const resultAction = await dispatch(
+      await dispatch(
         requestVerification({
           username: formFields.username,
           email: formFields.email,
           passwordOne: formFields.password,
         })
-      );
+      ).unwrap();
 
-      if (requestVerification.fulfilled.match(resultAction)) {
-        handleSetAlert();
-      }
+      handleSetAlert(
+        'Код отправлен на ваш email. Проверьте почту (включая папку «Спам»).',
+        10000
+      );
+    } catch (error) {
+      handleSetAlert(String(error), 10000);
     } finally {
       setIsSending(false);
     }
   };
 
-  const handleConfirm = () => {
-    dispatch(
-      confirmRegistration({
-        email: formFields.email,
-        code: formFields.code,
-        localProgress: {
-          progress: progress,
-        },
-      })
-    );
+  const selectProgressPopupRef = useRef(null);
+
+  const [isSelectProgressPopup, setIsSelectProgressPopup] = usePopupController({
+    popup: selectProgressPopupRef.current,
+  });
+
+  const handleConfirm = async () => {
+    const data = {
+      email: formFields.email,
+      code: formFields.code,
+      localProgress: {
+        progress: isSaveProgress ? localProgress : [],
+      },
+    };
+
+    try {
+      const result = await dispatch(confirmRegistration(data)).unwrap();
+
+      const { resultType, hasRemoteProgress } = result;
+
+      if (
+        resultType === 'RESTORED' &&
+        hasRemoteProgress &&
+        localProgress.length > 0
+      ) {
+        setIsSelectProgressPopup(true);
+      } else if (
+        resultType === 'RESTORED' &&
+        !hasRemoteProgress &&
+        localProgress.length > 0 &&
+        isSaveProgress
+      ) {
+        try {
+          await resolveProgress({
+            strategy: 'USE_LOCAL',
+            localProgress: { progress: localProgress },
+          }).unwrap();
+
+          dispatch(clearLocalProgress());
+          navigate(AppRoute.PROFILE, { replace: true });
+        } catch (error) {
+          handleSetAlert(String(error), 10000);
+        }
+      }
+    } catch (error) {
+      handleSetAlert(String(error), 10000);
+    }
   };
 
-  return user === null ? (
+  return (
     <SectionWrapper>
-      <AuthWrapper>
-        <AlertWrapper>
-          <Alert role="status" isOff={!isAlert}>
-            Код отправлен на ваш email. Проверьте почту (включая папку «Спам»).
-          </Alert>
-        </AlertWrapper>
+      {user ? null : (
+        <AuthWrapper>
+          <AlertWrapper>
+            <Alert role="status" isOff={!isAlert}>
+              {alertText}
+            </Alert>
+          </AlertWrapper>
 
-        <AuthTitle level={1}>Регистрация</AuthTitle>
-        <AuthForm
-          onSubmit={(evt) => {
-            evt.preventDefault();
-            handleConfirm();
-          }}
-        >
-          <InputField
-            name="username"
-            value={formFields.username}
-            labelText="Логин"
-            placeholder="login123"
-            required
-            height={36}
-            onChange={(evt) =>
-              setFormFields({ ...formFields, username: evt.target.value })
-            }
-            onBlur={() => handleBlur('username', setTouched)}
-            autocomplete="username"
-            errorText={touched.username ? validateForm.username : undefined}
-            disabled={isVerificationSent}
-          />
-
-          <InputField
-            name="email"
-            value={formFields.email}
-            labelText="Почта"
-            type="email"
-            placeholder="abc@email.com"
-            required
-            height={36}
-            onChange={(evt) =>
-              setFormFields({ ...formFields, email: evt.target.value })
-            }
-            onBlur={() => handleBlur('email', setTouched)}
-            autocomplete="email"
-            errorText={touched.email ? validateForm.email : undefined}
-            disabled={isVerificationSent}
-          />
-
-          <InputField
-            name="password"
-            value={formFields.password}
-            labelText="Пароль"
-            type="password"
-            required
-            height={36}
-            onChange={(evt) =>
-              setFormFields({
-                ...formFields,
-                password: evt.target.value,
-              })
-            }
-            onBlur={() => handleBlur('password', setTouched)}
-            autocomplete="new-password"
-            errorText={touched.password ? validateForm.password : undefined}
-            disabled={isVerificationSent}
-          />
-
-          <InputField
-            name="repeatPassword"
-            value={formFields.repeatPassword}
-            labelText="Пароль"
-            type="password"
-            required
-            height={36}
-            onChange={(evt) =>
-              setFormFields({
-                ...formFields,
-                repeatPassword: evt.target.value,
-              })
-            }
-            onBlur={() => handleBlur('repeatPassword', setTouched)}
-            autocomplete="new-password"
-            errorText={
-              touched.repeatPassword ? validateForm.repeatPassword : undefined
-            }
-            disabled={isVerificationSent}
-          />
-
-          <InputField
-            name="emailCode"
-            value={formFields.code}
-            labelText="Код для подтверждения почты"
-            type="text"
-            inputmode="numeric"
-            autocomplete="one-time-code"
-            required
-            height={36}
-            onChange={(evt) => {
-              setFormFields({ ...formFields, code: evt.target.value });
-              if (error) dispatch(resetError());
+          <AuthTitle level={1}>Регистрация</AuthTitle>
+          <AuthForm
+            onSubmit={(evt) => {
+              evt.preventDefault();
+              handleConfirm();
             }}
-            pattern={'\\d{6}'}
-            disabled={!isVerificationSent || isSending}
-          />
+          >
+            <InputField
+              name="username"
+              value={formFields.username}
+              labelText="Логин"
+              placeholder="login123"
+              required
+              height={36}
+              onChange={(evt) =>
+                setFormFields({ ...formFields, username: evt.target.value })
+              }
+              onBlur={() => handleBlur(setTouched, 'username')}
+              autocomplete="username"
+              errorText={touched.username ? validateForm.username : undefined}
+              disabled={isVerificationSent}
+            />
 
-          <ButtonsWrapper>
-            <CodeTimer>01:59</CodeTimer>
-            <Button
-              onClick={() => {
-                if (isValidForm) handleSendCode();
+            <InputField
+              name="email"
+              value={formFields.email}
+              labelText="Почта"
+              type="email"
+              placeholder="abc@email.com"
+              required
+              height={36}
+              onChange={(evt) =>
+                setFormFields({ ...formFields, email: evt.target.value })
+              }
+              onBlur={() => handleBlur(setTouched, 'email')}
+              autocomplete="email"
+              errorText={touched.email ? validateForm.email : undefined}
+              disabled={isVerificationSent}
+            />
+
+            <InputField
+              name="password"
+              value={formFields.password}
+              labelText="Пароль"
+              type="password"
+              required
+              height={36}
+              onChange={(evt) =>
+                setFormFields({
+                  ...formFields,
+                  password: evt.target.value,
+                })
+              }
+              onBlur={() => handleBlur(setTouched, 'password')}
+              autocomplete="new-password"
+              errorText={touched.password ? validateForm.password : undefined}
+              disabled={isVerificationSent}
+            />
+
+            <InputField
+              name="repeatPassword"
+              value={formFields.repeatPassword}
+              labelText="Пароль"
+              type="password"
+              required
+              height={36}
+              onChange={(evt) =>
+                setFormFields({
+                  ...formFields,
+                  repeatPassword: evt.target.value,
+                })
+              }
+              onBlur={() => handleBlur(setTouched, 'repeatPassword')}
+              autocomplete="new-password"
+              errorText={
+                touched.repeatPassword ? validateForm.repeatPassword : undefined
+              }
+              disabled={isVerificationSent}
+            />
+
+            <InputField
+              name="emailCode"
+              value={formFields.code}
+              labelText="Код для подтверждения почты"
+              type="text"
+              inputmode="numeric"
+              autocomplete="one-time-code"
+              required
+              height={36}
+              onChange={(evt) => {
+                setFormFields({ ...formFields, code: evt.target.value });
+                if (error) dispatch(resetError());
               }}
-              type="button"
-              buttonStyle="secondary"
-              disabled={!isValidForm || isVerificationSent || isSending}
-            >
-              {!isSending ? 'Отправить код' : 'Отправка...'}
-            </Button>
+              pattern={'\\d{6}'}
+              disabled={!isVerificationSent || isSending}
+            />
 
-            <Button
-              type="submit"
-              buttonStyle="primary"
-              disabled={!isVerificationSent}
-            >
-              Зарегистрироваться
-            </Button>
-          </ButtonsWrapper>
-        </AuthForm>
-      </AuthWrapper>
+            {localProgress.length ? (
+              <Checkbox
+                label="Сохранить локальный прогресс"
+                name="progress"
+                checked={isSaveProgress}
+                onChange={() => {
+                  setIsSaveProgress(!isSaveProgress);
+                }}
+              />
+            ) : null}
+
+            <ButtonsWrapper>
+              <Button
+                onClick={() => {
+                  if (isValidForm) handleSendCode();
+                }}
+                type="button"
+                buttonStyle="secondary"
+                disabled={!isValidForm || isVerificationSent || isSending}
+              >
+                {!isSending ? 'Отправить код' : 'Отправка...'}
+              </Button>
+
+              <Button
+                type="submit"
+                buttonStyle="primary"
+                disabled={!isVerificationSent}
+              >
+                Зарегистрироваться
+              </Button>
+            </ButtonsWrapper>
+          </AuthForm>
+        </AuthWrapper>
+      )}
+      <Popup isActive={isSelectProgressPopup} ref={selectProgressPopupRef}>
+        <SelectProgress
+          onSelectStrategy={() => {
+            setIsSelectProgressPopup(false);
+            navigate(AppRoute.PROFILE, { replace: true });
+          }}
+        />
+      </Popup>
     </SectionWrapper>
-  ) : (
-    <p>Вы уже вошли в систему</p>
   );
 }
 

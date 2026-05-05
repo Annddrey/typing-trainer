@@ -118,6 +118,7 @@ function useTestingTracker({
         pressKeyTimerRef.current = setTimedState(
           setIsPressedKey,
           true,
+          false,
           500,
           pressKeyTimerRef.current
         );

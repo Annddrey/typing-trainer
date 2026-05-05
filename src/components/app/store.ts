@@ -24,10 +24,12 @@ const progressMiddleware: Middleware = (store) => (next) => (action) => {
   const result = next(action);
   const state = store.getState();
 
-  if (
-    !state.user.user &&
-    (updateExerciseProgress.match(action) || clearLocalProgress.match(action))
-  ) {
+  if (clearLocalProgress.match(action)) {
+    localStorage.removeItem(GUEST_STORAGE_KEY);
+    return result;
+  }
+
+  if (!state.user.user && updateExerciseProgress.match(action)) {
     localStorage.setItem(
       GUEST_STORAGE_KEY,
       JSON.stringify(state.progress.localItems)

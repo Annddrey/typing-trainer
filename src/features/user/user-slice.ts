@@ -1,10 +1,7 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
-import { progressApi } from '../progress/progress-api';
-import { testResultsApi } from '../test-results/test-results-api';
-import {
-  clearLocalProgress,
-  GUEST_STORAGE_KEY,
-} from '../progress/progress-slice';
+import { progressApi } from '@/features/progress/progress-api';
+import { testResultsApi } from '@/features/test-results/test-results-api';
+import { clearLocalProgress } from '@/features/progress/progress-slice';
 
 export const checkAuth = createAsyncThunk(
   'user/checkAuth',
@@ -46,7 +43,24 @@ export const requestVerification = createAsyncThunk(
           }),
         }
       );
-      if (!response.ok) throw new Error('Error when sending the code');
+
+      let data: unknown;
+
+      if (response.status !== 204) {
+        try {
+          data = await response.json();
+        } catch {
+          data = null;
+        }
+      }
+
+      if (!response.ok)
+        return rejectWithValue(
+          data && typeof data === 'object' && 'message' in data
+            ? (data as { message?: string }).message
+            : 'Error when sending the code'
+        );
+
       return true;
     } catch (error) {
       if (error instanceof Error) {
@@ -73,10 +87,16 @@ export const confirmRegistration = createAsyncThunk(
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
       });
+
       if (!response.ok) throw new Error('Invalid code or server error');
-      dispatch(clearLocalProgress());
-      localStorage.removeItem(GUEST_STORAGE_KEY);
-      return (await response.json()) as User;
+
+      const result: ConfirmationResponse = await response.json();
+
+      if (result.resultType === 'REGISTERED') {
+        dispatch(clearLocalProgress());
+      }
+
+      return result;
     } catch (error) {
       if (error instanceof Error) {
         return rejectWithValue(error.message);
@@ -101,7 +121,6 @@ export const loginUser = createAsyncThunk(
 
       if (!response.ok) throw new Error('Login error');
       dispatch(clearLocalProgress());
-      localStorage.removeItem(GUEST_STORAGE_KEY);
 
       dispatch(progressApi.util.invalidateTags(['Progress']));
       dispatch(
@@ -253,7 +272,7 @@ const userSlice = createSlice({
         state.isVerificationSent = true;
       })
       .addCase(confirmRegistration.fulfilled, (state, action) => {
-        state.user = action.payload;
+        state.user = action.payload.user;
         state.isVerificationSent = false;
       })
       .addCase(loginUser.fulfilled, (state, action) => {

@@ -83,7 +83,7 @@ function ForgotPasswordStep2({
         required
         height={36}
         onChange={(evt) => setNewPassword(evt.target.value)}
-        onBlur={() => handleBlur('newPassword', setTouched)}
+        onBlur={() => handleBlur(setTouched, 'newPassword')}
         errorText={touched.newPassword ? validateForm.passwordError : undefined}
       />
 

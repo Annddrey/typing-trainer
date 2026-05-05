@@ -57,7 +57,7 @@ function ProfileEditor() {
         onChange={(evt) => {
           setUsernameInput(evt.target.value);
         }}
-        onBlur={() => handleBlur('username', setTouched)}
+        onBlur={() => handleBlur(setTouched, 'username')}
         errorText={touched.username ? validateForm.usernameError : undefined}
       />
 

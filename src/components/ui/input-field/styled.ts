@@ -36,7 +36,7 @@ export const LabelText = styled.span`
 `;
 
 export const Input = styled.input<{ $height: number }>`
-  height: 1.5rem;
+  height: 1.75rem;
   width: 100%;
   font-size: inherit;
   border: 0.125rem solid ${({ theme }) => theme.colors.borderStrong};

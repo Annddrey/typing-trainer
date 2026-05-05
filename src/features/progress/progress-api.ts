@@ -24,8 +24,20 @@ export const progressApi = createApi({
       }),
       invalidatesTags: ['Progress'],
     }),
+
+    resolveProgress: builder.mutation<void, ProgressResolveRequest>({
+      query: (body) => ({
+        url: '/resolve',
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['Progress'],
+    }),
   }),
 });
 
-export const { useGetUserProgressQuery, useSaveExerciseProgressMutation } =
-  progressApi;
+export const {
+  useGetUserProgressQuery,
+  useSaveExerciseProgressMutation,
+  useResolveProgressMutation,
+} = progressApi;

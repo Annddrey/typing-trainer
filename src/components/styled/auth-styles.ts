@@ -1,6 +1,6 @@
 import { Breakpoints } from '@/consts';
 import styled from 'styled-components';
-import Title from '../ui/title/title';
+import Title from '@/components/ui/title/title';
 
 export const AuthWrapper = styled.div`
   position: relative;
@@ -14,7 +14,7 @@ export const AuthWrapper = styled.div`
 export const AuthForm = styled.form`
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: start;
   gap: 1.5rem;
   max-width: 25rem;
 
@@ -27,5 +27,5 @@ export const AuthForm = styled.form`
 export const AuthTitle = styled(Title)`
   font-size: 1.75rem;
   line-height: 2rem;
-  margin-bottom: 2.8125rem;
+  margin-bottom: 3rem;
 `;

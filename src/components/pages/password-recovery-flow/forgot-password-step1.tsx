@@ -5,6 +5,7 @@ import InputField from '@/components/ui/input-field/input-field';
 import { forgotPassword, resetError } from '@/features/user/user-slice';
 import { handleBlur } from '@/utils/helpers';
 import { useEffect, useMemo, useState } from 'react';
+import { AlignmentWrapper } from './styled';
 
 interface ForgotPasswordStep1Props {
   onSuccess: (_email: string) => void;
@@ -61,18 +62,20 @@ function ForgotPasswordStep1({ onSuccess }: ForgotPasswordStep1Props) {
         required
         height={36}
         onChange={(evt) => setEmail(evt.target.value)}
-        onBlur={() => handleBlur('email', setTouched)}
+        onBlur={() => handleBlur(setTouched, 'email')}
         errorText={touched.email ? validateForm.emailError : undefined}
       />
       {error && <div style={{ color: 'red' }}>{error}</div>}
 
-      <Button
-        type="submit"
-        buttonStyle="primary"
-        disabled={isLoading || validateForm.emailError !== ''}
-      >
-        {isLoading ? 'Отправка...' : 'Отправить код'}
-      </Button>
+      <AlignmentWrapper>
+        <Button
+          type="submit"
+          buttonStyle="primary"
+          disabled={isLoading || validateForm.emailError !== ''}
+        >
+          {isLoading ? 'Отправка...' : 'Отправить код'}
+        </Button>
+      </AlignmentWrapper>
     </AuthForm>
   );
 }

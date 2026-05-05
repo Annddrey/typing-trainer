@@ -84,7 +84,7 @@ function Login() {
             onChange={(evt) => {
               setEmailInput(evt.target.value);
             }}
-            onBlur={() => handleBlur('email', setTouched)}
+            onBlur={() => handleBlur(setTouched, 'email')}
             errorText={touched.email ? validateForm.emailError : undefined}
           />
 
@@ -97,7 +97,7 @@ function Login() {
             onChange={(evt) => {
               setPasswordInput(evt.target.value);
             }}
-            onBlur={() => handleBlur('password', setTouched)}
+            onBlur={() => handleBlur(setTouched, 'password')}
             errorText={
               touched.password ? validateForm.passwordError : undefined
             }
@@ -112,7 +112,7 @@ function Login() {
             </Button>
 
             <Button type="submit" as="button" buttonStyle="primary">
-              Вход
+              Войти
             </Button>
           </ButtonsWrapper>
         </AuthForm>

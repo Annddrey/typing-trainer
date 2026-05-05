@@ -12,7 +12,7 @@ interface CheckboxProps {
   name: string;
   value?: string;
   checked?: boolean;
-  onChange: () => void;
+  onChange: (_evt: React.ChangeEvent<HTMLInputElement>) => void;
 }
 
 function Checkbox({
@@ -30,7 +30,7 @@ function Checkbox({
           name={name}
           value={value}
           checked={checked}
-          onChange={() => onChange()}
+          onChange={onChange}
         />
         <CustomCheckbox />
       </CheckboxWrapper>
