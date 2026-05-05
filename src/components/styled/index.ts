@@ -6,3 +6,8 @@ export { default as VisuallyHiddenInput } from './visually-hidden-input';
 export { default as VisuallyHiddenText } from './visually-hidden-text';
 export { default as RotatingWrapper } from './rotating-wrapper';
 export { AuthWrapper, AuthForm, AuthTitle } from './auth-styles';
+export { StyledUl, StyledLi } from './styled-list';
+export { default as Text } from './text';
+export { default as Description } from './description';
+export { default as StyledSection } from './styled-section';
+export { default as SectionTitleWrapper } from './section-title-wrapper';

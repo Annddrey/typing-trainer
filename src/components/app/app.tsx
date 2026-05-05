@@ -6,16 +6,17 @@ import Program from '@/components/pages/program/program';
 import { GlobalStyle } from './styled';
 import { AppRoute } from '@/consts';
 import Exercise from '@/components/pages/exercise/exercise';
-import Registration from '../pages/registration/registration';
-import Profile from '../pages/profile/profile';
-import Testing from '../pages/testing/testing';
+import Registration from '@/components/pages/registration/registration';
+import Profile from '@/components/pages/profile/profile';
+import Testing from '@/components/pages/testing/testing';
 import { fetchPrograms } from '@/features/programs/program-slice';
 import { useAppDispatch, useAppSelector } from './hooks';
 import { useGetUserProgressQuery } from '@/features/progress/progress-api';
 import { checkAuth } from '@/features/user/user-slice';
-import Login from '../pages/login/login';
+import Login from '@/components/pages/login/login';
 import PasswordRecoveryFlow from '@/components/pages/password-recovery-flow/password-recovery-flow';
-import Theory from '../pages/theory/theory';
+import Theory from '@/components/pages/theory/theory';
+import PrivacyPolicy from '@/components/pages/privacy-policy/privacy-policy';
 
 function App() {
   const dispatch = useAppDispatch();
@@ -41,6 +42,7 @@ function App() {
           <Route path={AppRoute.PASSWORD} element={<PasswordRecoveryFlow />} />
           <Route path={AppRoute.PROFILE} element={<Profile />} />
           <Route path={AppRoute.TESTING} element={<Testing />} />
+          <Route path={AppRoute.PRIVACY_POLICY} element={<PrivacyPolicy />} />
         </Route>
       </Routes>
     </BrowserRouter>

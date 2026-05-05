@@ -1,15 +1,20 @@
 import SectionWrapper from '@/components/layout/section-wrapper/section-wrapper';
-import { DefaultLink, P } from '@/components/styled';
 import Title from '@/components/ui/title/title';
+import Button from '@/components/ui/button/button';
+import { AppRoute } from '@/consts';
 import {
+  DefaultLink,
   Description,
-  StyledHeader,
-  StyledSection,
-  SubtitleWrapper,
-  TitleWrapper,
-  Text,
-  StyledUl,
+  P,
   StyledLi,
+  StyledSection,
+  StyledUl,
+  SectionTitleWrapper,
+  Text,
+} from '@/components/styled';
+import {
+  StyledHeader,
+  TitleWrapper,
   KeyBoardShowCase,
   Key,
   KeyBump,
@@ -18,8 +23,6 @@ import {
   ImportantBox,
   CtaSection,
 } from './styled';
-import Button from '@/components/ui/button/button';
-import { AppRoute } from '@/consts';
 
 function Theory() {
   return (
@@ -47,11 +50,11 @@ function Theory() {
         </StyledSection>
 
         <StyledSection>
-          <SubtitleWrapper>
+          <SectionTitleWrapper>
             <Title level={2} size="medium">
               1. Правильная посадка (Эргономика)
             </Title>
-          </SubtitleWrapper>
+          </SectionTitleWrapper>
 
           <Text>
             Прежде чем положить руки на клавиатуру, убедитесь, что вы сидите
@@ -77,11 +80,11 @@ function Theory() {
         </StyledSection>
 
         <StyledSection>
-          <SubtitleWrapper>
+          <SectionTitleWrapper>
             <Title level={2} size="medium">
               2. Исходная позиция рук: ASDF JKL;
             </Title>
-          </SubtitleWrapper>
+          </SectionTitleWrapper>
           <Text>
             Секрет слепой печати заключается в том, что руки всегда находятся в
             одной и той же «домашней» позиции. Отсюда пальцы тянутся к нужным
@@ -150,11 +153,11 @@ function Theory() {
         </StyledSection>
 
         <StyledSection>
-          <SubtitleWrapper>
+          <SectionTitleWrapper>
             <Title level={2} size="medium">
               3. Зоны ответственности пальцев
             </Title>
-          </SubtitleWrapper>
+          </SectionTitleWrapper>
           <Text>
             Клавиатура визуально делится на диагональные зоны. Каждый палец
             отвечает строго за «свои» клавиши. Никогда не нажимайте клавишу
@@ -171,11 +174,11 @@ function Theory() {
         </StyledSection>
 
         <StyledSection>
-          <SubtitleWrapper>
+          <SectionTitleWrapper>
             <Title level={2} size="medium">
               4. Главные правила и советы
             </Title>
-          </SubtitleWrapper>
+          </SectionTitleWrapper>
           <ImportantBox>
             <Text>
               Самое главное правило: НИКОГДА НЕ СМОТРИТЕ НА КЛАВИАТУРУ! Если вы

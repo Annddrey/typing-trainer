@@ -8,6 +8,7 @@ export const AppRoute = {
   PROFILE: '/profile',
   TESTING: '/testing',
   PASSWORD: '/password',
+  PRIVACY_POLICY: '/privacy-policy',
 } as const;
 
 export const Breakpoints = {

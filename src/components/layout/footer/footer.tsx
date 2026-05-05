@@ -10,6 +10,7 @@ import {
   FooterNavWrapper,
   StyledFooter,
 } from './styled';
+import { AppRoute } from '@/consts';
 
 function Footer() {
   return (
@@ -24,7 +25,9 @@ function Footer() {
 
               <FooterNavList>
                 <FooterNavItem>
-                  <DefaultLink to={'#'}>Инструкции</DefaultLink>
+                  <DefaultLink to={AppRoute.PRIVACY_POLICY}>
+                    Политика конфиденциальности
+                  </DefaultLink>
                 </FooterNavItem>
                 <FooterNavItem>
                   <DefaultLink to={'#'}>Советы</DefaultLink>

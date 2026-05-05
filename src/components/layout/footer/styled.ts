@@ -5,6 +5,7 @@ import styled, { css } from 'styled-components';
 const LayoutStyles = css`
   display: flex;
   flex-direction: column;
+  flex-wrap: wrap;
   align-items: start;
 
   @media (min-width: ${Breakpoints.Tablet}) {
