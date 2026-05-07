@@ -8,10 +8,11 @@ import {
 import { VisuallyHiddenInput } from '@/components/styled';
 
 interface CheckboxProps {
-  label: string;
+  label: React.ReactNode;
   name: string;
   value?: string;
   checked?: boolean;
+  onBlur?: React.FocusEventHandler<HTMLInputElement>;
   onChange: (_evt: React.ChangeEvent<HTMLInputElement>) => void;
 }
 
@@ -20,6 +21,7 @@ function Checkbox({
   name,
   value,
   checked = false,
+  onBlur,
   onChange,
 }: CheckboxProps) {
   return (
@@ -30,6 +32,7 @@ function Checkbox({
           name={name}
           value={value}
           checked={checked}
+          onBlur={onBlur}
           onChange={onChange}
         />
         <CustomCheckbox />

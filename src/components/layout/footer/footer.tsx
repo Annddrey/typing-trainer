@@ -21,24 +21,6 @@ function Footer() {
 
           <FooterNavWrapper>
             <FooterNav>
-              <FooterHeader>Ресурсы</FooterHeader>
-
-              <FooterNavList>
-                <FooterNavItem>
-                  <DefaultLink to={AppRoute.PRIVACY_POLICY}>
-                    Политика конфиденциальности
-                  </DefaultLink>
-                </FooterNavItem>
-                <FooterNavItem>
-                  <DefaultLink to={'#'}>Советы</DefaultLink>
-                </FooterNavItem>
-                <FooterNavItem>
-                  <DefaultLink to={'#'}>FAQ</DefaultLink>
-                </FooterNavItem>
-              </FooterNavList>
-            </FooterNav>
-
-            <FooterNav>
               <FooterHeader>О проекте</FooterHeader>
 
               <FooterNavList>
@@ -66,6 +48,34 @@ function Footer() {
                 </FooterNavItem>
                 <FooterNavItem>
                   <DefaultLink to={'#'}>YouTube</DefaultLink>
+                </FooterNavItem>
+              </FooterNavList>
+            </FooterNav>
+
+            <FooterNav>
+              <FooterHeader>Ресурсы</FooterHeader>
+
+              <FooterNavList>
+                <FooterNavItem>
+                  <DefaultLink
+                    to={AppRoute.PRIVACY_POLICY}
+                    target="_blank"
+                    rel="noopener nofollow"
+                  >
+                    Политика конфиденциальности
+                  </DefaultLink>
+                </FooterNavItem>
+                <FooterNavItem>
+                  <DefaultLink
+                    to={AppRoute.USER_AGREEMENT}
+                    target="_blank"
+                    rel="noopener nofollow"
+                  >
+                    Пользовательское соглашение
+                  </DefaultLink>
+                </FooterNavItem>
+                <FooterNavItem>
+                  <DefaultLink to={'#'}>FAQ</DefaultLink>
                 </FooterNavItem>
               </FooterNavList>
             </FooterNav>

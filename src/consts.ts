@@ -9,6 +9,7 @@ export const AppRoute = {
   TESTING: '/testing',
   PASSWORD: '/password',
   PRIVACY_POLICY: '/privacy-policy',
+  USER_AGREEMENT: '/user-agreement',
 } as const;
 
 export const Breakpoints = {

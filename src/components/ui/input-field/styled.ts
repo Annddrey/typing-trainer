@@ -21,6 +21,10 @@ export const ErrorText = styled.span`
   right: 0;
   font-size: 0.65rem;
   color: ${({ theme }) => theme.colors.error};
+
+  @media (min-width: ${Breakpoints.Desktop}) {
+    font-size: 0.75rem;
+  }
 `;
 
 export const LabelText = styled.span`

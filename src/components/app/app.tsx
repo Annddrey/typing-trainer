@@ -17,6 +17,7 @@ import Login from '@/components/pages/login/login';
 import PasswordRecoveryFlow from '@/components/pages/password-recovery-flow/password-recovery-flow';
 import Theory from '@/components/pages/theory/theory';
 import PrivacyPolicy from '@/components/pages/privacy-policy/privacy-policy';
+import UserAgreement from '@/components/pages/user-agreement/user-agreement';
 
 function App() {
   const dispatch = useAppDispatch();
@@ -43,6 +44,7 @@ function App() {
           <Route path={AppRoute.PROFILE} element={<Profile />} />
           <Route path={AppRoute.TESTING} element={<Testing />} />
           <Route path={AppRoute.PRIVACY_POLICY} element={<PrivacyPolicy />} />
+          <Route path={AppRoute.USER_AGREEMENT} element={<UserAgreement />} />
         </Route>
       </Routes>
     </BrowserRouter>

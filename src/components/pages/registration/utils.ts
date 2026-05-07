@@ -3,12 +3,14 @@ export const validationForm = (formFields: {
   email: string;
   password: string;
   repeatPassword: string;
+  isAgreement: boolean;
 }) => {
   const newErrors = {
     username: '',
     email: '',
     password: '',
     repeatPassword: '',
+    isAgreement: '',
   };
 
   if (formFields.username.length === 0) newErrors.username = 'Логин обязателен';
@@ -27,6 +29,9 @@ export const validationForm = (formFields: {
 
   if (formFields.password !== formFields.repeatPassword)
     newErrors.repeatPassword = 'Пароли должны совпадать';
+
+  if (!formFields.isAgreement)
+    newErrors.isAgreement = 'Пожалуйста, примите условия соглашения';
 
   return newErrors;
 };

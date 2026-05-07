@@ -1,4 +1,11 @@
-import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
+import {
+  createAsyncThunk,
+  createSlice,
+  isFulfilled,
+  isPending,
+  isRejected,
+  PayloadAction,
+} from '@reduxjs/toolkit';
 import { progressApi } from '@/features/progress/progress-api';
 import { testResultsApi } from '@/features/test-results/test-results-api';
 import { clearLocalProgress } from '@/features/progress/progress-slice';
@@ -137,13 +144,15 @@ export const loginUser = createAsyncThunk(
   }
 );
 
-export const logoutUser = createAsyncThunk(
+export const logoutUser = createAsyncThunk<null, void>(
   'user/logout',
   async (_, { dispatch }) => {
     await fetch('/api/auth/logout', { method: 'POST' });
+
     dispatch(userSlice.actions.setUser(null));
     dispatch(progressApi.util.resetApiState());
     dispatch(testResultsApi.util.resetApiState());
+
     return null;
   }
 );
@@ -203,7 +212,22 @@ export const forgotPassword = createAsyncThunk(
         body: JSON.stringify(credentials),
       });
 
-      if (!response.ok) throw new Error('Update password error');
+      let data: unknown;
+
+      if (response.status !== 204) {
+        try {
+          data = await response.json();
+        } catch {
+          data = null;
+        }
+      }
+
+      if (!response.ok)
+        throw new Error(
+          data && typeof data === 'object' && 'message' in data
+            ? (data as { message: string }).message
+            : 'Update password error'
+        );
 
       return null;
     } catch (error) {
@@ -225,7 +249,22 @@ export const resetPassword = createAsyncThunk(
         body: JSON.stringify(credentials),
       });
 
-      if (!response.ok) throw new Error('Update password error (confirm)');
+      let data: unknown;
+
+      if (response.status !== 204) {
+        try {
+          data = await response.json();
+        } catch {
+          data = null;
+        }
+      }
+
+      if (!response.ok)
+        throw new Error(
+          data && typeof data === 'object' && 'message' in data
+            ? (data as { message: string }).message
+            : 'Update password error'
+        );
 
       return null;
     } catch (error) {
@@ -287,22 +326,52 @@ const userSlice = createSlice({
         state.user = action.payload;
       })
       .addMatcher(
-        (action) => action.type.endsWith('/pending'),
+        isPending(
+          requestVerification,
+          confirmRegistration,
+          loginUser,
+          logoutUser,
+          updateUsername,
+          deleteAccount,
+          forgotPassword,
+          resetPassword
+        ),
         (state) => {
           state.isLoading = true;
           state.error = null;
         }
       )
       .addMatcher(
-        (action) => action.type.endsWith('/fulfilled'),
+        isFulfilled(
+          requestVerification,
+          confirmRegistration,
+          loginUser,
+          logoutUser,
+          updateUsername,
+          deleteAccount,
+          forgotPassword,
+          resetPassword
+        ),
         (state) => {
           state.isLoading = false;
         }
       )
       .addMatcher(
-        (action) => action.type.endsWith('/rejected'),
-        (state, action: PayloadAction<string | undefined>) => {
-          state.error = action.payload || 'An error has occurred';
+        isRejected(
+          requestVerification,
+          confirmRegistration,
+          loginUser,
+          logoutUser,
+          updateUsername,
+          deleteAccount,
+          forgotPassword,
+          resetPassword
+        ),
+        (state, action) => {
+          state.error =
+            (action.payload as string) ||
+            action.error.message ||
+            'An error has occurred';
           state.isLoading = false;
         }
       );
