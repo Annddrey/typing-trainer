@@ -21,7 +21,13 @@ import {
   resetError,
 } from '@/features/user/user-slice';
 import { AuthForm, AuthTitle, AuthWrapper } from '@/components/styled';
-import { AlertWrapper, ButtonsWrapper } from './styled';
+import {
+  AlertWrapper,
+  ButtonsWrapper,
+  ErrorText,
+  ErrorWrapper,
+  StyledLink,
+} from './styled';
 
 function Registration() {
   const dispatch = useAppDispatch();
@@ -35,18 +41,20 @@ function Registration() {
   const [isAlert, setAlert] = useState(false);
   const [alertText, setAlerText] = useState('');
   const alertTimerRef = useRef<ReturnType<typeof setTimeout>>(null);
-  const [touched, setTouched] = useState({
-    username: false,
-    email: false,
-    password: false,
-    repeatPassword: false,
-  });
   const [formFields, setFormFields] = useState({
     username: '',
     email: '',
     password: '',
     repeatPassword: '',
     code: '',
+    isAgreement: false,
+  });
+  const [touched, setTouched] = useState({
+    username: false,
+    email: false,
+    password: false,
+    repeatPassword: false,
+    isAgreement: false,
   });
 
   const navigate = useNavigate();
@@ -161,7 +169,7 @@ function Registration() {
           <AuthForm
             onSubmit={(evt) => {
               evt.preventDefault();
-              handleConfirm();
+              if (isValidForm && formFields.isAgreement) handleConfirm();
             }}
           >
             <InputField
@@ -265,6 +273,44 @@ function Registration() {
               />
             ) : null}
 
+            <ErrorWrapper>
+              {touched.isAgreement && validateForm.isAgreement ? (
+                <ErrorText>{validateForm.isAgreement}</ErrorText>
+              ) : null}
+              <Checkbox
+                label={
+                  <>
+                    Я принимаю условия{' '}
+                    <StyledLink
+                      target="_blank"
+                      rel="noopener"
+                      to={AppRoute.USER_AGREEMENT}
+                    >
+                      Пользовательского соглашения
+                    </StyledLink>{' '}
+                    и{' '}
+                    <StyledLink
+                      target="_blank"
+                      rel="noopener"
+                      to={AppRoute.PRIVACY_POLICY}
+                    >
+                      Политики конфиденциальности
+                    </StyledLink>
+                  </>
+                }
+                name="agreement"
+                checked={formFields.isAgreement}
+                onChange={() => {
+                  setFormFields({
+                    ...formFields,
+                    isAgreement: !formFields.isAgreement,
+                  });
+                  if (error) dispatch(resetError());
+                }}
+                onBlur={() => handleBlur(setTouched, 'isAgreement')}
+              />
+            </ErrorWrapper>
+
             <ButtonsWrapper>
               <Button
                 onClick={() => {
@@ -272,7 +318,12 @@ function Registration() {
                 }}
                 type="button"
                 buttonStyle="secondary"
-                disabled={!isValidForm || isVerificationSent || isSending}
+                disabled={
+                  !isValidForm ||
+                  isVerificationSent ||
+                  isSending ||
+                  !formFields.isAgreement
+                }
               >
                 {!isSending ? 'Отправить код' : 'Отправка...'}
               </Button>
@@ -280,7 +331,7 @@ function Registration() {
               <Button
                 type="submit"
                 buttonStyle="primary"
-                disabled={!isVerificationSent}
+                disabled={!isVerificationSent || !formFields.isAgreement}
               >
                 Зарегистрироваться
               </Button>

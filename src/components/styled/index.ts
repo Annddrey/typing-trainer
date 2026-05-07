@@ -11,3 +11,4 @@ export { default as Text } from './text';
 export { default as Description } from './description';
 export { default as StyledSection } from './styled-section';
 export { default as SectionTitleWrapper } from './section-title-wrapper';
+export { SimpleUl, SimpleLi } from './simple-list';

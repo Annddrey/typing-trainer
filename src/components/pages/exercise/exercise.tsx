@@ -244,6 +244,7 @@ function Exercise() {
             onSave={() => {
               saveSettingHandler();
               setSettingsPopupState(false);
+              setIsInputEnabled(true);
             }}
             onCancel={() => {
               setSettingsPopupState(false);

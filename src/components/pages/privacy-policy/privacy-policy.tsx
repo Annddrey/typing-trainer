@@ -1,5 +1,5 @@
 import SectionWrapper from '@/components/layout/section-wrapper/section-wrapper';
-import { SimpleLi, SimpleUL, StyledHeader, TitleWrapper } from './styled';
+import { StyledHeader, TitleWrapper } from './styled';
 import Title from '@/components/ui/title/title';
 import {
   Description,
@@ -8,6 +8,8 @@ import {
   StyledUl,
   SectionTitleWrapper,
   Text,
+  SimpleUl,
+  SimpleLi,
 } from '@/components/styled';
 
 function PrivacyPolicy() {
@@ -30,6 +32,10 @@ function PrivacyPolicy() {
           для тренировки навыков слепой печати (далее — «Пользователи» и
           «Сервис» соответственно).
         </Text>
+        <Text>
+          Используя Сервис, Пользователь подтверждает согласие с условиями
+          настоящей Политики.
+        </Text>
       </StyledSection>
 
       <StyledSection>
@@ -39,7 +45,7 @@ function PrivacyPolicy() {
           </Title>
         </SectionTitleWrapper>
 
-        <SimpleUL>
+        <SimpleUl>
           <SimpleLi>
             1.1. Администрация Сервиса уважает право Пользователей на
             конфиденциальность и обязуется защищать их персональные данные.
@@ -53,7 +59,7 @@ function PrivacyPolicy() {
             1.3. Использование Сервиса регулируется также Федеральным законом
             №152-ФЗ «О персональных данных».
           </SimpleLi>
-        </SimpleUL>
+        </SimpleUl>
       </StyledSection>
 
       <StyledSection>
@@ -63,7 +69,7 @@ function PrivacyPolicy() {
           </Title>
         </SectionTitleWrapper>
 
-        <SimpleUL>
+        <SimpleUl>
           <SimpleLi>
             <TitleWrapper>
               <Title level={3} size="small">
@@ -116,7 +122,7 @@ function PrivacyPolicy() {
               технических целях.
             </Text>
           </SimpleLi>
-        </SimpleUL>
+        </SimpleUl>
       </StyledSection>
 
       <StyledSection>
@@ -126,7 +132,7 @@ function PrivacyPolicy() {
           </Title>
         </SectionTitleWrapper>
 
-        <SimpleUL>
+        <SimpleUl>
           <SimpleLi>3.1. Сервис может использоваться без регистрации.</SimpleLi>
           <SimpleLi>
             3.2. В этом режиме данные о прогрессе и результатах тестирования не
@@ -137,7 +143,7 @@ function PrivacyPolicy() {
             оперативной памяти или локальном хранилище устройства Пользователя
             (если реализовано), и не обрабатываются сервером.
           </SimpleLi>
-        </SimpleUL>
+        </SimpleUl>
       </StyledSection>
 
       <StyledSection>
@@ -175,7 +181,7 @@ function PrivacyPolicy() {
           </Title>
         </SectionTitleWrapper>
 
-        <SimpleUL>
+        <SimpleUl>
           <SimpleLi>
             5.1. Пароли пользователей хранятся в виде криптографических хэшей с
             использованием алгоритма BCrypt (BCryptPasswordEncoder).
@@ -188,7 +194,7 @@ function PrivacyPolicy() {
             5.3. Авторизация пользователей осуществляется с использованием
             JWT-токенов, передаваемых через httpOnly cookies.
           </SimpleLi>
-        </SimpleUL>
+        </SimpleUl>
       </StyledSection>
 
       <StyledSection>
@@ -198,7 +204,7 @@ function PrivacyPolicy() {
           </Title>
         </SectionTitleWrapper>
 
-        <SimpleUL>
+        <SimpleUl>
           <SimpleLi>
             6.1. Данные пользователей хранятся на сервере бессрочно, пока
             учетная запись активна.
@@ -212,7 +218,7 @@ function PrivacyPolicy() {
             6.3. Полное физическое удаление связанных данных может быть
             ограничено технической сложностью и зависимостями между таблицами.
           </SimpleLi>
-        </SimpleUL>
+        </SimpleUl>
       </StyledSection>
 
       <StyledSection>
@@ -222,7 +228,7 @@ function PrivacyPolicy() {
           </Title>
         </SectionTitleWrapper>
 
-        <SimpleUL>
+        <SimpleUl>
           <SimpleLi>7.1. Пользователь может удалить свой аккаунт.</SimpleLi>
           <SimpleLi>
             <Text>7.2. При удалении аккаунта:</Text>
@@ -235,7 +241,7 @@ function PrivacyPolicy() {
               </StyledLi>
             </StyledUl>
           </SimpleLi>
-        </SimpleUL>
+        </SimpleUl>
       </StyledSection>
 
       <StyledSection>
@@ -245,7 +251,7 @@ function PrivacyPolicy() {
           </Title>
         </SectionTitleWrapper>
 
-        <SimpleUL>
+        <SimpleUl>
           <SimpleLi>
             8.1. Сервис использует cookie только для хранения JWT-токена
             авторизации.
@@ -257,7 +263,7 @@ function PrivacyPolicy() {
             8.3. Дополнительные cookies или локальные хранилища могут
             использоваться только для технической работы авторизации.
           </SimpleLi>
-        </SimpleUL>
+        </SimpleUl>
       </StyledSection>
 
       <StyledSection>
@@ -267,7 +273,7 @@ function PrivacyPolicy() {
           </Title>
         </SectionTitleWrapper>
 
-        <SimpleUL>
+        <SimpleUl>
           <SimpleLi>
             9.1. Администрация не передает персональные данные пользователей
             третьим лицам, за исключением случаев, предусмотренных
@@ -284,7 +290,7 @@ function PrivacyPolicy() {
             Analytics, Яндекс.Метрика и аналогичные) на момент публикации данной
             Политики.
           </SimpleLi>
-        </SimpleUL>
+        </SimpleUl>
       </StyledSection>
 
       <StyledSection>
@@ -294,7 +300,7 @@ function PrivacyPolicy() {
           </Title>
         </SectionTitleWrapper>
 
-        <SimpleUL>
+        <SimpleUl>
           <SimpleLi>
             10.1. Администрация принимает разумные технические и организационные
             меры для защиты данных пользователей.
@@ -303,7 +309,7 @@ function PrivacyPolicy() {
             10.2. Однако Пользователь понимает, что ни один способ передачи или
             хранения данных не является абсолютно безопасным.
           </SimpleLi>
-        </SimpleUL>
+        </SimpleUl>
       </StyledSection>
 
       <StyledSection>
@@ -313,7 +319,7 @@ function PrivacyPolicy() {
           </Title>
         </SectionTitleWrapper>
 
-        <SimpleUL>
+        <SimpleUl>
           <SimpleLi>
             11.1. Сервис не устанавливает строгих возрастных ограничений, однако
             рекомендуется использование лицами старше 14 лет.
@@ -322,7 +328,7 @@ function PrivacyPolicy() {
             11.2. Администрация не осуществляет намеренный сбор данных лиц
             младше установленного возраста без согласия законных представителей.
           </SimpleLi>
-        </SimpleUL>
+        </SimpleUl>
       </StyledSection>
 
       <StyledSection>
@@ -347,7 +353,19 @@ function PrivacyPolicy() {
       <StyledSection>
         <SectionTitleWrapper>
           <Title level={2} size="medium">
-            13. Контакты
+            13. Изменения Политики
+          </Title>
+        </SectionTitleWrapper>
+        <Text>
+          Администрация вправе вносить изменения в настоящую Политику.
+          Актуальная версия всегда доступна в Сервисе.
+        </Text>
+      </StyledSection>
+
+      <StyledSection>
+        <SectionTitleWrapper>
+          <Title level={2} size="medium">
+            14. Контакты
           </Title>
         </SectionTitleWrapper>
 
@@ -360,18 +378,6 @@ function PrivacyPolicy() {
             Email: <a href="mailto:email@example.com">email@example.com</a>
           </Text>
         </address>
-      </StyledSection>
-
-      <StyledSection>
-        <SectionTitleWrapper>
-          <Title level={2} size="medium">
-            14. Изменения Политики
-          </Title>
-        </SectionTitleWrapper>
-        <Text>
-          Администрация вправе вносить изменения в настоящую Политику.
-          Актуальная версия всегда доступна в Сервисе.
-        </Text>
       </StyledSection>
     </SectionWrapper>
   );

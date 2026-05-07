@@ -25,4 +25,8 @@ export const StyledUl = styled(Ul)`
 
 export const StyledLi = styled(Li)`
   margin-bottom: 0.75rem;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
 `;
