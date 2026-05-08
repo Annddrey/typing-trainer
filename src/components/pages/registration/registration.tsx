@@ -263,14 +263,16 @@ function Registration() {
             />
 
             {localProgress.length ? (
-              <Checkbox
-                label="Сохранить локальный прогресс"
-                name="progress"
-                checked={isSaveProgress}
-                onChange={() => {
-                  setIsSaveProgress(!isSaveProgress);
-                }}
-              />
+              <ErrorWrapper>
+                <Checkbox
+                  label="Сохранить локальный прогресс"
+                  name="progress"
+                  checked={isSaveProgress}
+                  onChange={() => {
+                    setIsSaveProgress(!isSaveProgress);
+                  }}
+                />
+              </ErrorWrapper>
             ) : null}
 
             <ErrorWrapper>

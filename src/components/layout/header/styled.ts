@@ -3,11 +3,11 @@ import { Breakpoints } from '@/consts';
 import styled from 'styled-components';
 
 export const StyledHeader = styled.header`
+  position: relative;
   padding: 0.75rem 0;
 `;
 
 export const HeaderInner = styled.div`
-  position: relative;
   display: flex;
   align-items: center;
 `;
@@ -22,8 +22,7 @@ export const NavButtonWrapper = styled.div`
   @media (max-width: ${Breakpoints.OnlyMobile}) {
     display: block;
     position: absolute;
-    right: 0;
-    margin-right: -0.3125rem;
+    right: ${({ theme }) => theme.pageSpacing.basic};
   }
 `;
 
@@ -35,8 +34,10 @@ export const HeaderMenuWrapper = styled.div<{ $isOpened: boolean }>`
     left: -${({ theme }) => theme.pageSpacing.basic};
     right: -${({ theme }) => theme.pageSpacing.basic};
     flex-direction: column;
-    padding: 1.25rem 0;
     background-color: ${({ theme }) => theme.colors.bg};
+    border-radius: 4rem;
+    overflow: hidden;
+    box-shadow: 0 0 1rem ${({ theme }) => theme.colors.shadow};
     z-index: 1;
   }
 
@@ -64,13 +65,28 @@ export const UserMenuList = styled(Ul)`
   }
 `;
 
-export const UserMenuItem = styled(Li)``;
-
-export const ProfileListItem = styled.span``;
+export const UserMenuItem = styled(Li)`
+  @media (max-width: ${Breakpoints.OnlyMobile}) {
+    padding: 1rem 0;
+  }
+`;
 
 export const LoginButtonImgWrapper = styled.span`
   height: auto;
   width: 1rem;
   margin-right: 0.625rem;
   line-height: 0;
+`;
+
+export const DropdownMenuItem = styled.span`
+  font-family: 'Inter', sans-serif;
+  display: block;
+  padding: 0.75rem 0;
+  text-align: center;
+  font-weight: 500;
+  color: ${({ theme }) => theme.colors.textSecondary};
+
+  &: hover {
+    color: ${({ theme }) => theme.colors.primary};
+  }
 `;

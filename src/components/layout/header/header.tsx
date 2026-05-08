@@ -6,6 +6,7 @@ import { DefaultLink } from '@/components/styled';
 import LoginImg from '@/assets/login.svg';
 import { AppRoute } from '@/consts';
 import {
+  DropdownMenuItem,
   HeaderInner,
   HeaderMenuWrapper,
   LoginButtonImgWrapper,
@@ -31,11 +32,11 @@ function Header() {
 
   const userMenu: MenuItem[] = [
     {
-      children: 'Профиль',
+      children: <DropdownMenuItem>Профиль</DropdownMenuItem>,
       to: AppRoute.PROFILE,
     },
     {
-      children: 'Выйти',
+      children: <DropdownMenuItem>Выйти</DropdownMenuItem>,
       onClick: () => dispatch(logoutUser()),
     },
   ];
@@ -59,6 +60,7 @@ function Header() {
             <NavWrapper>
               <Nav />
             </NavWrapper>
+
             <UserMenuList>
               <UserMenuItem>
                 {user === null ? (

@@ -14,17 +14,14 @@ export const TriggerWrapper = styled.div`
 `;
 
 export const Menu = styled.div`
-  position: absolute;
-  top: calc(100% + 10px);
-  right: 0;
-  min-width: 160px;
-  padding: 1rem;
+  min-width: 10rem;
+  display: flex;
+  flex-direction: column;
   background-color: #ffffff;
   border-radius: 1.5rem;
   box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
-  z-index: 100;
-  display: flex;
-  flex-direction: column;
+  overflow: hidden;
+  z-index: 1;
 
   animation: fadeIn 0.2s ease-out;
 
@@ -41,13 +38,18 @@ export const Menu = styled.div`
 `;
 
 export const MenuItem = styled(DefaultLink)<{ to?: string }>`
+  font-family: inherit;
+  padding: 0;
   font-family: sans-serif;
-  font-size: 14px;
+  font-weight: 500;
+  font-size: 1rem;
   color: #333;
   cursor: pointer;
   transition: background-color 0.2s;
   border: none;
   background: none;
+  text-align: center;
+  outline-offset: -0.125rem;
 
   &:hover {
     background-color: #f5f5f5;

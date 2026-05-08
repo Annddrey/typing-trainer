@@ -19,8 +19,13 @@ export const StyledLi = styled(Li)<{ $isCurrentPage?: boolean }>`
   color: ${({ theme, $isCurrentPage }) =>
     $isCurrentPage ? theme.colors.primary : theme.colors.textSecondary};
 
+  transition:
+    color 0.2s ease-out,
+    background-color 0.2s ease-out;
+
   &:hover {
     color: ${({ theme }) => theme.colors.primaryHover};
+    background-color: ${({ theme }) => theme.colors.surface};
   }
 
   &:active {
@@ -41,7 +46,7 @@ export const NavLink = styled(DefaultLink)<{ $isCurrentPage?: boolean }>`
   padding: 1rem;
   line-height: 1;
   font-weight: 500;
-  transition: color 0.2s ease-out;
+  outline-offset: -0.125rem;
 
   @media (min-width: ${Breakpoints.Tablet}) {
     padding: 0.5rem;
