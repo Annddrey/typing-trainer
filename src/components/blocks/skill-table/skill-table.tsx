@@ -3,6 +3,9 @@ import Card from '@/components/ui/card/card';
 import StarImg from '@/assets/star.svg';
 import LightningImg from '@/assets/lightning.svg';
 import { VisuallyHiddenText } from '@/components/styled';
+import { useGetBestResultsQuery } from '@/features/test-results/test-results-api';
+import { useAppSelector } from '@/components/app/hooks';
+import { selectAllPrograms } from '@/features/programs/program-selectors';
 import {
   GridCell,
   GridHeader,
@@ -14,6 +17,9 @@ import {
 } from './styled';
 
 function SkillTable() {
+  const { data: bestResults } = useGetBestResultsQuery();
+  const programs = useAppSelector(selectAllPrograms);
+
   return (
     <Card>
       <VisuallyHiddenText as="h2">Ваши навыки</VisuallyHiddenText>
@@ -38,17 +44,15 @@ function SkillTable() {
           </GridHeader>
         </GridRow>
 
-        <GridRow>
-          <GridCell>Английская</GridCell>
-          <GridCell>89</GridCell>
-          <GridCell>234</GridCell>
-        </GridRow>
-
-        <GridRow>
-          <GridCell>Русская</GridCell>
-          <GridCell>93</GridCell>
-          <GridCell>186</GridCell>
-        </GridRow>
+        {bestResults?.map((result) => (
+          <GridRow key={result.id}>
+            <GridCell>
+              {programs.find((p) => p.id === result.layoutId)?.name}
+            </GridCell>
+            <GridCell>{result.accuracy}</GridCell>
+            <GridCell>{result.cpm}</GridCell>
+          </GridRow>
+        ))}
       </GridTable>
     </Card>
   );

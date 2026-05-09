@@ -37,6 +37,8 @@ export const GridHeader = styled.div.attrs({ role: 'columnheader' })`
 export const GridCell = styled.div.attrs({ role: 'cell' })`
   font-size: 0.75rem;
   text-align: center;
+  font-weight: 500;
+  color: ${({ theme }) => theme.colors.textSecondary};
 
   &:first-child {
     text-align: start;
