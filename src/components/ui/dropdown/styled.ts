@@ -14,11 +14,11 @@ export const TriggerWrapper = styled.div`
 `;
 
 export const Menu = styled.div`
-  min-width: 10rem;
+  min-width: 12rem;
   display: flex;
   flex-direction: column;
   background-color: #ffffff;
-  border-radius: 1.5rem;
+  border-radius: 1.75rem;
   box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
   overflow: hidden;
   z-index: 1;

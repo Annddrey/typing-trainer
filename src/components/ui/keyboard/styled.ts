@@ -43,21 +43,17 @@ export const KeyListItem = styled(Li)<{ $flex: 0 | 1 }>`
   height: 1.1643rem;
   min-width: 1.1643rem;
   max-width: 7.5rem;
-  border-radius: 0.292rem;
-  overflow: hidden;
 
   @media (min-width: ${Breakpoints.Tablet}) {
     height: 2.6706rem;
     min-width: 2.6706rem;
     max-width: 17.375rem;
-    border-radius: 0.6676rem;
   }
 
   @media (min-width: ${Breakpoints.Desktop}) {
     height: 3.1056rem;
     min-width: 3.1056rem;
     max-width: 20.25rem;
-    border-radius: 0.7764rem;
   }
 `;
 
@@ -74,22 +70,23 @@ export const Key = styled.span<{
   padding: 0.375rem;
   font-size: 0.25rem;
   line-height: 1;
-  ${({ $isDesired }) => $isDesired && 'color: #ffffff;'};
-  background-color: ${({ theme, $finger, $isColored, $isDesired }) => {
-    if (!$isDesired) {
-      return $isColored && $finger >= 0 && $finger < theme.colors.finger.length
-        ? theme.colors.finger[$finger]
-        : theme.colors.secondary;
-    }
-    return theme.colors.primaryHover;
-  }};
+  background-color: ${({ theme, $finger, $isColored }) =>
+    $isColored && $finger >= 0 && $finger < theme.colors.finger.length
+      ? theme.colors.finger[$finger]
+      : theme.colors.secondary};
   box-sizing: border-box;
+  border-radius: 0.292rem;
+
+  ${({ theme, $isDesired }) =>
+    $isDesired ? `outline: 0.125rem solid ${theme.colors.primary};` : ''}
 
   @media (min-width: ${Breakpoints.Tablet}) {
     font-size: 0.7rem;
+    border-radius: 0.6676rem;
   }
 
   @media (min-width: ${Breakpoints.Desktop}) {
     font-size: 0.75rem;
+    border-radius: 0.7764rem;
   }
 `;

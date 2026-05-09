@@ -2,6 +2,11 @@ import styled from 'styled-components';
 import { Breakpoints } from '@/consts';
 import { DefaultLink, Li, Ul } from '@/components/styled';
 import Title from '@/components/ui/title/title';
+import Card from '@/components/ui/card/card';
+
+export const StyledCard = styled(Card)`
+  min-height: 10rem;
+`;
 
 export const CardTitle = styled(Title)`
   font-weight: 700;
@@ -48,7 +53,8 @@ export const LayoutName = styled(DefaultLink)`
   font-size: 0.875rem;
   line-height: 1;
   margin-right: 0.5rem;
-  color: ${({ theme }) => theme.colors.primary};
+  font-weight: 700;
+  color: ${({ theme }) => theme.colors.textSecondary};
   text-decoration: underline;
   transition: color 0.15s ease-out;
 

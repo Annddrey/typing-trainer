@@ -3,6 +3,9 @@ import Card from '@/components/ui/card/card';
 import settingsImg from '@/assets/settings.svg';
 import SVGButton from '@/components/ui/svg-button/svg-button';
 import Avatar from '@/components/ui/avatar/avatar';
+import Popup from '@/components/ui/popup/popup';
+import ProfileEditor from '../profile-editor/profile-editor';
+import { usePopupController } from '@/utils/hooks';
 import {
   AvatarWrapper,
   CardTitle,
@@ -11,9 +14,6 @@ import {
   UserEmail,
   UserNameWrapper,
 } from './styled';
-import Popup from '@/components/ui/popup/popup';
-import ProfileEditor from '../profile-editor/profile-editor';
-import { usePopupController } from '@/utils/hooks';
 
 interface ProfileHeaderProps {
   user: User | null;
@@ -26,9 +26,9 @@ function ProfileHeader({ user }: ProfileHeaderProps) {
   });
   return (
     <>
-      {user && (
-        <Card as="header">
-          <PageHeaderCardInner>
+      <Card as="header">
+        <PageHeaderCardInner>
+          {user && (
             <ProfileButtonWrapper>
               <SVGButton
                 onClick={() => setIsProfileEditorPopup(true)}
@@ -36,21 +36,21 @@ function ProfileHeader({ user }: ProfileHeaderProps) {
                 ariaLabel="Редактировать профиль"
               />
             </ProfileButtonWrapper>
+          )}
 
-            <AvatarWrapper>
-              <Avatar />
-            </AvatarWrapper>
+          <AvatarWrapper>
+            <Avatar />
+          </AvatarWrapper>
 
-            <UserNameWrapper>
-              <CardTitle size="small" level={2}>
-                {user.username}
-              </CardTitle>
-            </UserNameWrapper>
+          <UserNameWrapper>
+            <CardTitle size="small" level={2}>
+              {user ? user.username : 'Unauthorized'}
+            </CardTitle>
+          </UserNameWrapper>
 
-            <UserEmail>{user.email}</UserEmail>
-          </PageHeaderCardInner>
-        </Card>
-      )}
+          {user && <UserEmail>{user.email}</UserEmail>}
+        </PageHeaderCardInner>
+      </Card>
 
       <Popup isActive={isProfileEditorPopup} ref={profileEditorPopupRef}>
         <ProfileEditor

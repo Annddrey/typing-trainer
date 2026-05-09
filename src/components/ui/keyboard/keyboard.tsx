@@ -1,11 +1,10 @@
-import React from 'react';
 import { Key, KeyList, KeyListItem, KeyRowsList } from './styled';
-import KeyboardLayouts, { KeyboardLayoutsType } from './keyboardLayouts';
+import кeyboardLayouts from './keyboardLayouts';
 import { Li } from '@/components/styled';
 
 interface KeyboardProps {
   currentKey?: string;
-  layout: keyof KeyboardLayoutsType;
+  layout?: keyof KeyboardLayouts;
   isShowCurrentKey?: boolean;
   isFingerColoring: boolean;
   isShowKeyboard?: boolean;
@@ -13,12 +12,12 @@ interface KeyboardProps {
 
 function Keyboard({
   currentKey = '',
-  layout,
+  layout = 'qwerty',
   isShowCurrentKey = false,
   isFingerColoring,
   isShowKeyboard = true,
 }: KeyboardProps) {
-  const keyboardLayout = KeyboardLayouts[layout];
+  const keyboardLayout = кeyboardLayouts[layout];
 
   return (
     isShowKeyboard && (

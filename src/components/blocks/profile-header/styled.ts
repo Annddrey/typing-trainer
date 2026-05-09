@@ -52,7 +52,7 @@ export const UserEmail = styled(P)`
   justify-self: start;
   font-size: 1rem;
   line-height: 1;
-  font-weight: 500;
+  font-weight: 700;
   color: ${({ theme }) => theme.colors.textMuted};
 `;
 

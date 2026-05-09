@@ -1,4 +1,3 @@
-import React from 'react';
 import SectionWrapper from '@/components/layout/section-wrapper/section-wrapper';
 import { useAppSelector } from '@/components/app/hooks';
 import { selectCurrentProgram } from '@/features/programs/program-selectors';

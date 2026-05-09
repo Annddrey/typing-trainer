@@ -27,9 +27,11 @@ function Profile() {
           <ProgramProgress />
         </ProgramProgressWrapper>
 
-        <SkillsWrapper>
-          <SkillTable />
-        </SkillsWrapper>
+        {user && (
+          <SkillsWrapper>
+            <SkillTable />
+          </SkillsWrapper>
+        )}
       </PageInner>
     </SectionWrapper>
   );

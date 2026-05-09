@@ -231,7 +231,7 @@ function Exercise() {
               <Keyboard
                 {...keyboardSettings}
                 currentKey={remainingText[0]}
-                layout="english"
+                layout={currentProgram?.layoutName}
               />
             </KeyboardWrapper>
           </SectionInner>

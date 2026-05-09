@@ -23,8 +23,10 @@ import { useAppDispatch, useAppSelector } from '@/components/app/hooks';
 import ProfileButton from '@/components/ui/profile-button/profile-button';
 import Dropdown, { MenuItem } from '@/components/ui/dropdown/dropdown';
 import { logoutUser } from '@/features/user/user-slice';
+import { useNavigate } from 'react-router-dom';
 
 function Header() {
+  const navigate = useNavigate();
   const dispatch = useAppDispatch();
   const user = useAppSelector((state) => state.user.user);
   const [isOpenedMenu, setIsOpenedMenu] = useState(false);
@@ -37,7 +39,14 @@ function Header() {
     },
     {
       children: <DropdownMenuItem>Выйти</DropdownMenuItem>,
-      onClick: () => dispatch(logoutUser()),
+      onClick: () => {
+        try {
+          dispatch(logoutUser()).unwrap();
+          navigate(AppRoute.PROGRAM, { replace: true });
+        } catch {
+          console.error('Logout error');
+        }
+      },
     },
   ];
 

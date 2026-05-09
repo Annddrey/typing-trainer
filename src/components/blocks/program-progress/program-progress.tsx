@@ -1,4 +1,3 @@
-import Card from '@/components/ui/card/card';
 import { useAppSelector } from '@/components/app/hooks';
 import { selectAllPrograms } from '@/features/programs/program-selectors';
 import ProgressItem from './progress-item';
@@ -8,6 +7,7 @@ import {
   LayoutList,
   LayoutListItem,
   ProgramProgressCardInner,
+  StyledCard,
 } from './styled';
 
 function ProgramProgress() {
@@ -15,7 +15,7 @@ function ProgramProgress() {
   const allProgress = useAppSelector(selectAllProgressData);
 
   return (
-    <Card>
+    <StyledCard>
       <ProgramProgressCardInner>
         <CardTitle size="small" level={2}>
           Прогресс тренажеров
@@ -33,7 +33,7 @@ function ProgramProgress() {
             ))}
         </LayoutList>
       </ProgramProgressCardInner>
-    </Card>
+    </StyledCard>
   );
 }
 

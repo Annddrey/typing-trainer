@@ -1,6 +1,7 @@
 const english: TypingProgram = {
   id: 1,
   name: 'english',
+  layoutName: 'qwerty',
   language: 'en',
   sections: [
     {
@@ -747,6 +748,7 @@ const english: TypingProgram = {
 const russian: TypingProgram = {
   id: 2,
   name: 'russian',
+  layoutName: 'йцукен',
   language: 'ru',
   sections: [
     {

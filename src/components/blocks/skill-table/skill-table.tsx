@@ -1,5 +1,3 @@
-import React from 'react';
-import Card from '@/components/ui/card/card';
 import StarImg from '@/assets/star.svg';
 import LightningImg from '@/assets/lightning.svg';
 import { VisuallyHiddenText } from '@/components/styled';
@@ -14,6 +12,7 @@ import {
   IconWrapper,
   IndicatorText,
   IndicatorWrapper,
+  StyledCard,
 } from './styled';
 
 function SkillTable() {
@@ -21,7 +20,7 @@ function SkillTable() {
   const programs = useAppSelector(selectAllPrograms);
 
   return (
-    <Card>
+    <StyledCard>
       <VisuallyHiddenText as="h2">Ваши навыки</VisuallyHiddenText>
       <GridTable>
         <GridRow>
@@ -54,7 +53,7 @@ function SkillTable() {
           </GridRow>
         ))}
       </GridTable>
-    </Card>
+    </StyledCard>
   );
 }
 

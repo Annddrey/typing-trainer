@@ -34,9 +34,23 @@ declare module '*.svg' {
   export default src;
 }
 
+type KeyboardKey = {
+  label: React.ReactNode;
+  finger: number;
+  flex: 0 | 1;
+};
+
+type KeyboardLayout = KeyboardKey[][];
+
+type KeyboardLayouts = {
+  qwerty: KeyboardLayout;
+  йцукен: KeyboardLayout;
+};
+
 type TypingProgram = {
   id: number;
   name: string;
+  layoutName: keyof KeyboardLayouts;
   language: string;
   sections: ProgramSection[];
 };

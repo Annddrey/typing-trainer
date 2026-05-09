@@ -1,5 +1,10 @@
+import Card from '@/components/ui/card/card';
 import { Breakpoints } from '@/consts';
 import styled from 'styled-components';
+
+export const StyledCard = styled(Card)`
+  min-height: 10rem;
+`;
 
 export const GridTable = styled.div.attrs({ role: 'table' })`
   display: grid;

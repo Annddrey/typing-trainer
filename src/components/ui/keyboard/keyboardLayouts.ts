@@ -1,8 +1,6 @@
-import React from 'react';
-
 // Finger indices: 0-7, L-to-R, palms down. 0-3: LH, 4-7: RH. Thumbs separate.
-const KeyboardLayouts: KeyboardLayoutsType = {
-  english: [
+const кeyboardLayouts: KeyboardLayouts = {
+  qwerty: [
     [
       { label: '`', finger: 0, flex: 0 },
       { label: '1', finger: 0, flex: 0 },
@@ -66,14 +64,71 @@ const KeyboardLayouts: KeyboardLayoutsType = {
     ],
     [{ label: 'space', finger: -1, flex: 1 }],
   ],
+
+  йцукен: [
+    [
+      { label: 'ё', finger: 0, flex: 0 },
+      { label: '1', finger: 0, flex: 0 },
+      { label: '2', finger: 0, flex: 0 },
+      { label: '3', finger: 1, flex: 0 },
+      { label: '4', finger: 2, flex: 0 },
+      { label: '5', finger: 3, flex: 0 },
+      { label: '6', finger: 3, flex: 0 },
+      { label: '7', finger: 4, flex: 0 },
+      { label: '8', finger: 5, flex: 0 },
+      { label: '9', finger: 6, flex: 0 },
+      { label: '0', finger: 7, flex: 0 },
+      { label: '-', finger: 7, flex: 0 },
+      { label: '=', finger: 7, flex: 0 },
+      { label: 'Backspace', finger: 7, flex: 1 },
+    ],
+    [
+      { label: 'Tab', finger: 0, flex: 1 },
+      { label: 'й', finger: 0, flex: 0 },
+      { label: 'ц', finger: 1, flex: 0 },
+      { label: 'у', finger: 2, flex: 0 },
+      { label: 'к', finger: 3, flex: 0 },
+      { label: 'е', finger: 3, flex: 0 },
+      { label: 'н', finger: 4, flex: 0 },
+      { label: 'г', finger: 4, flex: 0 },
+      { label: 'ш', finger: 5, flex: 0 },
+      { label: 'щ', finger: 6, flex: 0 },
+      { label: 'з', finger: 7, flex: 0 },
+      { label: 'х', finger: 7, flex: 0 },
+      { label: 'ъ', finger: 7, flex: 0 },
+      { label: '\\', finger: 7, flex: 1 },
+    ],
+    [
+      { label: 'CapsLk', finger: 0, flex: 1 },
+      { label: 'ф', finger: 0, flex: 0 },
+      { label: 'ы', finger: 1, flex: 0 },
+      { label: 'в', finger: 2, flex: 0 },
+      { label: 'а', finger: 3, flex: 0 },
+      { label: 'п', finger: 3, flex: 0 },
+      { label: 'р', finger: 4, flex: 0 },
+      { label: 'о', finger: 4, flex: 0 },
+      { label: 'л', finger: 5, flex: 0 },
+      { label: 'д', finger: 6, flex: 0 },
+      { label: 'ж', finger: 7, flex: 0 },
+      { label: 'э', finger: 7, flex: 0 },
+      { label: 'Enter', finger: 7, flex: 1 },
+    ],
+    [
+      { label: 'Shift', finger: 0, flex: 1 },
+      { label: 'я', finger: 0, flex: 0 },
+      { label: 'ч', finger: 1, flex: 0 },
+      { label: 'с', finger: 2, flex: 0 },
+      { label: 'м', finger: 3, flex: 0 },
+      { label: 'и', finger: 3, flex: 0 },
+      { label: 'т', finger: 4, flex: 0 },
+      { label: 'ь', finger: 4, flex: 0 },
+      { label: 'б', finger: 5, flex: 0 },
+      { label: 'ю', finger: 6, flex: 0 },
+      { label: '.', finger: 7, flex: 0 },
+      { label: 'Shift', finger: 7, flex: 1 },
+    ],
+    [{ label: 'space', finger: -1, flex: 1 }],
+  ],
 };
 
-export type KeyboardLayoutsType = {
-  english: LayoutType;
-};
-
-type LayoutType = KeyType[][];
-
-type KeyType = { label: React.ReactNode; finger: number; flex: 0 | 1 };
-
-export default KeyboardLayouts;
+export default кeyboardLayouts;

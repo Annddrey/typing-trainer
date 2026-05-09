@@ -7,6 +7,8 @@ import Button from '@/components/ui/button/button';
 import { useAppDispatch } from '@/components/app/hooks';
 import { deleteAccount, updateUsername } from '@/features/user/user-slice';
 import { useTheme } from 'styled-components';
+import { useNavigate } from 'react-router-dom';
+import { AppRoute } from '@/consts';
 
 interface ProfileEditorProps {
   onUpdateUsername?: () => void;
@@ -18,6 +20,7 @@ function ProfileEditor({
   onDeleteAccoutn,
 }: ProfileEditorProps) {
   const theme = useTheme();
+  const navigate = useNavigate();
   const dispatch = useAppDispatch();
   const [usernameInput, setUsernameInput] = useState('');
   const [touched, setTouched] = useState({ username: false });
@@ -61,6 +64,7 @@ function ProfileEditor({
       setUsernameInput('');
       setTouched({ username: false });
       onDeleteAccoutn?.();
+      navigate(AppRoute.PROGRAM, { replace: true });
     } catch {
       console.log('account deletion error');
     }
