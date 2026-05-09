@@ -88,12 +88,9 @@ function useTypingTracker({
 
       if (evt.ctrlKey || evt.altKey || evt.metaKey) return;
 
-      if (pressedKey.length !== 1 && pressedKey !== 'Enter') return;
+      if (pressedKey.length !== 1) return;
 
-      if (
-        pressedKey === expectedChar ||
-        (expectedChar === '\n' && pressedKey === 'Enter')
-      ) {
+      if (pressedKey === expectedChar) {
         pressKeyTimerRef.current = setTimedState(
           setIsPressedKey,
           true,

@@ -99,11 +99,9 @@ function useTestingTracker({
       if (pressedKey === ' ') evt.preventDefault();
 
       if (evt.ctrlKey || evt.altKey || evt.metaKey) return;
-      if (pressedKey.length !== 1 && pressedKey !== 'Enter') return;
+      if (pressedKey.length !== 1) return;
 
-      const isCorrectKey =
-        pressedKey === currentWord[symbolIndex] ||
-        (pressedKey === 'Enter' && currentWord[symbolIndex] === '\n');
+      const isCorrectKey = pressedKey === currentWord[symbolIndex];
 
       if (isCorrectKey) {
         if (wordIndex === 0 && symbolIndex === 0) {

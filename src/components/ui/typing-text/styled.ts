@@ -124,6 +124,8 @@ export const ErrorHighlight = styled(motion.span)`
   top: 0;
   right: 0;
   bottom: 0;
+  min-width: 0.5rem;
+  min-height: 1.75rem;
   border-radius: 0.25rem;
   background-color: ${({ theme }) => theme.colors.error};
   z-index: -1;

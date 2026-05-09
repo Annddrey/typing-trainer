@@ -39,6 +39,7 @@ function Registration() {
   const [isSaveProgress, setIsSaveProgress] = useState(false);
   const [isSending, setIsSending] = useState(false);
   const [isAlert, setAlert] = useState(false);
+  const [isErrorAlert, setIsErrorAlert] = useState(false);
   const [alertText, setAlerText] = useState('');
   const alertTimerRef = useRef<ReturnType<typeof setTimeout>>(null);
   const [formFields, setFormFields] = useState({
@@ -49,6 +50,7 @@ function Registration() {
     code: '',
     isAgreement: false,
   });
+  console.log(isVerificationSent);
   const [touched, setTouched] = useState({
     username: false,
     email: false,
@@ -65,8 +67,13 @@ function Registration() {
     };
   }, []);
 
-  const handleSetAlert = (text: string, delayMs: number) => {
+  const handleSetAlert = (
+    text: string,
+    delayMs: number,
+    isError: boolean = false
+  ) => {
     setAlerText(text);
+    setIsErrorAlert(isError);
     alertTimerRef.current = setTimedState(
       setAlert,
       true,
@@ -98,7 +105,7 @@ function Registration() {
         10000
       );
     } catch (error) {
-      handleSetAlert(String(error), 10000);
+      handleSetAlert(String(error), 10000, true);
     } finally {
       setIsSending(false);
     }
@@ -145,13 +152,15 @@ function Registration() {
           dispatch(clearLocalProgress());
           navigate(AppRoute.PROGRAM, { replace: true });
         } catch (error) {
-          handleSetAlert(String(error), 10000);
+          handleSetAlert(String(error), 10000, true);
         }
+      } else if (resultType === 'RESTORED') {
+        navigate(AppRoute.PROGRAM, { replace: true });
       } else if (resultType === 'REGISTERED') {
         navigate(AppRoute.PROGRAM, { replace: true });
       }
     } catch (error) {
-      handleSetAlert(String(error), 10000);
+      handleSetAlert(String(error), 10000, true);
     }
   };
 
@@ -160,7 +169,7 @@ function Registration() {
       {user ? null : (
         <AuthWrapper>
           <AlertWrapper>
-            <Alert role="status" isOff={!isAlert}>
+            <Alert role="status" isOff={!isAlert} isError={isErrorAlert}>
               {alertText}
             </Alert>
           </AlertWrapper>
@@ -169,7 +178,8 @@ function Registration() {
           <AuthForm
             onSubmit={(evt) => {
               evt.preventDefault();
-              if (isValidForm && formFields.isAgreement) handleConfirm();
+              if (isValidForm && formFields.isAgreement && isVerificationSent)
+                handleConfirm();
             }}
           >
             <InputField

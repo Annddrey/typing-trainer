@@ -5,7 +5,7 @@ import ResetImg from '@/assets/reset.svg';
 import { usePopupController, useProgramSelectOptions } from '@/utils/hooks';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useAppDispatch, useAppSelector } from '@/components/app/hooks';
-import { textSeparation } from '@/utils/helpers';
+import { activeElementBlur, textSeparation } from '@/utils/helpers';
 import useTestingTracker from '@/utils/hooks/testing-tracker';
 import { useSaveTestResultMutation } from '@/features/test-results/test-results-api';
 import { fetchNewText } from '@/features/testing/testing-slice';
@@ -66,6 +66,7 @@ function TestingSection({ programId }: TestingSectionProps) {
   const handleReset = useCallback(() => {
     dispatch(fetchNewText());
     reset();
+    activeElementBlur();
     setIsResultPopup(false);
     setIsInputEnabled(true);
   }, [reset, dispatch, setIsResultPopup]);

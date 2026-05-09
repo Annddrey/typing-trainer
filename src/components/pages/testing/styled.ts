@@ -83,10 +83,6 @@ export const GridRow = styled.div.attrs({ role: 'row' })`
     text-align: center;
   }
 
-  & > *:not(:last-child) {
-    border-right: 0.0625rem solid ${({ theme }) => theme.colors.border};
-  }
-
   &:nth-child(odd) > * {
     background-color: ${({ theme }) => theme.colors.surface};
   }
@@ -106,5 +102,6 @@ export const GridHeader = styled.div.attrs({ role: 'columnheader' })`
 `;
 
 export const GridCell = styled.div.attrs({ role: 'cell' })`
-  color: ${({ theme }) => theme.colors.primary};
+  font-weight: 500;
+  color: ${({ theme }) => theme.colors.textSecondary};
 `;

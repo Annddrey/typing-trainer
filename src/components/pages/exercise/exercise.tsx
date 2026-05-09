@@ -14,7 +14,7 @@ import { AppRoute } from '@/consts';
 import { RotatingWrapper, VisuallyHiddenText } from '@/components/styled';
 import { nextExercise } from '@/features/programs/program-slice';
 import { useAppDispatch, useAppSelector } from '@/components/app/hooks';
-import { calculateResults } from '@/utils/helpers';
+import { activeElementBlur, calculateResults } from '@/utils/helpers';
 import {
   useOnscreenKeyboardSettings,
   usePopupController,
@@ -158,8 +158,7 @@ function Exercise() {
 
   const resetHandler = useCallback(() => {
     reset();
-    if (document.activeElement instanceof HTMLElement)
-      document.activeElement.blur();
+    activeElementBlur();
   }, [reset]);
 
   const returnHandler = useCallback(() => {
@@ -169,6 +168,7 @@ function Exercise() {
   }, [resetHandler, setResultPopupState]);
 
   const settingsClickHandler = useCallback(() => {
+    activeElementBlur();
     setSettingsPopupState(true);
     setIsInputEnabled(false);
   }, [setSettingsPopupState]);

@@ -25,7 +25,6 @@ export const StyledLi = styled(Li)<{ $isCurrentPage?: boolean }>`
 
   &:hover {
     color: ${({ theme }) => theme.colors.primaryHover};
-    background-color: ${({ theme }) => theme.colors.surface};
   }
 
   &:active {
@@ -38,6 +37,12 @@ export const StyledLi = styled(Li)<{ $isCurrentPage?: boolean }>`
 
   &:active::before {
     background-color: ${({ theme }) => theme.colors.primaryLight};
+  }
+
+  @media (max-width: ${Breakpoints.OnlyMobile}) {
+    &:hover {
+      background-color: ${({ theme }) => theme.colors.surface};
+    }
   }
 `;
 

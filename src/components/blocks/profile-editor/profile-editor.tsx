@@ -8,7 +8,15 @@ import { useAppDispatch } from '@/components/app/hooks';
 import { deleteAccount, updateUsername } from '@/features/user/user-slice';
 import { useTheme } from 'styled-components';
 
-function ProfileEditor() {
+interface ProfileEditorProps {
+  onUpdateUsername?: () => void;
+  onDeleteAccoutn?: () => void;
+}
+
+function ProfileEditor({
+  onUpdateUsername,
+  onDeleteAccoutn,
+}: ProfileEditorProps) {
   const theme = useTheme();
   const dispatch = useAppDispatch();
   const [usernameInput, setUsernameInput] = useState('');
@@ -37,11 +45,25 @@ function ProfileEditor() {
       username: usernameInput,
     };
 
-    dispatch(updateUsername(dataRequest));
+    try {
+      dispatch(updateUsername(dataRequest)).unwrap();
+      setUsernameInput('');
+      setTouched({ username: false });
+      onUpdateUsername?.();
+    } catch {
+      console.error('username change error');
+    }
   };
 
   const handleDelete = async () => {
-    dispatch(deleteAccount());
+    try {
+      dispatch(deleteAccount()).unwrap();
+      setUsernameInput('');
+      setTouched({ username: false });
+      onDeleteAccoutn?.();
+    } catch {
+      console.log('account deletion error');
+    }
   };
   return (
     <Form

@@ -53,7 +53,10 @@ function ProfileHeader({ user }: ProfileHeaderProps) {
       )}
 
       <Popup isActive={isProfileEditorPopup} ref={profileEditorPopupRef}>
-        <ProfileEditor />
+        <ProfileEditor
+          onUpdateUsername={() => setIsProfileEditorPopup(false)}
+          onDeleteAccoutn={() => setIsProfileEditorPopup(false)}
+        />
       </Popup>
     </>
   );

@@ -1,7 +1,7 @@
 export const theme = {
   colors: {
     bg: '#FFFFFF',
-    surface: '#F5F5F5',
+    surface: '#f7f7f7',
 
     surfaceAlt1: '#DCFCE7',
     surfaceAlt2: '#EEF5FF',

@@ -31,11 +31,11 @@ export const HeaderMenuWrapper = styled.div<{ $isOpened: boolean }>`
     position: absolute;
     display: ${({ $isOpened }) => ($isOpened ? 'flex' : 'none')};
     top: 100%;
-    left: -${({ theme }) => theme.pageSpacing.basic};
-    right: -${({ theme }) => theme.pageSpacing.basic};
+    left: 0;
+    right: 0;
     flex-direction: column;
     background-color: ${({ theme }) => theme.colors.bg};
-    border-radius: 4rem;
+    border-radius: 2rem;
     overflow: hidden;
     box-shadow: 0 0 1rem ${({ theme }) => theme.colors.shadow};
     z-index: 1;
