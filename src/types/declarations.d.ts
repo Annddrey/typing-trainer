@@ -176,3 +176,7 @@ type ConfirmationResponse = {
   resultType: RegisterResultType;
   hasRemoteProgress: boolean;
 };
+
+type TypingResult = ExerciseResault & {
+  accuracy: number;
+};

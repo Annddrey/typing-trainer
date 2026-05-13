@@ -1,12 +1,15 @@
 import SVGButton from '@/components/ui/svg-button/svg-button';
 import Select from '@/components/ui/select/select';
-import StyledTestText from '@/components/ui/typing-text/test-text';
+import TestText from '@/components/ui/typing-text/test-text';
 import ResetImg from '@/assets/reset.svg';
-import { usePopupController, useProgramSelectOptions } from '@/utils/hooks';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  usePopupController,
+  useProgramSelectOptions,
+  useTypingTracker,
+} from '@/utils/hooks';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useAppDispatch, useAppSelector } from '@/components/app/hooks';
-import { activeElementBlur, textSeparation } from '@/utils/helpers';
-import useTestingTracker from '@/utils/hooks/testing-tracker';
+import { activeElementBlur } from '@/utils/helpers';
 import { useSaveTestResultMutation } from '@/features/test-results/test-results-api';
 import { fetchNewText } from '@/features/testing/testing-slice';
 import Popup from '@/components/ui/popup/popup';
@@ -26,8 +29,7 @@ function TestingSection({ programId }: TestingSectionProps) {
   const dispatch = useAppDispatch();
   const [isInputEnabled, setIsInputEnabled] = useState(true);
   const lang = useAppSelector((state) => state.programs.currentProgramLang);
-  const currentText = useAppSelector((state) => state.testing.currentText);
-  const text = useMemo(() => textSeparation(currentText, 35), [currentText]);
+  const text = useAppSelector((state) => state.testing.currentText);
   const [saveTestResult] = useSaveTestResultMutation();
   const errorAnimControls = useRef<TypingTextRef>(null);
   const { layoutOptions, handleSelect, selectedIndex } =
@@ -41,24 +43,28 @@ function TestingSection({ programId }: TestingSectionProps) {
   });
 
   const handleCompletion = useCallback(
-    (result: TestResult) => {
-      saveTestResult(result);
+    (result: TypingResult) => {
+      saveTestResult({
+        layoutId: programId,
+        cpm: result.speed,
+        accuracy: result.accuracy,
+      });
       setIsInputEnabled(false);
       setIsResultPopup(true);
     },
-    [saveTestResult, setIsInputEnabled, setIsResultPopup]
+    [saveTestResult, setIsInputEnabled, setIsResultPopup, programId]
   );
 
   const handleTypo = useCallback(() => {
     errorAnimControls.current?.triggerErrorAnimation();
   }, []);
-  const { accuracy, cpm, targetSymbolCoordinates, isPressedKey, reset } =
-    useTestingTracker({
-      words: text,
+
+  const { completedText, remainingText, isPressedKey, cpm, accuracy, reset } =
+    useTypingTracker({
+      text,
       timeMs: 10000,
-      layoutId: programId,
       isInputEnabled,
-      onTypo: handleTypo,
+      onType: handleTypo,
       onComplete: handleCompletion,
     });
 
@@ -75,9 +81,8 @@ function TestingSection({ programId }: TestingSectionProps) {
   useEffect(() => {
     if (lang !== '') {
       dispatch(fetchNewText());
-      reset();
     }
-  }, [lang, dispatch, reset]);
+  }, [lang, dispatch]);
 
   return (
     <>
@@ -101,11 +106,10 @@ function TestingSection({ programId }: TestingSectionProps) {
           </SelectLayoutWrapper>
         </ControlOptionsWrapper>
 
-        <StyledTestText
+        <TestText
           ref={errorAnimControls}
-          currentWord={targetSymbolCoordinates[0]}
-          currentSymbol={targetSymbolCoordinates[1]}
-          words={text}
+          completedText={completedText}
+          remainingText={remainingText}
           isCursorBlinks={!isPressedKey && isInputEnabled}
         />
       </TestingSectionStyled>

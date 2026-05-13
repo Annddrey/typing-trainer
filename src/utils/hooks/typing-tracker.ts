@@ -1,25 +1,31 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { setTimedState } from '@/utils/helpers';
+import { setDelayedState, setTimedState } from '@/utils/helpers';
 
 interface TypingTrackerProps {
   text: string;
+  timeMs?: number;
   isInputEnabled: boolean;
   onType: () => void;
-  onComplete: (_result: ExerciseResault) => void;
+  onComplete: (_result: TypingResult) => void;
+  isTest?: boolean;
 }
 
 function useTypingTracker({
   text,
+  timeMs,
   isInputEnabled,
   onType,
   onComplete,
 }: TypingTrackerProps) {
+  const [isTimeOut, setIsTimeOut] = useState(false);
+  const [accuracy, setAccuracy] = useState(0);
   const [remainingText, setRemainingText] = useState(text);
   const [completedText, setCompletedText] = useState('');
   const [numberTypos, setNumberTypos] = useState(0);
   const [isPressedKey, setIsPressedKey] = useState(false);
   const [cpm, setCpm] = useState<number | null>(null);
-  const [start, setStart] = useState(0);
+  const [startTime, setStartTime] = useState(0);
+  const typingTimerRef = useRef<ReturnType<typeof setTimeout>>(null);
   const pressKeyTimerRef = useRef<ReturnType<typeof setTimeout>>(null);
 
   useEffect(() => {
@@ -27,7 +33,8 @@ function useTypingTracker({
     setCompletedText('');
     setNumberTypos(0);
     setCpm(null);
-    setStart(0);
+    setAccuracy(0);
+    setStartTime(0);
 
     if (pressKeyTimerRef.current) {
       clearTimeout(pressKeyTimerRef.current);
@@ -40,9 +47,11 @@ function useTypingTracker({
     completedText,
     remainingText,
     numberTypos,
+    accuracy,
+    isTimeOut,
     isPressedKey,
     cpm,
-    start,
+    startTime,
   });
 
   useEffect(() => {
@@ -51,9 +60,11 @@ function useTypingTracker({
       completedText,
       remainingText,
       numberTypos,
+      accuracy,
+      isTimeOut,
       isPressedKey,
       cpm,
-      start,
+      startTime,
     };
   });
 
@@ -64,6 +75,25 @@ function useTypingTracker({
       }
     };
   }, []);
+
+  useEffect(() => {
+    const typedCount = completedText.length;
+
+    let accuracy = 0;
+    if (typedCount !== 0)
+      accuracy = (typedCount / (typedCount + numberTypos)) * 100;
+
+    accuracy = Math.round(accuracy * 100) / 100;
+    setAccuracy(accuracy);
+
+    if (isTimeOut) {
+      const end = performance.now();
+      const seconds = (end - startTime) / 1000;
+      const newCpm = Math.round((completedText.length / seconds) * 60);
+      setCpm(newCpm);
+      onComplete?.({ mistakes: numberTypos, speed: newCpm, accuracy });
+    }
+  }, [completedText.length, isTimeOut, numberTypos, onComplete, startTime]);
 
   useEffect(() => {
     const handleCaptureKeydown = (evt: KeyboardEvent) => {
@@ -100,7 +130,15 @@ function useTypingTracker({
         );
 
         if (current.completedText === '') {
-          setStart(performance.now());
+          setStartTime(performance.now());
+          if (timeMs) {
+            typingTimerRef.current = setDelayedState<boolean>(
+              setIsTimeOut,
+              true,
+              timeMs,
+              typingTimerRef.current
+            );
+          }
         }
 
         const newCompleted = current.completedText + expectedChar;
@@ -110,10 +148,14 @@ function useTypingTracker({
 
         if (newRemainingText === '') {
           const end = performance.now();
-          const seconds = (end - current.start) / 1000;
+          const seconds = (end - current.startTime) / 1000;
           const newCpm = Math.round((newCompleted.length / seconds) * 60);
           setCpm(newCpm);
-          onComplete({ mistakes: current.numberTypos, speed: newCpm });
+          onComplete({
+            mistakes: current.numberTypos,
+            speed: newCpm,
+            accuracy: current.accuracy,
+          });
         }
       } else if (current.remainingText !== '' && current.completedText !== '') {
         setNumberTypos(current.numberTypos + 1);
@@ -122,14 +164,26 @@ function useTypingTracker({
         onType();
       }
     },
-    [onComplete, onType]
+    [onComplete, onType, timeMs]
   );
 
   const reset = useCallback(() => {
     setCompletedText('');
     setRemainingText(text);
+    setIsTimeOut(false);
+    setAccuracy(0);
     setNumberTypos(0);
     setCpm(null);
+
+    if (typingTimerRef.current) {
+      clearTimeout(typingTimerRef.current);
+      typingTimerRef.current = null;
+    }
+
+    if (pressKeyTimerRef.current) {
+      clearTimeout(pressKeyTimerRef.current);
+      pressKeyTimerRef.current = null;
+    }
   }, [text]);
 
   useEffect(() => {
@@ -146,6 +200,7 @@ function useTypingTracker({
     reset,
     isPressedKey,
     cpm,
+    accuracy,
   };
 }
 

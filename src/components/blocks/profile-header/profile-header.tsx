@@ -52,12 +52,15 @@ function ProfileHeader({ user }: ProfileHeaderProps) {
         </PageHeaderCardInner>
       </Card>
 
-      <Popup isActive={isProfileEditorPopup} ref={profileEditorPopupRef}>
-        <ProfileEditor
-          onUpdateUsername={() => setIsProfileEditorPopup(false)}
-          onDeleteAccoutn={() => setIsProfileEditorPopup(false)}
-        />
-      </Popup>
+      {user && (
+        <Popup isActive={isProfileEditorPopup} ref={profileEditorPopupRef}>
+          <ProfileEditor
+            isOpen={isProfileEditorPopup}
+            onUpdateUsername={() => setIsProfileEditorPopup(false)}
+            onDeleteAccoutn={() => setIsProfileEditorPopup(false)}
+          />
+        </Popup>
+      )}
     </>
   );
 }

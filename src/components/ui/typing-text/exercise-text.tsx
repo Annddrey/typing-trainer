@@ -1,14 +1,15 @@
 import { forwardRef, useImperativeHandle } from 'react';
 import { useTheme } from 'styled-components';
-import { useAnimationControls } from 'motion/react';
+import { useAnimate } from 'motion/react';
 import TextCursor from '@/components/ui/text-cursor/text-cursor';
 import {
   CompletedText,
   ExerciseTextField,
-  StyledExerciseText,
   TargetSymbol,
   ErrorHighlight,
+  StyledExerciseText,
 } from './styled';
+import { typoAnimation } from './typing-animations';
 
 interface ExerciseTextProps {
   completedText: string;
@@ -18,33 +19,21 @@ interface ExerciseTextProps {
 
 const ExerciseText = forwardRef<TypingTextRef, ExerciseTextProps>(
   function ExerciseText({ completedText, remainingText, isCursorBlinks }, ref) {
-    const targetSymbolErrorAnimation = useAnimationControls();
-    const errorHighlightAnimation = useAnimationControls();
     const targetSymbol = remainingText[0];
     const remainingT = remainingText.slice(1);
     const theme = useTheme();
     const INITIAL_COLOR = theme.colors.textPrimary;
+    const [scope, animate] = useAnimate();
 
     useImperativeHandle(ref, () => ({
-      triggerErrorAnimation: () => {
-        targetSymbolErrorAnimation.start({
-          color: [INITIAL_COLOR, '#ffffff', INITIAL_COLOR],
-          transition: { duration: 0.7, ease: 'easeOut' },
-        });
-        errorHighlightAnimation.start({
-          display: ['none', 'block', 'none'],
-          scaleX: [0, 1, 0],
-          opacity: [0, 1, 0],
-          transition: { duration: 0.7, ease: 'easeOut' },
-        });
-      },
+      triggerErrorAnimation: () => typoAnimation(animate, INITIAL_COLOR),
     }));
 
     return (
       <ExerciseTextField>
-        <StyledExerciseText>
+        <StyledExerciseText ref={scope}>
           <CompletedText>{completedText}</CompletedText>
-          <TargetSymbol animate={targetSymbolErrorAnimation}>
+          <TargetSymbol className="symbol">
             <TextCursor
               layoutId="cursor"
               transition={{
@@ -55,7 +44,7 @@ const ExerciseText = forwardRef<TypingTextRef, ExerciseTextProps>(
               }}
               $isBlink={isCursorBlinks}
             />
-            <ErrorHighlight animate={errorHighlightAnimation} />
+            <ErrorHighlight className="error-highlight" />
             {targetSymbol}
           </TargetSymbol>
           {remainingT}

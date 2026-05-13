@@ -7,7 +7,7 @@ export const fetchPrograms = createAsyncThunk<
   { rejectValue: string }
 >('programs/fetchPrograms', async (_, { rejectWithValue }) => {
   try {
-    const response = await fetch('http://localhost:8080/api/programs', {
+    const response = await fetch('/api/programs', {
       method: 'GET',
       headers: { 'Content-Type': 'application/json' },
     });

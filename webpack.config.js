@@ -85,7 +85,7 @@ export default {
     port: 3000,
       proxy: [
     {
-      context: ['/api'], // все запросы, начинающиеся с /api
+      context: ['/api'],
       target: 'http://localhost:8080',
       changeOrigin: true,
       secure: false,

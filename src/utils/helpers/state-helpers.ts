@@ -26,5 +26,8 @@ export const setDelayedState = <StateType>(
   prevTimer?: ReturnType<typeof setTimeout> | null
 ): ReturnType<typeof setTimeout> => {
   if (prevTimer !== null && prevTimer !== undefined) clearTimeout(prevTimer);
-  return setTimeout(() => stateSetter(value), delayMs);
+
+  return setTimeout(() => {
+    stateSetter(value);
+  }, delayMs);
 };

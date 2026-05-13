@@ -38,18 +38,15 @@ export const requestVerification = createAsyncThunk(
     { rejectWithValue }
   ) => {
     try {
-      const response = await fetch(
-        'http://localhost:8080/api/auth/register/verification',
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            username: userData.username,
-            email: userData.email,
-            password: userData.passwordOne,
-          }),
-        }
-      );
+      const response = await fetch('/api/auth/register/verification', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          username: userData.username,
+          email: userData.email,
+          password: userData.passwordOne,
+        }),
+      });
 
       let data: unknown;
 

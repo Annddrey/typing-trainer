@@ -23,6 +23,7 @@ function ProgramItem({
   const progress = useAppSelector((state) =>
     selectExerciseProgress(state, programId, exerciseId)
   );
+
   return (
     <DefaultLink
       to={AppRoute.EXERCISE}

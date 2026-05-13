@@ -3,7 +3,7 @@ import ResetButtonImg from '@/assets/reset.svg';
 import SettingsButtonImg from '@/assets/settings.svg';
 import ExerciseResult from '@/components/blocks/exercise-result/exercise-result';
 import SectionWrapper from '@/components/layout/section-wrapper/section-wrapper';
-import StyledExerciseText from '@/components/ui/typing-text/exercise-text';
+import ExerciseText from '@/components/ui/typing-text/exercise-text';
 import LoadingLine from '@/components/ui/loading-line/loading-line';
 import SVGButton from '@/components/ui/svg-button/svg-button';
 import Keyboard from '@/components/ui/keyboard/keyboard';
@@ -150,7 +150,7 @@ function Exercise() {
     cpm,
     reset,
   } = useTypingTracker({
-    text: currentExercise?.text ? currentExercise.text : '',
+    text: currentExercise ? currentExercise.text : '',
     isInputEnabled,
     onType: typoHandler,
     onComplete: completeHandler,
@@ -219,7 +219,7 @@ function Exercise() {
             </ControlOptionsList>
 
             <ExerciseTextWrapper>
-              <StyledExerciseText
+              <ExerciseText
                 ref={errorAnimControls}
                 completedText={completedText}
                 remainingText={remainingText}

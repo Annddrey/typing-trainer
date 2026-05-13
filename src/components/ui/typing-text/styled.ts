@@ -4,7 +4,7 @@ import { Breakpoints } from '@/consts';
 import { motion } from 'motion/react';
 
 export const ExerciseTextField = styled.div`
-  padding: 0.1875rem 0.625rem;
+  padding: 0.2rem 0.625rem;
   border-radius: 0.9375rem;
   box-shadow: 0 0 12px #0000001a;
   background-color: ${({ theme }) => theme.colors.surfaceAlt3};
@@ -14,7 +14,7 @@ export const ExerciseTextField = styled.div`
     border-radius: 1.4375rem;
   }
   @media (min-width: ${Breakpoints.Desktop}) {
-    padding: 0.875rem 1.875rem;
+    padding: 1.25rem 1.875rem;
     border-radius: 2.5625rem;
   }
 `;
@@ -31,7 +31,6 @@ export const TestTextField = styled.div`
   border-radius: 2rem;
   box-shadow: 0 0 1rem ${({ theme }) => theme.colors.shadow};
   box-sizing: border-box;
-  scroll-behavior: smooth;
 
   @media (min-width: ${Breakpoints.Tablet}) {
     padding: 2rem;
@@ -41,30 +40,11 @@ export const TestTextField = styled.div`
   }
 `;
 
-export const StyledExerciseText = styled(P)`
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  font-size: 0.75rem;
-  line-height: 1.2;
-  font-weight: 700;
-  letter-spacing: 0.05rem;
-  word-spacing: 0.1rem;
-  white-space: pre;
-  color: ${({ theme }) => theme.colors.textPrimary};
-  font-kerning: none;
-
-  @media (min-width: ${Breakpoints.Tablet}) {
-    font-size: 1rem;
-    letter-spacing: 0.1rem;
-    word-spacing: 0.12rem;
-  }
-  @media (min-width: ${Breakpoints.Desktop}) {
-    font-size: 1.5rem;
-    letter-spacing: 0.25rem;
-    word-spacing: 0.2rem;
-  }
+export const ScrollArea = styled.div`
+  height: 100%;
+  overflow: hidden;
+  scroll-behavior: smooth;
+  position: relative;
 `;
 
 export const StyledTestText = styled(P)`
@@ -78,6 +58,7 @@ export const StyledTestText = styled(P)`
   word-break: normal;
   max-width: 100%;
   margin-left: 0.25rem;
+  text-align: start;
 
   @media (min-width: ${Breakpoints.Tablet}) {
     letter-spacing: 0.25rem;
@@ -87,24 +68,18 @@ export const StyledTestText = styled(P)`
   }
 `;
 
+export const StyledExerciseText = styled(StyledTestText)`
+  font-weight: 600;
+  text-align: center;
+  padding-bottom: 0;
+`;
+
 export const TargetSymbol = styled(motion.span)`
   position: relative;
   z-index: 0;
-  display: inline-block;
+  vertical-align: baseline;
+  white-space: normal;
   line-height: inherit;
-  white-space: pre;
-  vertical-align: top;
-`;
-
-export const ScrollArea = styled.div`
-  height: 100%;
-  overflow: hidden;
-  scroll-behavior: smooth;
-`;
-
-export const StyledWord = styled.span`
-  white-space: nowrap;
-  overflow-wrap: anywhere;
 `;
 
 export const CompletedText = styled.span`
@@ -112,10 +87,7 @@ export const CompletedText = styled.span`
   min-height: 1.2em;
 `;
 
-export const RemainingText = styled.span`
-  position: relative;
-  min-height: 1.2em;
-`;
+export const RemainingText = styled.span``;
 
 export const ErrorHighlight = styled(motion.span)`
   display: none;
