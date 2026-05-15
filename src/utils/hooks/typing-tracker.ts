@@ -25,8 +25,10 @@ function useTypingTracker({
   const [isPressedKey, setIsPressedKey] = useState(false);
   const [cpm, setCpm] = useState<number | null>(null);
   const [startTime, setStartTime] = useState(0);
+  const [error, setError] = useState('');
   const typingTimerRef = useRef<ReturnType<typeof setTimeout>>(null);
   const pressKeyTimerRef = useRef<ReturnType<typeof setTimeout>>(null);
+  const errorTimerRef = useRef<ReturnType<typeof setTimeout>>(null);
 
   useEffect(() => {
     setRemainingText(text);
@@ -69,14 +71,6 @@ function useTypingTracker({
   });
 
   useEffect(() => {
-    return () => {
-      if (pressKeyTimerRef.current) {
-        clearTimeout(pressKeyTimerRef.current);
-      }
-    };
-  }, []);
-
-  useEffect(() => {
     const typedCount = completedText.length;
 
     let accuracy = 0;
@@ -109,6 +103,7 @@ function useTypingTracker({
 
   const keydownHandler = useCallback(
     (evt: KeyboardEvent) => {
+      const isCapsLock = evt.getModifierState('CapsLock');
       const current = statesRef.current;
       const pressedKey = evt.key;
       const expectedChar = current.remainingText[0];
@@ -121,6 +116,17 @@ function useTypingTracker({
       if (pressedKey.length !== 1) return;
 
       if (pressedKey === expectedChar) {
+        if (isCapsLock) {
+          errorTimerRef.current = setTimedState<string>(
+            setError,
+            'Похоже, у вас включён CapsLock',
+            '',
+            10000,
+            errorTimerRef.current
+          );
+          return;
+        }
+
         pressKeyTimerRef.current = setTimedState(
           setIsPressedKey,
           true,
@@ -201,6 +207,7 @@ function useTypingTracker({
     isPressedKey,
     cpm,
     accuracy,
+    error,
   };
 }
 

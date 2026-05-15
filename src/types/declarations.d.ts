@@ -36,7 +36,7 @@ declare module '*.svg' {
 
 type KeyboardKey = {
   label: React.ReactNode;
-  finger: number;
+  finger: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | -1;
   flex: 0 | 1;
 };
 

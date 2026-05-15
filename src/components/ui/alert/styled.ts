@@ -5,7 +5,7 @@ export const StyledAlert = styled.div<{ $isError: boolean; $isOff: boolean }>`
   visibility: ${({ $isOff }) => ($isOff ? 'hidden' : 'visible')};
   padding: 1rem;
   font-size: 0.75rem;
-  font-weight: 500;
+  font-weight: 700;
   line-height: 1rem;
   max-width: max-content;
   border-radius: 1.5rem;
@@ -18,6 +18,7 @@ export const StyledAlert = styled.div<{ $isError: boolean; $isOff: boolean }>`
   transition:
     opacity 0.2s ease-out,
     visibility ${({ $isOff }) => ($isOff ? '0.2s' : '0s')};
+  z-index: 1;
 
   @media (min-width: ${Breakpoints.Desktop}) {
     padding: 1.5rem;

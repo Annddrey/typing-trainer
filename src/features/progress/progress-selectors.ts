@@ -58,7 +58,7 @@ export const selectProgramProgress = createSelector(
     if (totalExercises === 0) return 0;
 
     const result = (numberAchievements * 100) / (totalExercises * 3);
-    return Math.round(result);
+    return Math.round(result * 100) / 100;
   }
 );
 

@@ -15,11 +15,14 @@ import { fetchNewText } from '@/features/testing/testing-slice';
 import Popup from '@/components/ui/popup/popup';
 import TestingResult from '@/components/blocks/testing-result/testing-result';
 import {
+  AlertWrapper,
   ControlOptionsWrapper,
   RotatingButton,
+  Section,
   SelectLayoutWrapper,
   TestingSectionStyled,
 } from './styled';
+import Alert from '@/components/ui/alert/alert';
 
 interface TestingSectionProps {
   programId: number;
@@ -59,14 +62,21 @@ function TestingSection({ programId }: TestingSectionProps) {
     errorAnimControls.current?.triggerErrorAnimation();
   }, []);
 
-  const { completedText, remainingText, isPressedKey, cpm, accuracy, reset } =
-    useTypingTracker({
-      text,
-      timeMs: 10000,
-      isInputEnabled,
-      onType: handleTypo,
-      onComplete: handleCompletion,
-    });
+  const {
+    completedText,
+    remainingText,
+    isPressedKey,
+    cpm,
+    accuracy,
+    reset,
+    error,
+  } = useTypingTracker({
+    text,
+    timeMs: 10000,
+    isInputEnabled,
+    onType: handleTypo,
+    onComplete: handleCompletion,
+  });
 
   const handleResetRef = useRef<() => void>(null);
   const handleReset = useCallback(() => {
@@ -85,7 +95,13 @@ function TestingSection({ programId }: TestingSectionProps) {
   }, [lang, dispatch]);
 
   return (
-    <>
+    <Section>
+      <AlertWrapper>
+        <Alert role="status" isOff={!error}>
+          {error}
+        </Alert>
+      </AlertWrapper>
+
       <TestingSectionStyled>
         <ControlOptionsWrapper>
           <RotatingButton>
@@ -126,7 +142,7 @@ function TestingSection({ programId }: TestingSectionProps) {
           onClickAgain={handleReset}
         />
       </Popup>
-    </>
+    </Section>
   );
 }
 

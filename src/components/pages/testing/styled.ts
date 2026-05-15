@@ -2,6 +2,10 @@ import { RotatingWrapper } from '@/components/styled';
 import { Breakpoints } from '@/consts';
 import styled, { css } from 'styled-components';
 
+export const Section = styled.div`
+  position: relative;
+`;
+
 export const SectionSpacing = css`
   padding: 2.5rem 0;
 
@@ -11,10 +15,19 @@ export const SectionSpacing = css`
 `;
 
 export const TestingSectionStyled = styled.div`
+  position: relative;
   margin: 0 auto;
   width: fit-content;
+  z-index: 1;
 
   ${SectionSpacing}
+`;
+
+export const AlertWrapper = styled.div`
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 10;
 `;
 
 export const ControlOptionsWrapper = styled.div`

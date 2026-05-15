@@ -29,13 +29,16 @@ import { useSaveExerciseProgressMutation } from '@/features/progress/progress-ap
 import { updateExerciseProgress } from '@/features/progress/progress-slice';
 import { selectAllProgressData } from '@/features/progress/progress-selectors';
 import {
+  AlertWrapper,
   ControlOptionsList,
   ControlOptionsListItem,
   ExerciseTextWrapper,
   KeyboardWrapper,
   LoadingLineWrapper,
+  PageWrapper,
   SectionInner,
 } from './styled';
+import Alert from '@/components/ui/alert/alert';
 
 function Exercise() {
   const dispatch = useAppDispatch();
@@ -149,6 +152,7 @@ function Exercise() {
     isPressedKey,
     cpm,
     reset,
+    error,
   } = useTypingTracker({
     text: currentExercise ? currentExercise.text : '',
     isInputEnabled,
@@ -183,58 +187,66 @@ function Exercise() {
     currentExercise && (
       <>
         <SectionWrapper>
-          <SectionInner>
-            <VisuallyHiddenText as={'h1'}>
-              Упражнение слепой печати
-            </VisuallyHiddenText>
-            <LoadingLineWrapper>
-              <LoadingLine
-                ariaLabel="Прогресс выполнения"
-                progressPercent={Math.round(
-                  (completedText.length * 100) / currentExercise.text.length
-                )}
-              />
-            </LoadingLineWrapper>
+          <PageWrapper>
+            <AlertWrapper>
+              <Alert role="status" isOff={!error}>
+                {error}
+              </Alert>
+            </AlertWrapper>
 
-            <ControlOptionsList>
-              <ControlOptionsListItem>
-                <RotatingWrapper>
-                  <SVGButton
-                    icon={ResetButtonImg}
-                    ariaLabel="заново"
-                    onClick={resetHandler}
-                  />
-                </RotatingWrapper>
-              </ControlOptionsListItem>
+            <SectionInner>
+              <VisuallyHiddenText as={'h1'}>
+                Упражнение слепой печати
+              </VisuallyHiddenText>
+              <LoadingLineWrapper>
+                <LoadingLine
+                  ariaLabel="Прогресс выполнения"
+                  progressPercent={Math.round(
+                    (completedText.length * 100) / currentExercise.text.length
+                  )}
+                />
+              </LoadingLineWrapper>
 
-              <ControlOptionsListItem>
-                <RotatingWrapper>
-                  <SVGButton
-                    icon={SettingsButtonImg}
-                    ariaLabel="настройки экранной клавиатуры"
-                    onClick={settingsClickHandler}
-                  />
-                </RotatingWrapper>
-              </ControlOptionsListItem>
-            </ControlOptionsList>
+              <ControlOptionsList>
+                <ControlOptionsListItem>
+                  <RotatingWrapper>
+                    <SVGButton
+                      icon={ResetButtonImg}
+                      ariaLabel="заново"
+                      onClick={resetHandler}
+                    />
+                  </RotatingWrapper>
+                </ControlOptionsListItem>
 
-            <ExerciseTextWrapper>
-              <ExerciseText
-                ref={errorAnimControls}
-                completedText={completedText}
-                remainingText={remainingText}
-                isCursorBlinks={!isPressedKey && isInputEnabled}
-              />
-            </ExerciseTextWrapper>
+                <ControlOptionsListItem>
+                  <RotatingWrapper>
+                    <SVGButton
+                      icon={SettingsButtonImg}
+                      ariaLabel="настройки экранной клавиатуры"
+                      onClick={settingsClickHandler}
+                    />
+                  </RotatingWrapper>
+                </ControlOptionsListItem>
+              </ControlOptionsList>
 
-            <KeyboardWrapper>
-              <Keyboard
-                {...keyboardSettings}
-                currentKey={remainingText[0]}
-                layout={currentProgram?.layoutName}
-              />
-            </KeyboardWrapper>
-          </SectionInner>
+              <ExerciseTextWrapper>
+                <ExerciseText
+                  ref={errorAnimControls}
+                  completedText={completedText}
+                  remainingText={remainingText}
+                  isCursorBlinks={!isPressedKey && isInputEnabled}
+                />
+              </ExerciseTextWrapper>
+
+              <KeyboardWrapper>
+                <Keyboard
+                  {...keyboardSettings}
+                  currentKey={remainingText[0]}
+                  layout={currentProgram?.layoutName}
+                />
+              </KeyboardWrapper>
+            </SectionInner>
+          </PageWrapper>
         </SectionWrapper>
 
         <Popup isActive={isActiveSettingsPopup} ref={settingsPopupRef}>

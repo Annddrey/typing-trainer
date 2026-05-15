@@ -8,7 +8,7 @@ export const KeyRowsList = styled(Ul)`
   width: 18.75rem;
   gap: 0.1168rem;
   font-weight: 500;
-  color: #5f5f5f;
+  color: #424242;
 
   @media (min-width: ${Breakpoints.Tablet}) {
     width: 43rem;
@@ -61,6 +61,7 @@ export const Key = styled.span<{
   $finger: number;
   $isColored: boolean;
   $isDesired: boolean;
+  $isUpperCase?: boolean;
 }>`
   display: flex;
   justify-content: center;
@@ -69,6 +70,7 @@ export const Key = styled.span<{
   height: 100%;
   padding: 0.375rem;
   font-size: 0.25rem;
+  font-weight: 500;
   line-height: 1;
   background-color: ${({ theme, $finger, $isColored }) =>
     $isColored && $finger >= 0 && $finger < theme.colors.finger.length
@@ -76,6 +78,7 @@ export const Key = styled.span<{
       : theme.colors.secondary};
   box-sizing: border-box;
   border-radius: 0.292rem;
+  ${({ $isUpperCase }) => $isUpperCase && 'text-transform: uppercase;'}
 
   ${({ theme, $isDesired }) =>
     $isDesired ? `outline: 0.125rem solid ${theme.colors.primary};` : ''}

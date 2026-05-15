@@ -21,7 +21,7 @@ export const theme = {
     textLight: '#FFFFFF',
     textPrimaryDarkBg: '#FFFFFF',
 
-    shadow: '#00000012',
+    shadow: '#0000001a',
 
     border: '#EEEEEE',
     borderStrong: '#D1D5DB',

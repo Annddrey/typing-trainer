@@ -72,7 +72,7 @@ export const OptionsList = styled(Ul)<{ $isOpen: boolean }>`
   list-style: none;
   background-color: #ffffff;
   border-radius: 1.5625rem;
-  box-shadow: 0 4px 12px #0000001a;
+  box-shadow: 0 4px 12px ${({ theme }) => theme.colors.shadow};
   opacity: ${({ $isOpen }) => ($isOpen ? 1 : 0)};
   visibility: ${({ $isOpen }) => ($isOpen ? 'visible' : 'hidden')};
   transform: translateY(${({ $isOpen }) => ($isOpen ? '0' : '-10px')});

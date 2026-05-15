@@ -2,6 +2,17 @@ import { Li, Ul } from '@/components/styled';
 import { Breakpoints } from '@/consts';
 import styled from 'styled-components';
 
+export const PageWrapper = styled.div`
+  position: relative;
+`;
+
+export const AlertWrapper = styled.div`
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 10;
+`;
+
 export const SectionInner = styled.div`
   display: flex;
   flex-direction: column;
@@ -19,9 +30,9 @@ export const SectionInner = styled.div`
 
 export const LoadingLineWrapper = styled.div`
   margin-bottom: 20px;
-
   height: 0.25rem;
   width: 12.5rem;
+  z-index: 1;
 
   @media (min-width: ${Breakpoints.Tablet}) {
     height: 0.375rem;
