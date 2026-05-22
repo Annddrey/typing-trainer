@@ -42,7 +42,7 @@ const progressMiddleware: Middleware = (store) => (next) => (action) => {
 listenerMiddleware.startListening({
   actionCreator: fetchNewText.pending,
   effect: (_, listenerApi) => {
-    listenerApi.dispatch(cleanupOldIds(10000));
+    listenerApi.dispatch(cleanupOldIds(1000 * 60 * 6));
   },
 });
 

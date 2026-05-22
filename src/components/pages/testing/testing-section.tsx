@@ -72,7 +72,7 @@ function TestingSection({ programId }: TestingSectionProps) {
     error,
   } = useTypingTracker({
     text,
-    timeMs: 10000,
+    timeMs: 60000,
     isInputEnabled,
     onType: handleTypo,
     onComplete: handleCompletion,
