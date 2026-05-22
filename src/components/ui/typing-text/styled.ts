@@ -52,16 +52,16 @@ export const StyledTestText = styled(P)`
   line-height: 1.5;
   font-weight: 500;
   padding-bottom: 21.75rem;
+  max-width: 100%;
+  margin-left: 0.25rem;
+  text-align: start;
   font-kerning: none;
   white-space: normal;
   overflow-wrap: normal;
   word-break: normal;
-  max-width: 100%;
-  margin-left: 0.25rem;
-  text-align: start;
 
   @media (min-width: ${Breakpoints.Tablet}) {
-    letter-spacing: 0.25rem;
+    letter-spacing: 0.2rem;
     word-spacing: 0.2rem;
     font-size: 1.5rem;
     padding-bottom: 24rem;
@@ -69,7 +69,6 @@ export const StyledTestText = styled(P)`
 `;
 
 export const StyledExerciseText = styled(StyledTestText)`
-  font-weight: 600;
   text-align: center;
   padding-bottom: 0;
 `;
@@ -78,7 +77,6 @@ export const TargetSymbol = styled(motion.span)`
   position: relative;
   z-index: 0;
   vertical-align: baseline;
-  white-space: normal;
   line-height: inherit;
 `;
 
@@ -92,12 +90,12 @@ export const RemainingText = styled.span``;
 export const ErrorHighlight = styled(motion.span)`
   display: none;
   position: absolute;
-  left: -0.1875rem;
+  left: -0.14em;
   top: 0;
   right: 0;
   bottom: 0;
-  min-width: 0.5rem;
-  min-height: 1.75rem;
+  min-width: 0.25rem;
+  min-height: 1.2em;
   border-radius: 0.25rem;
   background-color: ${({ theme }) => theme.colors.error};
   z-index: -1;

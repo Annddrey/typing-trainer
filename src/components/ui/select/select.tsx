@@ -192,7 +192,10 @@ function Select({
                   selectedOptionIndex !== undefined && selectedOptionIndex === i
                 }
                 onMouseEnter={() => setFocusedOptionIndex(i)}
-                onClick={() => onSelected(i)}
+                onClick={() => {
+                  onSelected(i);
+                  setStateSelect(false);
+                }}
                 id={`${listboxId}-option-${i}`}
                 role="option"
                 tabIndex={-1}

@@ -21,7 +21,7 @@ export const Menu = styled.div`
   border-radius: 1.75rem;
   box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
   overflow: hidden;
-  z-index: 1;
+  z-index: 4;
 
   animation: fadeIn 0.2s ease-out;
 

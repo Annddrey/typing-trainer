@@ -5,6 +5,7 @@ import styled from 'styled-components';
 export const StyledHeader = styled.header`
   position: relative;
   padding: 0.75rem 0;
+  z-index: 3;
 `;
 
 export const HeaderInner = styled.div`

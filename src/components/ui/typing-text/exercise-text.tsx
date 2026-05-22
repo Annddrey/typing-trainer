@@ -26,7 +26,9 @@ const ExerciseText = forwardRef<TypingTextRef, ExerciseTextProps>(
     const [scope, animate] = useAnimate();
 
     useImperativeHandle(ref, () => ({
-      triggerErrorAnimation: () => typoAnimation(animate, INITIAL_COLOR),
+      triggerErrorAnimation: () => {
+        typoAnimation(animate, INITIAL_COLOR);
+      },
     }));
 
     return (

@@ -18,6 +18,7 @@ import PasswordRecoveryFlow from '@/components/pages/password-recovery-flow/pass
 import Theory from '@/components/pages/theory/theory';
 import PrivacyPolicy from '@/components/pages/privacy-policy/privacy-policy';
 import UserAgreement from '@/components/pages/user-agreement/user-agreement';
+import ScrollToTop from '@/components/ui/scroll-to-top/scroll-to-top';
 
 function App() {
   const dispatch = useAppDispatch();
@@ -30,24 +31,30 @@ function App() {
   }, [dispatch]);
 
   return (
-    <BrowserRouter>
+    <>
       <GlobalStyle />
-      <Routes>
-        <Route path={AppRoute.MAIN} element={<PageWrapper />}>
-          <Route index element={<MainPage />} />
-          <Route path={AppRoute.THEORY} index element={<Theory />} />
-          <Route path={AppRoute.PROGRAM} element={<Program />} />
-          <Route path={AppRoute.EXERCISE} element={<Exercise />} />
-          <Route path={AppRoute.REGISTRATION} element={<Registration />} />
-          <Route path={AppRoute.LOGIN} element={<Login />} />
-          <Route path={AppRoute.PASSWORD} element={<PasswordRecoveryFlow />} />
-          <Route path={AppRoute.PROFILE} element={<Profile />} />
-          <Route path={AppRoute.TESTING} element={<Testing />} />
-          <Route path={AppRoute.PRIVACY_POLICY} element={<PrivacyPolicy />} />
-          <Route path={AppRoute.USER_AGREEMENT} element={<UserAgreement />} />
-        </Route>
-      </Routes>
-    </BrowserRouter>
+      <BrowserRouter>
+        <ScrollToTop />
+        <Routes>
+          <Route path={AppRoute.MAIN} element={<PageWrapper />}>
+            <Route index element={<MainPage />} />
+            <Route path={AppRoute.THEORY} index element={<Theory />} />
+            <Route path={AppRoute.PROGRAM} element={<Program />} />
+            <Route path={AppRoute.EXERCISE} element={<Exercise />} />
+            <Route path={AppRoute.REGISTRATION} element={<Registration />} />
+            <Route path={AppRoute.LOGIN} element={<Login />} />
+            <Route
+              path={AppRoute.PASSWORD}
+              element={<PasswordRecoveryFlow />}
+            />
+            <Route path={AppRoute.PROFILE} element={<Profile />} />
+            <Route path={AppRoute.TESTING} element={<Testing />} />
+            <Route path={AppRoute.PRIVACY_POLICY} element={<PrivacyPolicy />} />
+            <Route path={AppRoute.USER_AGREEMENT} element={<UserAgreement />} />
+          </Route>
+        </Routes>
+      </BrowserRouter>
+    </>
   );
 }
 
