@@ -18,6 +18,7 @@ function useTypingTracker({
   onComplete,
 }: TypingTrackerProps) {
   const [isTimeOut, setIsTimeOut] = useState(false);
+  const [isCompleted, setIsCompleted] = useState(false);
   const [accuracy, setAccuracy] = useState(0);
   const [remainingText, setRemainingText] = useState(text);
   const [completedText, setCompletedText] = useState('');
@@ -31,6 +32,7 @@ function useTypingTracker({
   const errorTimerRef = useRef<ReturnType<typeof setTimeout>>(null);
 
   useEffect(() => {
+    setIsCompleted(false);
     setRemainingText(text);
     setCompletedText('');
     setNumberTypos(0);
@@ -45,6 +47,7 @@ function useTypingTracker({
   }, [text]);
 
   const statesRef = useRef({
+    isCompleted,
     isInputEnabled,
     completedText,
     remainingText,
@@ -58,6 +61,7 @@ function useTypingTracker({
 
   useEffect(() => {
     statesRef.current = {
+      isCompleted,
       isInputEnabled,
       completedText,
       remainingText,
@@ -86,6 +90,7 @@ function useTypingTracker({
       const newCpm = Math.round((completedText.length / seconds) * 60);
       setCpm(newCpm);
       onComplete?.({ mistakes: numberTypos, speed: newCpm, accuracy });
+      setIsCompleted(true);
     }
   }, [completedText.length, isTimeOut, numberTypos, onComplete, startTime]);
 
@@ -174,6 +179,7 @@ function useTypingTracker({
   );
 
   const reset = useCallback(() => {
+    setIsCompleted(false);
     setCompletedText('');
     setRemainingText(text);
     setIsTimeOut(false);
@@ -191,6 +197,32 @@ function useTypingTracker({
       pressKeyTimerRef.current = null;
     }
   }, [text]);
+
+  useEffect(() => {
+    if (!isCompleted) return;
+    const temporarilyBlockSpaceOnResultsOpen = (evt: KeyboardEvent) => {
+      if (evt.key === ' ') {
+        evt.preventDefault();
+      }
+    };
+
+    document.addEventListener('keydown', temporarilyBlockSpaceOnResultsOpen);
+
+    const timerId = setTimeout(() => {
+      document.removeEventListener(
+        'keydown',
+        temporarilyBlockSpaceOnResultsOpen
+      );
+    }, 500);
+
+    return () => {
+      clearTimeout(timerId);
+      document.removeEventListener(
+        'keydown',
+        temporarilyBlockSpaceOnResultsOpen
+      );
+    };
+  }, [isCompleted]);
 
   useEffect(() => {
     document.addEventListener('keydown', keydownHandler);
