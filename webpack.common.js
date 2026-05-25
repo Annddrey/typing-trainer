@@ -6,13 +6,12 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 export default {
+  entry: './src/index.tsx',
+
   output: {
     publicPath: '/',
-    path: path.resolve(__dirname, 'dist'),
-    filename: '[name].[contenthash].js',
-    clean: true,
   },
-  entry: './src/index.tsx',
+
   module: {
     rules: [
       {
@@ -63,38 +62,18 @@ export default {
       },
     ],
   },
+
   resolve: {
     extensions: ['.tsx', '.ts', '.js'],
     alias: {
       '@': path.resolve(__dirname, 'src'),
     },
   },
+
   plugins: [
     new HtmlWebpackPlugin({
       template: 'public/index.html',
       favicon: 'public/favicon.ico',
     }),
   ],
-  devtool: 'inline-source-map',
-  devServer: {
-    static: {
-      directory: path.join(__dirname, 'public'),
-    },
-    historyApiFallback: true,
-    hot: true,
-    port: 3000,
-      proxy: [
-    {
-      context: ['/api'],
-      target: 'http://localhost:8080',
-      changeOrigin: true,
-      secure: false,
-    }
-  ],
-  },
-  optimization: {
-    splitChunks: {
-      chunks: 'all',
-    },
-  },
 };
