@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import SectionWrapper from '@/components/layout/section-wrapper/section-wrapper';
 import InputField from '@/components/ui/input-field/input-field';
 import Button from '@/components/ui/button/button';
@@ -28,6 +28,7 @@ import {
   ErrorWrapper,
   StyledLink,
 } from './styled';
+import Timer from '@/components/ui/timer/timer';
 
 function Registration() {
   const dispatch = useAppDispatch();
@@ -41,7 +42,9 @@ function Registration() {
   const [isAlert, setAlert] = useState(false);
   const [isErrorAlert, setIsErrorAlert] = useState(false);
   const [alertText, setAlerText] = useState('');
+  const [isSendingAllow, setIsSendingAllow] = useState(true);
   const alertTimerRef = useRef<ReturnType<typeof setTimeout>>(null);
+  const codeSendingTimerRef = useRef<ReturnType<typeof setTimeout>>(null);
   const [formFields, setFormFields] = useState({
     username: '',
     email: '',
@@ -50,7 +53,7 @@ function Registration() {
     code: '',
     isAgreement: false,
   });
-  console.log(isVerificationSent);
+
   const [touched, setTouched] = useState({
     username: false,
     email: false,
@@ -163,6 +166,10 @@ function Registration() {
       handleSetAlert(String(error), 10000, true);
     }
   };
+
+  const onTimerComplete = useCallback(() => {
+    setIsSendingAllow(true);
+  }, []);
 
   return (
     <SectionWrapper>
@@ -324,21 +331,28 @@ function Registration() {
             </ErrorWrapper>
 
             <ButtonsWrapper>
-              <Button
-                onClick={() => {
-                  if (isValidForm) handleSendCode();
-                }}
-                type="button"
-                buttonStyle="secondary"
-                disabled={
-                  !isValidForm ||
-                  isVerificationSent ||
-                  isSending ||
-                  !formFields.isAgreement
-                }
-              >
-                {!isSending ? 'Отправить код' : 'Отправка...'}
-              </Button>
+              <div>
+                {!isSendingAllow && (
+                  <Timer
+                    timerText="отправить повторно "
+                    timeSec={60}
+                    onComplete={onTimerComplete}
+                  />
+                )}
+                <Button
+                  onClick={() => {
+                    if (isValidForm) handleSendCode();
+                    setIsSendingAllow(false);
+                  }}
+                  type="button"
+                  buttonStyle="secondary"
+                  disabled={
+                    !isValidForm || !isSendingAllow || !formFields.isAgreement
+                  }
+                >
+                  {!isSending ? 'Отправить код' : 'Отправка...'}
+                </Button>
+              </div>
 
               <Button
                 type="submit"

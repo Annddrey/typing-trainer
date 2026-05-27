@@ -18,14 +18,6 @@ export const ButtonsWrapper = styled.div`
   }
 `;
 
-export const CodeTimer = styled.span`
-  position: absolute;
-  top: 0;
-  left: 0;
-  font-size: 0.75rem;
-  color: ${({ theme }) => theme.colors.textSecondary};
-`;
-
 export const AlertWrapper = styled.div`
   position: absolute;
   top: 1.25rem;
