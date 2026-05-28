@@ -39,6 +39,7 @@ import {
   SectionInner,
 } from './styled';
 import Alert from '@/components/ui/alert/alert';
+import SEO from '@/components/SEO';
 
 function Exercise() {
   const dispatch = useAppDispatch();
@@ -184,111 +185,120 @@ function Exercise() {
   }, [dispatch, returnHandler]);
 
   return (
-    currentExercise && (
-      <>
-        <SectionWrapper>
-          <PageWrapper>
-            <AlertWrapper>
-              <Alert role="status" isOff={!error}>
-                {error}
-              </Alert>
-            </AlertWrapper>
+    <>
+      <SEO
+        title="Упражнение"
+        description="Выполнение упражнения по слепой печати на Flikky."
+        canonicalUrl={AppRoute.EXERCISE}
+        robots="noindex, nofollow"
+      />
 
-            <SectionInner>
-              <VisuallyHiddenText as={'h1'}>
-                Упражнение слепой печати
-              </VisuallyHiddenText>
-              <LoadingLineWrapper>
-                <LoadingLine
-                  ariaLabel="Прогресс выполнения"
-                  progressPercent={Math.round(
-                    (completedText.length * 100) / currentExercise.text.length
-                  )}
-                />
-              </LoadingLineWrapper>
+      {currentExercise && (
+        <>
+          <SectionWrapper>
+            <PageWrapper>
+              <AlertWrapper>
+                <Alert role="status" isOff={!error}>
+                  {error}
+                </Alert>
+              </AlertWrapper>
 
-              <ControlOptionsList>
-                <ControlOptionsListItem>
-                  <RotatingWrapper>
-                    <SVGButton
-                      icon={ResetButtonImg}
-                      ariaLabel="заново"
-                      onClick={resetHandler}
-                    />
-                  </RotatingWrapper>
-                </ControlOptionsListItem>
+              <SectionInner>
+                <VisuallyHiddenText as={'h1'}>
+                  Упражнение слепой печати
+                </VisuallyHiddenText>
+                <LoadingLineWrapper>
+                  <LoadingLine
+                    ariaLabel="Прогресс выполнения"
+                    progressPercent={Math.round(
+                      (completedText.length * 100) / currentExercise.text.length
+                    )}
+                  />
+                </LoadingLineWrapper>
 
-                <ControlOptionsListItem>
-                  <RotatingWrapper>
-                    <SVGButton
-                      icon={SettingsButtonImg}
-                      ariaLabel="настройки экранной клавиатуры"
-                      onClick={settingsClickHandler}
-                    />
-                  </RotatingWrapper>
-                </ControlOptionsListItem>
-              </ControlOptionsList>
+                <ControlOptionsList>
+                  <ControlOptionsListItem>
+                    <RotatingWrapper>
+                      <SVGButton
+                        icon={ResetButtonImg}
+                        ariaLabel="заново"
+                        onClick={resetHandler}
+                      />
+                    </RotatingWrapper>
+                  </ControlOptionsListItem>
 
-              <ExerciseTextWrapper>
-                <ExerciseText
-                  ref={errorAnimControls}
-                  completedText={completedText}
-                  remainingText={remainingText}
-                  isCursorBlinks={!isPressedKey && isInputEnabled}
-                />
-              </ExerciseTextWrapper>
+                  <ControlOptionsListItem>
+                    <RotatingWrapper>
+                      <SVGButton
+                        icon={SettingsButtonImg}
+                        ariaLabel="настройки экранной клавиатуры"
+                        onClick={settingsClickHandler}
+                      />
+                    </RotatingWrapper>
+                  </ControlOptionsListItem>
+                </ControlOptionsList>
 
-              <KeyboardWrapper>
-                <Keyboard
-                  {...keyboardSettings}
-                  currentKey={remainingText[0]}
-                  layout={currentProgram?.layoutName}
-                />
-              </KeyboardWrapper>
-            </SectionInner>
-          </PageWrapper>
-        </SectionWrapper>
+                <ExerciseTextWrapper>
+                  <ExerciseText
+                    ref={errorAnimControls}
+                    completedText={completedText}
+                    remainingText={remainingText}
+                    isCursorBlinks={!isPressedKey && isInputEnabled}
+                  />
+                </ExerciseTextWrapper>
 
-        <Popup isActive={isActiveSettingsPopup} ref={settingsPopupRef}>
-          <KeyboardSettins
-            newKeyboardSettings={keyboardSettings}
-            onChangeSettings={changeSettingHandler}
-            onSave={() => {
-              saveSettingHandler();
-              setSettingsPopupState(false);
-              setIsInputEnabled(true);
-            }}
-            onCancel={() => {
-              setSettingsPopupState(false);
-              cancelSettingHandler();
-              setIsInputEnabled(true);
-            }}
-          />
-        </Popup>
+                <KeyboardWrapper>
+                  <Keyboard
+                    {...keyboardSettings}
+                    currentKey={remainingText[0]}
+                    layout={currentProgram?.layoutName}
+                  />
+                </KeyboardWrapper>
+              </SectionInner>
+            </PageWrapper>
+          </SectionWrapper>
 
-        <Popup
-          isActive={isActiveResultPopup}
-          ariaLabelledby="results-title"
-          ref={resultsPopupRef}
-        >
-          <VisuallyHiddenText id="results-title" as={'h2'}>
-            Результаты
-          </VisuallyHiddenText>
-          <ExerciseResult
-            cpm={cpm}
-            numberTypos={numberTypos}
-            achievements={achievements}
-            goals={{
-              numberTypos: currentExercise.goals.minMistakes,
-              noTypos: 'без ошибок',
-              cpm: currentExercise.goals.targetSpeed,
-            }}
-            OnClickReturn={returnHandler}
-            OnNext={nextHandler}
-          />
-        </Popup>
-      </>
-    )
+          <Popup isActive={isActiveSettingsPopup} ref={settingsPopupRef}>
+            <KeyboardSettins
+              newKeyboardSettings={keyboardSettings}
+              onChangeSettings={changeSettingHandler}
+              onSave={() => {
+                saveSettingHandler();
+                setSettingsPopupState(false);
+                setIsInputEnabled(true);
+              }}
+              onCancel={() => {
+                setSettingsPopupState(false);
+                cancelSettingHandler();
+                setIsInputEnabled(true);
+              }}
+            />
+          </Popup>
+
+          <Popup
+            isActive={isActiveResultPopup}
+            ariaLabelledby="results-title"
+            ref={resultsPopupRef}
+          >
+            <VisuallyHiddenText id="results-title" as={'h2'}>
+              Результаты
+            </VisuallyHiddenText>
+            <ExerciseResult
+              cpm={cpm}
+              numberTypos={numberTypos}
+              achievements={achievements}
+              goals={{
+                numberTypos: currentExercise.goals.minMistakes,
+                noTypos: 'без ошибок',
+                cpm: currentExercise.goals.targetSpeed,
+              }}
+              OnClickReturn={returnHandler}
+              OnNext={nextHandler}
+            />
+          </Popup>
+        </>
+      )}
+    </>
   );
 }
 

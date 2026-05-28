@@ -1,4 +1,3 @@
-import React from 'react';
 import SectionWrapper from '@/components/layout/section-wrapper/section-wrapper';
 import { VisuallyHiddenText } from '@/components/styled';
 import ProfileHeader from '@/components/blocks/profile-header/profile-header';
@@ -11,29 +10,40 @@ import {
   ProgramProgressWrapper,
   SkillsWrapper,
 } from './styled';
+import SEO from '@/components/SEO';
+import { AppRoute } from '@/consts';
 
 function Profile() {
   const user = useAppSelector((state) => state.user.user);
 
   return (
-    <SectionWrapper>
-      <VisuallyHiddenText as="h1">Ваш профиль</VisuallyHiddenText>
-      <PageInner>
-        <PageHeaderWrapper>
-          <ProfileHeader user={user} />
-        </PageHeaderWrapper>
+    <>
+      <SEO
+        title="Личный кабинет"
+        description="Личный кабинет пользователя Flikky"
+        canonicalUrl={AppRoute.PROFILE}
+        robots="noindex, nofollow"
+      />
 
-        <ProgramProgressWrapper>
-          <ProgramProgress />
-        </ProgramProgressWrapper>
+      <SectionWrapper>
+        <VisuallyHiddenText as="h1">Ваш профиль</VisuallyHiddenText>
+        <PageInner>
+          <PageHeaderWrapper>
+            <ProfileHeader user={user} />
+          </PageHeaderWrapper>
 
-        {user && (
-          <SkillsWrapper>
-            <SkillTable />
-          </SkillsWrapper>
-        )}
-      </PageInner>
-    </SectionWrapper>
+          <ProgramProgressWrapper>
+            <ProgramProgress />
+          </ProgramProgressWrapper>
+
+          {user && (
+            <SkillsWrapper>
+              <SkillTable />
+            </SkillsWrapper>
+          )}
+        </PageInner>
+      </SectionWrapper>
+    </>
   );
 }
 

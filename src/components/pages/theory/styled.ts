@@ -21,6 +21,13 @@ export const KeyBoardShowCase = styled.div`
   }
 `;
 
+export const StyledImg = styled.img`
+  display: block;
+  margin: 3rem auto;
+  width: 70%;
+  height: auto;
+`;
+
 export const Key = styled.div`
   width: 2rem;
   height: 2rem;

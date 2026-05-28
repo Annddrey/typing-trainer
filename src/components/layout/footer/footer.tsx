@@ -1,6 +1,7 @@
 import Logo from '@/components/ui/logo/logo';
 import SectionWrapper from '../section-wrapper/section-wrapper';
-import { DefaultLink } from '@/components/styled';
+import BoostySvg from '@/assets/boosty.svg';
+import { DefaultLink, VisuallyHiddenText } from '@/components/styled';
 import {
   FooterHeader,
   FooterInner,
@@ -9,6 +10,9 @@ import {
   FooterNavList,
   FooterNavWrapper,
   StyledFooter,
+  StyledLink,
+  StyledA,
+  StyledSvgA,
 } from './styled';
 import { AppRoute } from '@/consts';
 
@@ -21,61 +25,55 @@ function Footer() {
 
           <FooterNavWrapper>
             <FooterNav>
-              <FooterHeader>О проекте</FooterHeader>
+              <FooterHeader>Поддержите нас</FooterHeader>
 
               <FooterNavList>
                 <FooterNavItem>
-                  <DefaultLink to={'#'}>Контакты</DefaultLink>
-                </FooterNavItem>
-                <FooterNavItem>
-                  <DefaultLink to={'#'}>Разработчик</DefaultLink>
-                </FooterNavItem>
-                <FooterNavItem>
-                  <DefaultLink to={'#'}>Новости</DefaultLink>
+                  <StyledSvgA
+                    href="#"
+                    target="_blank"
+                    rel="noopener noreferrer nofollow"
+                  >
+                    <VisuallyHiddenText>Boosty</VisuallyHiddenText>
+                    <BoostySvg aria-hidden="true" focusable="false" />
+                  </StyledSvgA>
                 </FooterNavItem>
               </FooterNavList>
             </FooterNav>
 
             <FooterNav>
-              <FooterHeader>Следите за нами</FooterHeader>
+              <FooterHeader>Контакты</FooterHeader>
 
               <FooterNavList>
                 <FooterNavItem>
-                  <DefaultLink to={'#'}>Telegram</DefaultLink>
-                </FooterNavItem>
-                <FooterNavItem>
-                  <DefaultLink to={'#'}>VK</DefaultLink>
-                </FooterNavItem>
-                <FooterNavItem>
-                  <DefaultLink to={'#'}>YouTube</DefaultLink>
+                  <StyledA href="mailto:support@flikky.ru">
+                    support@flikky.ru
+                  </StyledA>
                 </FooterNavItem>
               </FooterNavList>
             </FooterNav>
 
             <FooterNav>
-              <FooterHeader>Ресурсы</FooterHeader>
+              <FooterHeader>Правовая информация</FooterHeader>
 
               <FooterNavList>
                 <FooterNavItem>
-                  <DefaultLink
+                  <StyledLink
                     to={AppRoute.PRIVACY_POLICY}
                     target="_blank"
                     rel="noopener nofollow"
                   >
                     Политика конфиденциальности
-                  </DefaultLink>
+                  </StyledLink>
                 </FooterNavItem>
                 <FooterNavItem>
-                  <DefaultLink
+                  <StyledLink
                     to={AppRoute.USER_AGREEMENT}
                     target="_blank"
                     rel="noopener nofollow"
                   >
                     Пользовательское соглашение
-                  </DefaultLink>
-                </FooterNavItem>
-                <FooterNavItem>
-                  <DefaultLink to={'#'}>FAQ</DefaultLink>
+                  </StyledLink>
                 </FooterNavItem>
               </FooterNavList>
             </FooterNav>

@@ -18,3 +18,5 @@ export const Breakpoints = {
   Desktop: '1440px',
   OnlyMobile: '767px',
 } as const;
+
+export const BASE_URL = 'https://flikky.ru';

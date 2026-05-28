@@ -1,6 +1,7 @@
 import SectionWrapper from '@/components/layout/section-wrapper/section-wrapper';
 import Title from '@/components/ui/title/title';
 import Button from '@/components/ui/button/button';
+import KeyboardImg from '@/assets/keyboard.jpg';
 import { AppRoute } from '@/consts';
 import {
   DefaultLink,
@@ -22,11 +23,19 @@ import {
   RusKeySimbol,
   ImportantBox,
   CtaSection,
+  StyledImg,
 } from './styled';
+import SEO from '@/components/SEO';
 
 function Theory() {
   return (
     <>
+      <SEO
+        title="Теория слепой печати"
+        description="Как правильно держать руки, ставить пальцы и освоить метод слепой десятипальцевой печати. Теоретическая база для начинающих на тренажёре Flikky."
+        canonicalUrl={AppRoute.THEORY}
+      />
+
       <SectionWrapper>
         <StyledHeader>
           <TitleWrapper>
@@ -158,6 +167,10 @@ function Theory() {
               3. Зоны ответственности пальцев
             </Title>
           </SectionTitleWrapper>
+          <StyledImg
+            src={KeyboardImg}
+            alt="клавиатура с цветовой разметкой пальцев"
+          />
           <Text>
             Клавиатура визуально делится на диагональные зоны. Каждый палец
             отвечает строго за «свои» клавиши. Никогда не нажимайте клавишу

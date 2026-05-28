@@ -1,10 +1,9 @@
-import { Link } from 'react-router-dom';
 import styled from 'styled-components';
 
-const DefaultLink = styled(Link)`
+const A = styled.a`
   color: inherit;
   text-decoration: none;
   cursor: pointer;
 `;
 
-export default DefaultLink;
+export default A;

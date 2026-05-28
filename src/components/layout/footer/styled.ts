@@ -1,4 +1,4 @@
-import { Li, Ul } from '@/components/styled';
+import { A, DefaultLink, Li, Ul } from '@/components/styled';
 import { Breakpoints } from '@/consts';
 import styled, { css } from 'styled-components';
 
@@ -10,6 +10,17 @@ const LayoutStyles = css`
 
   @media (min-width: ${Breakpoints.Tablet}) {
     flex-direction: row;
+  }
+`;
+const Color = css`
+  transition: color 0.2s ease-out;
+
+  &:hover {
+    color: ${({ theme }) => theme.colors.primaryHover};
+  }
+
+  &:active {
+    color: ${({ theme }) => theme.colors.primaryLight};
   }
 `;
 
@@ -30,6 +41,10 @@ export const FooterInner = styled.div`
     flex-direction: row;
   }
 `;
+
+export const SupportProjectWrapper = styled.div``;
+
+export const SupportProjectList = styled(Ul)``;
 
 export const FooterNavWrapper = styled.div`
   ${LayoutStyles}
@@ -56,18 +71,27 @@ export const FooterHeader = styled.h2`
 export const FooterNavList = styled(Ul)`
   display: flex;
   flex-direction: column;
-  gap: 0.625rem;
+  gap: 0.75rem;
 `;
 
 export const FooterNavItem = styled(Li)`
-  transition: color 0.2s ease-out;
   color: ${({ theme }) => theme.colors.textSecondary};
+`;
 
-  &:hover {
-    color: ${({ theme }) => theme.colors.primaryHover};
-  }
+export const StyledLink = styled(DefaultLink)`
+  ${Color}
+`;
 
-  &:active {
-    color: ${({ theme }) => theme.colors.primaryLight};
-  }
+export const StyledSvgA = styled(A)`
+  display: block;
+  width: 1.5rem;
+  height: auto;
+  padding: 0.25rem;
+  transition: color 0.2s ease-out;
+
+  ${Color}
+`;
+
+export const StyledA = styled(A)`
+  ${Color}
 `;

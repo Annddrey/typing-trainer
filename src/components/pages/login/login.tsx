@@ -14,6 +14,7 @@ import {
   DefaultLink,
 } from '@/components/styled';
 import { ButtonsWrapper, SignupButton } from './styled';
+import SEO from '@/components/SEO';
 
 function Login() {
   const navigate = useNavigate();
@@ -65,63 +66,72 @@ function Login() {
   }, [emailInput, passwordInput, validateForm, dispatch]);
 
   return (
-    <SectionWrapper>
-      <AuthWrapper>
-        <AuthTitle level={1}>Вход</AuthTitle>
-        <AuthForm
-          onSubmit={(evt) => {
-            evt.preventDefault();
-            signUpHandler();
-          }}
-        >
-          <InputField
-            value={emailInput}
-            labelText="Почта"
-            type="email"
-            required
-            placeholder="abc@email.com"
-            height={36}
-            onChange={(evt) => {
-              setEmailInput(evt.target.value);
+    <>
+      <SEO
+        title="Вход"
+        description="Войдите в аккаунт Flikky, чтобы отслеживать прогресс и статистику тренировок."
+        canonicalUrl={AppRoute.LOGIN}
+        robots="noindex, nofollow"
+      />
+
+      <SectionWrapper>
+        <AuthWrapper>
+          <AuthTitle level={1}>Вход</AuthTitle>
+          <AuthForm
+            onSubmit={(evt) => {
+              evt.preventDefault();
+              signUpHandler();
             }}
-            onBlur={() => handleBlur(setTouched, 'email')}
-            errorText={touched.email ? validateForm.emailError : undefined}
-          />
+          >
+            <InputField
+              value={emailInput}
+              labelText="Почта"
+              type="email"
+              required
+              placeholder="abc@email.com"
+              height={36}
+              onChange={(evt) => {
+                setEmailInput(evt.target.value);
+              }}
+              onBlur={() => handleBlur(setTouched, 'email')}
+              errorText={touched.email ? validateForm.emailError : undefined}
+            />
 
-          <InputField
-            value={passwordInput}
-            labelText="Пароль"
-            type="password"
-            required
-            height={36}
-            onChange={(evt) => {
-              setPasswordInput(evt.target.value);
-            }}
-            onBlur={() => handleBlur(setTouched, 'password')}
-            errorText={
-              touched.password ? validateForm.passwordError : undefined
-            }
-          />
-          <ButtonsWrapper>
-            <Button
-              as={DefaultLink}
-              to={AppRoute.REGISTRATION}
-              buttonStyle="secondary"
-            >
-              Зарегистрироваться
-            </Button>
+            <InputField
+              value={passwordInput}
+              labelText="Пароль"
+              type="password"
+              required
+              height={36}
+              onChange={(evt) => {
+                setPasswordInput(evt.target.value);
+              }}
+              onBlur={() => handleBlur(setTouched, 'password')}
+              errorText={
+                touched.password ? validateForm.passwordError : undefined
+              }
+            />
+            <ButtonsWrapper>
+              <Button
+                as={DefaultLink}
+                to={AppRoute.REGISTRATION}
+                buttonStyle="secondary"
+              >
+                Зарегистрироваться
+              </Button>
 
-            <Button type="submit" as="button" buttonStyle="primary">
-              Войти
-            </Button>
-          </ButtonsWrapper>
-        </AuthForm>
+              <Button type="submit" as="button" buttonStyle="primary">
+                Войти
+              </Button>
+            </ButtonsWrapper>
+          </AuthForm>
 
-        <SignupButton as={DefaultLink} to={AppRoute.PASSWORD}>
-          Забыл пароль
-        </SignupButton>
-      </AuthWrapper>
-    </SectionWrapper>
+          <SignupButton as={DefaultLink} to={AppRoute.PASSWORD}>
+            Забыл пароль
+          </SignupButton>
+        </AuthWrapper>
+      </SectionWrapper>
+    </>
   );
 }
 

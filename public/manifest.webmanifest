@@ -1,0 +1,22 @@
+{
+  "name": "Flikky — тренажёр слепой печати",
+  "short_name": "Flikky",
+  "icons": [
+    {
+      "src": "/img/favicon/192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/img/favicon/512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "start_url": "/",
+  "theme_color": "#02AB37",
+  "background_color": "#ffffff",
+  "display": "standalone"
+}

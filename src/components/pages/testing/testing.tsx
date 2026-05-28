@@ -9,6 +9,8 @@ import {
   GridTable,
   TableWrapper,
 } from './styled';
+import SEO from '@/components/SEO';
+import { AppRoute } from '@/consts';
 
 function Testing() {
   const user = useAppSelector((state) => state.user.user);
@@ -23,6 +25,13 @@ function Testing() {
 
   return (
     <>
+      <SEO
+        title="Тестирование скорости и точности печати"
+        description="Прохождение теста скорости печати на Flikky."
+        canonicalUrl={AppRoute.TESTING}
+        robots="noindex, nofollow"
+      />
+
       <SectionWrapper>
         {currentProgramId !== null ? (
           <TestingSection programId={currentProgramId} />

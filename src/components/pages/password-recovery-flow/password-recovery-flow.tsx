@@ -7,6 +7,7 @@ import ForgotPasswordStep1 from './forgot-password-step1';
 import ForgotPasswordStep2 from './forgot-password-step2';
 import { useAppDispatch, useAppSelector } from '@/components/app/hooks';
 import { resetError } from '@/features/user/user-slice';
+import SEO from '@/components/SEO';
 
 function PasswordRecoveryFlow() {
   const dispatch = useAppDispatch();
@@ -30,21 +31,30 @@ function PasswordRecoveryFlow() {
   };
 
   return (
-    <SectionWrapper>
-      <AuthWrapper>
-        <AuthTitle level={1}>Восстановление пароля</AuthTitle>
+    <>
+      <SEO
+        title="Восстановление пароля"
+        description="Восстановите доступ к аккаунту Flikky, если забыли пароль."
+        canonicalUrl={AppRoute.PASSWORD}
+        robots="noindex, nofollow"
+      />
 
-        {step === 1 && <ForgotPasswordStep1 onSuccess={handleStep1Success} />}
+      <SectionWrapper>
+        <AuthWrapper>
+          <AuthTitle level={1}>Восстановление пароля</AuthTitle>
 
-        {step === 2 && (
-          <ForgotPasswordStep2
-            email={email}
-            onSuccess={handleStep2Success}
-            onBack={() => setStep(1)}
-          />
-        )}
-      </AuthWrapper>
-    </SectionWrapper>
+          {step === 1 && <ForgotPasswordStep1 onSuccess={handleStep1Success} />}
+
+          {step === 2 && (
+            <ForgotPasswordStep2
+              email={email}
+              onSuccess={handleStep2Success}
+              onBack={() => setStep(1)}
+            />
+          )}
+        </AuthWrapper>
+      </SectionWrapper>
+    </>
   );
 }
 

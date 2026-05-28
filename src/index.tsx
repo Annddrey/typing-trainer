@@ -1,3 +1,4 @@
+import { HelmetProvider } from 'react-helmet-async';
 import { createRoot } from 'react-dom/client';
 import { ThemeProvider } from 'styled-components';
 import { theme } from '@/themes';
@@ -9,7 +10,9 @@ const rootElement = createRoot(document.getElementById('root')!);
 rootElement.render(
   <ThemeProvider theme={theme}>
     <Provider store={store}>
-      <App />
+      <HelmetProvider>
+        <App />
+      </HelmetProvider>
     </Provider>
   </ThemeProvider>
 );

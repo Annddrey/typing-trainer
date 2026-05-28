@@ -79,7 +79,7 @@ function Header() {
                     buttonStyle="primary"
                   >
                     <LoginButtonImgWrapper>
-                      <LoginImg />
+                      <LoginImg aria-hidden="true" focusable="false" />
                     </LoginButtonImgWrapper>
                     Вход
                   </Button>
