@@ -13,7 +13,7 @@ function useProgramSelectOptions() {
   const layoutOptions =
     programs.length > 0
       ? programs.map((program) => ({
-          label: program.name,
+          label: `${program.name} (${program.layoutName})`,
           value: program.id.toString(),
         }))
       : [];

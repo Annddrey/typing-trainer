@@ -1,6 +1,13 @@
 import { Breakpoints } from '@/consts';
 import styled from 'styled-components';
 
+export const AlertWrapper = styled.div`
+  position: absolute;
+  top: 1.25rem;
+  right: 0;
+  z-index: 1;
+`;
+
 export const SignupButton = styled.button`
   border: none;
   background-color: #00000000;

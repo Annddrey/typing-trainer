@@ -15,13 +15,15 @@ function ProgressItem({ programId, programs }: ProgramProgressProps) {
   const progress = useAppSelector((state) =>
     selectProgramProgress(state, programId)
   );
+
+  const program = programs.find((program) => program.id === programId);
   return (
     <>
       <LayoutName
         to={AppRoute.PROGRAM}
         onClick={() => dispatch(selectProgram(programId))}
       >
-        {programs.find((program) => program.id === programId)?.name}
+        {`${program?.name}  (${program?.layoutName})`}
       </LayoutName>
       <ProgressBarWrapper>
         <LoadingLine progressPercent={progress} />

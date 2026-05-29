@@ -5,7 +5,7 @@ import Title from '@/components/ui/title/title';
 import Card from '@/components/ui/card/card';
 
 export const StyledCard = styled(Card)`
-  min-height: 10rem;
+  min-height: 11rem;
 `;
 
 export const CardTitle = styled(Title)`
@@ -51,9 +51,9 @@ export const LayoutListItem = styled(Li)`
 
 export const LayoutName = styled(DefaultLink)`
   font-size: 0.875rem;
-  line-height: 1;
+  line-height: 1.3;
   margin-right: 0.5rem;
-  font-weight: 700;
+  font-weight: 500;
   color: ${({ theme }) => theme.colors.textSecondary};
   text-decoration: underline;
   transition: color 0.15s ease-out;
@@ -78,12 +78,13 @@ export const LayoutName = styled(DefaultLink)`
 export const ProgressBarWrapper = styled.div`
   position: relative;
   height: 1rem;
-  width: 10.875rem;
+  width: 70%;
   min-width: 30%;
 
   @media (min-width: ${Breakpoints.Tablet}) {
     height: 2rem;
     width: 30rem;
+    width: 70%;
   }
 `;
 

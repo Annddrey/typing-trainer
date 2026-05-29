@@ -13,8 +13,10 @@ import {
   AuthWrapper,
   DefaultLink,
 } from '@/components/styled';
-import { ButtonsWrapper, SignupButton } from './styled';
+import { AlertWrapper, ButtonsWrapper, SignupButton } from './styled';
 import SEO from '@/components/SEO';
+import Alert from '@/components/ui/alert/alert';
+import { useAletr } from '@/utils/hooks';
 
 function Login() {
   const navigate = useNavigate();
@@ -33,6 +35,8 @@ function Login() {
       navigate(AppRoute.PROFILE, { replace: true });
     }
   }, [user, navigate]);
+
+  const { isAlert, alertText, isErrorAlert, handleSetAlert } = useAletr();
 
   const validateForm = useMemo(() => {
     const newErrors = {
@@ -54,7 +58,7 @@ function Login() {
     return newErrors;
   }, [emailInput, passwordInput]);
 
-  const signUpHandler = useCallback(() => {
+  const signUpHandler = useCallback(async () => {
     if (validateForm.emailError || validateForm.passwordError) return;
 
     const dataRequest = {
@@ -62,7 +66,11 @@ function Login() {
       password: passwordInput,
     };
 
-    dispatch(loginUser(dataRequest));
+    try {
+      await dispatch(loginUser(dataRequest)).unwrap();
+    } catch (error) {
+      handleSetAlert(String(error), 10000, true);
+    }
   }, [emailInput, passwordInput, validateForm, dispatch]);
 
   return (
@@ -76,6 +84,12 @@ function Login() {
 
       <SectionWrapper>
         <AuthWrapper>
+          <AlertWrapper>
+            <Alert role="status" isOff={!isAlert} isError={isErrorAlert}>
+              {alertText}
+            </Alert>
+          </AlertWrapper>
+
           <AuthTitle level={1}>Вход</AuthTitle>
           <AuthForm
             onSubmit={(evt) => {

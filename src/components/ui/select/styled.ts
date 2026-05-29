@@ -86,6 +86,7 @@ export const OptionsList = styled(Ul)<{ $isOpen: boolean }>`
 
 export const OptionItem = styled(Li)<{ $isSelected: boolean }>`
   padding: 0.75rem 1.25rem;
+  font-size: 1rem;
   color: ${({ $isSelected, theme }) =>
     $isSelected ? theme.colors.primary : '#333333'};
   background-color: ${({ $isSelected }) =>

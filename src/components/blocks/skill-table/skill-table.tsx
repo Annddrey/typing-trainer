@@ -43,15 +43,16 @@ function SkillTable() {
           </GridHeader>
         </GridRow>
 
-        {bestResults?.map((result) => (
-          <GridRow key={result.id}>
-            <GridCell>
-              {programs.find((p) => p.id === result.layoutId)?.name}
-            </GridCell>
-            <GridCell>{result.accuracy}</GridCell>
-            <GridCell>{result.cpm}</GridCell>
-          </GridRow>
-        ))}
+        {bestResults?.map((result) => {
+          const program = programs.find((p) => p.id === result.layoutId);
+          return (
+            <GridRow key={result.id}>
+              <GridCell>{`${program?.name}  (${program?.layoutName})`}</GridCell>
+              <GridCell>{result.accuracy}</GridCell>
+              <GridCell>{result.cpm}</GridCell>
+            </GridRow>
+          );
+        })}
       </GridTable>
     </StyledCard>
   );

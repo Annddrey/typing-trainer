@@ -3,7 +3,7 @@ import { Breakpoints } from '@/consts';
 import styled from 'styled-components';
 
 export const StyledCard = styled(Card)`
-  min-height: 10rem;
+  min-height: 11rem;
 `;
 
 export const GridTable = styled.div.attrs({ role: 'table' })`

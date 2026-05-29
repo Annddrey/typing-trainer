@@ -11,7 +11,7 @@ import { selectLocalProgress } from '@/features/progress/progress-selectors';
 import { handleBlur, setTimedState } from '@/utils/helpers';
 import Checkbox from '@/components/ui/checkbox/checkbox';
 import Popup from '@/components/ui/popup/popup';
-import { usePopupController } from '@/utils/hooks';
+import { useAletr, usePopupController } from '@/utils/hooks';
 import SelectProgress from '@/components/blocks/select-progress/select-progress';
 import { useResolveProgressMutation } from '@/features/progress/progress-api';
 import { clearLocalProgress } from '@/features/progress/progress-slice';
@@ -40,12 +40,8 @@ function Registration() {
   );
   const [isSaveProgress, setIsSaveProgress] = useState(false);
   const [isSending, setIsSending] = useState(false);
-  const [isAlert, setAlert] = useState(false);
-  const [isErrorAlert, setIsErrorAlert] = useState(false);
-  const [alertText, setAlerText] = useState('');
   const [isSendingAllow, setIsSendingAllow] = useState(true);
   const alertTimerRef = useRef<ReturnType<typeof setTimeout>>(null);
-  const codeSendingTimerRef = useRef<ReturnType<typeof setTimeout>>(null);
   const [formFields, setFormFields] = useState({
     username: '',
     email: '',
@@ -65,27 +61,7 @@ function Registration() {
 
   const navigate = useNavigate();
 
-  useEffect(() => {
-    return () => {
-      if (alertTimerRef.current) clearTimeout(alertTimerRef.current);
-    };
-  }, []);
-
-  const handleSetAlert = (
-    text: string,
-    delayMs: number,
-    isError: boolean = false
-  ) => {
-    setAlerText(text);
-    setIsErrorAlert(isError);
-    alertTimerRef.current = setTimedState(
-      setAlert,
-      true,
-      false,
-      delayMs,
-      alertTimerRef.current
-    );
-  };
+  const { isAlert, alertText, isErrorAlert, handleSetAlert } = useAletr();
 
   const validateForm = useMemo(() => validationForm(formFields), [formFields]);
 
@@ -103,6 +79,7 @@ function Registration() {
           passwordOne: formFields.password,
         })
       ).unwrap();
+
       setIsSendingAllow(false);
       handleSetAlert(
         'Код отправлен на ваш email. Проверьте почту (включая папку «Спам»).',

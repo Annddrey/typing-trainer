@@ -6,6 +6,7 @@ import { useAppSelector } from '@/components/app/hooks';
 import { selectCurrentProgram } from '@/features/programs/program-selectors';
 import { selectProgramProgress } from '@/features/progress/progress-selectors';
 import {
+  LayoutName,
   RingWrapper,
   SectionInner,
   SelectWrapper,
@@ -33,9 +34,8 @@ function ProgramHeader() {
                   : ''
               }
             >
-              {selectedIndex !== undefined
-                ? layoutOptions[selectedIndex].label
-                : ''}
+              {currentProgram?.name}{' '}
+              <LayoutName>({currentProgram?.layoutName})</LayoutName>
             </StyledPageTitle>
           </RingLoading>
         </RingWrapper>

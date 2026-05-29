@@ -13,6 +13,7 @@ export const StyledPageTitle = styled.h1`
   overflow: hidden;
   text-align: center;
   font-size: 1.5rem;
+  line-height: 1.2;
   color: ${({ theme }) => theme.colors.textPrimary};
 `;
 export const RingWrapper = styled.div`
@@ -21,4 +22,10 @@ export const RingWrapper = styled.div`
 `;
 export const SelectWrapper = styled.div`
   justify-self: end;
+`;
+
+export const LayoutName = styled.span`
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: ${({ theme }) => theme.colors.textSecondary};
 `;

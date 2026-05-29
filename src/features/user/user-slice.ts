@@ -123,9 +123,16 @@ export const loginUser = createAsyncThunk(
         body: JSON.stringify(credentials),
       });
 
-      if (!response.ok) throw new Error('Login error');
-      dispatch(clearLocalProgress());
+      if (!response.ok) {
+        let errorMessage = 'Login failed';
+        try {
+          const errorData = await response.json();
+          errorMessage = errorData.error || errorMessage;
+        } catch {}
+        return rejectWithValue(errorMessage);
+      }
 
+      dispatch(clearLocalProgress());
       dispatch(progressApi.util.invalidateTags(['Progress']));
       dispatch(
         testResultsApi.util.invalidateTags([{ type: 'TestResult', id: 'LIST' }])
@@ -133,8 +140,8 @@ export const loginUser = createAsyncThunk(
 
       return (await response.json()) as User;
     } catch (error) {
-      if (error instanceof Error) {
-        return rejectWithValue(error.message);
+      if (error instanceof TypeError) {
+        return rejectWithValue('Network error. Please check your connection.');
       }
       return rejectWithValue('An unknown error occurred');
     }
