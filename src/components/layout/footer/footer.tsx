@@ -1,7 +1,7 @@
 import Logo from '@/components/ui/logo/logo';
 import SectionWrapper from '../section-wrapper/section-wrapper';
-import BoostySvg from '@/assets/boosty.svg';
-import { DefaultLink, VisuallyHiddenText } from '@/components/styled';
+import DonattySvg from '@/assets/donatty.svg';
+import { VisuallyHiddenText } from '@/components/styled';
 import {
   FooterHeader,
   FooterInner,
@@ -30,12 +30,12 @@ function Footer() {
               <FooterNavList>
                 <FooterNavItem>
                   <StyledSvgA
-                    href="#"
+                    href="https://donatty.com/flikky"
                     target="_blank"
                     rel="noopener noreferrer nofollow"
                   >
-                    <VisuallyHiddenText>Boosty</VisuallyHiddenText>
-                    <BoostySvg aria-hidden="true" focusable="false" />
+                    <VisuallyHiddenText>Donatty</VisuallyHiddenText>
+                    <DonattySvg aria-hidden="true" focusable="false" />
                   </StyledSvgA>
                 </FooterNavItem>
               </FooterNavList>

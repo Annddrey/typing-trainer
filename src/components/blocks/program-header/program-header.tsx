@@ -35,7 +35,9 @@ function ProgramHeader() {
               }
             >
               {currentProgram?.name}{' '}
-              <LayoutName>({currentProgram?.layoutName})</LayoutName>
+              {currentProgram && (
+                <LayoutName>({currentProgram?.layoutName})</LayoutName>
+              )}
             </StyledPageTitle>
           </RingLoading>
         </RingWrapper>

@@ -84,9 +84,8 @@ export const StyledLink = styled(DefaultLink)`
 
 export const StyledSvgA = styled(A)`
   display: block;
-  width: 1.5rem;
+  width: 4.75rem;
   height: auto;
-  padding: 0.25rem;
   transition: color 0.2s ease-out;
 
   ${Color}
