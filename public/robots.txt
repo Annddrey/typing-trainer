@@ -1,0 +1,9 @@
+User-agent: *
+Disallow: /api/
+Disallow: /profile/
+Disallow: /testing/
+Disallow: /login/
+Disallow: /registration/
+Disallow: /password/
+
+Sitemap: https://flikky.ru/sitemap.xml
