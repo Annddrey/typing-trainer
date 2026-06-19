@@ -10,10 +10,10 @@ interface Props {
   $threeRing?: boolean;
 }
 
-export const RingsWrapper = styled.div<AchievementRingsProps>`
+export const RingsWrapper = styled.div<{ $size: number }>`
   position: relative;
-  width: ${({ size, theme }) => (size ?? 60) / theme.oneRem}rem;
-  height: ${({ size, theme }) => (size ?? 60) / theme.oneRem}rem;
+  width: ${({ $size, theme }) => $size / theme.oneRem}rem;
+  height: ${({ $size, theme }) => $size / theme.oneRem}rem;
   transition: transform 0.15s ease-in-out;
 
   &:hover {

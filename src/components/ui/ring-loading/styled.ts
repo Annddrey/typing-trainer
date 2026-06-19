@@ -9,7 +9,7 @@ const fillProgress = keyframes`
   }
 `;
 
-export const RingLoadingWrapper = styled.span`
+export const RingLoadingWrapper = styled.div`
   position: relative;
   display: inline-flex;
   align-items: center;

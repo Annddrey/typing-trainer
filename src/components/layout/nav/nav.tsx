@@ -14,7 +14,7 @@ function Nav() {
             <NavLink to={AppRoute.THEORY}>Теория</NavLink>
           </StyledLi>
           <StyledLi $isCurrentPage={AppRoute.PROGRAM === location.pathname}>
-            <NavLink to={AppRoute.PROGRAM}>Тренажоры</NavLink>
+            <NavLink to={AppRoute.PROGRAM}>Тренажёры</NavLink>
           </StyledLi>
           <StyledLi $isCurrentPage={AppRoute.TESTING === location.pathname}>
             <NavLink to={AppRoute.TESTING}>Тестирование</NavLink>

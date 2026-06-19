@@ -1,4 +1,3 @@
-// src/components/SEO.tsx
 import { BASE_URL } from '@/consts';
 import { Helmet } from 'react-helmet-async';
 

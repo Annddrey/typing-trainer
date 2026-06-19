@@ -56,7 +56,6 @@ function DropdownList({
         $height={height}
         $isShadow={isShadow}
         $bgColor={bgColor}
-        aria-labelledby={titleId}
       >
         <TitleWrapper $height={height} $progress={progress}>
           <Title id={titleId} size={'verySmall'} level={titleLevel}>
