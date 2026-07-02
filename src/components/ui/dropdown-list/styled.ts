@@ -106,20 +106,23 @@ export const StyledDropdownList = styled.ol.attrs(() => ({
       : ''}
 `;
 
-export const DropdownButton = styled.button<{
+export const DropdownButton = styled.button`
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+`;
+
+export const DropdownArrowWrapper = styled.div<{
   $height?: number;
   $isOpen: boolean;
 }>`
-  border: 0;
-  padding: 0.5rem;
-  margin-right: -0.5rem;
-  background: none;
   color: #ffffff;
   width: ${({ theme, $height }) =>
     (($height ?? defaultHeight) * 0.15) / theme.oneRem}rem;
   height: auto;
-  box-sizing: content-box;
-  cursor: pointer;
+  ${({ $isOpen }) => $isOpen && 'transform: rotate(90deg)'};
   transition: transform 0.2s ease-out;
-  ${({ $isOpen }) => $isOpen && 'transform: rotate(90deg)'}
 `;

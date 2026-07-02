@@ -2,6 +2,7 @@ import React, { useState, useId, useContext } from 'react';
 import DropdownButtonImg from '@/assets/dropdown-button.svg';
 import Title, { HeadingTag } from '@/components/ui/title/title';
 import {
+  DropdownArrowWrapper,
   DropdownButton,
   DropdownListWrapper,
   ListWrapper,
@@ -63,15 +64,15 @@ function DropdownList({
           </Title>
 
           <DropdownButton
-            $height={height}
             onClick={() => SetIsOpen(!isOpen)}
-            $isOpen={isOpen}
             aria-expanded={isOpen}
             aria-controls={contentId}
             aria-label={`${isOpen ? 'Свернуть' : 'Развернуть'} ${title}`}
-          >
+          ></DropdownButton>
+
+          <DropdownArrowWrapper $height={height} $isOpen={isOpen}>
             <DropdownButtonImg aria-hidden="true" focusable="false" />
-          </DropdownButton>
+          </DropdownArrowWrapper>
         </TitleWrapper>
 
         <ListWrapper $height={height} $isOpen={isVisible}>
