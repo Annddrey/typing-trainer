@@ -55,10 +55,12 @@ export const StyledTestText = styled(P)`
   max-width: 100%;
   margin-left: 0.25rem;
   text-align: start;
-  font-kerning: none;
   white-space: normal;
   overflow-wrap: normal;
   word-break: normal;
+  font-kerning: none;
+  font-feature-settings: 'kern' 0;
+  font-variant-ligatures: none;
 
   @media (min-width: ${Breakpoints.Tablet}) {
     letter-spacing: 0.2rem;
@@ -84,8 +86,6 @@ export const CompletedText = styled.span`
   color: ${({ theme }) => theme.colors.textMuted};
   min-height: 1.2em;
 `;
-
-export const RemainingText = styled.span``;
 
 export const ErrorHighlight = styled(motion.span)`
   display: none;

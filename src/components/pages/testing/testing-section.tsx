@@ -7,13 +7,14 @@ import {
   useProgramSelectOptions,
   useTypingTracker,
 } from '@/utils/hooks';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useAppDispatch, useAppSelector } from '@/components/app/hooks';
-import { activeElementBlur } from '@/utils/helpers';
+import { activeElementBlur, normalizeText } from '@/utils/helpers';
 import { useSaveTestResultMutation } from '@/features/test-results/test-results-api';
 import { fetchNewText } from '@/features/testing/testing-slice';
 import Popup from '@/components/ui/popup/popup';
 import TestingResult from '@/components/blocks/testing-result/testing-result';
+import Alert from '@/components/ui/alert/alert';
 import {
   AlertWrapper,
   ControlOptionsWrapper,
@@ -22,7 +23,6 @@ import {
   SelectLayoutWrapper,
   TestingSectionStyled,
 } from './styled';
-import Alert from '@/components/ui/alert/alert';
 
 interface TestingSectionProps {
   programId: number;
@@ -32,11 +32,15 @@ function TestingSection({ programId }: TestingSectionProps) {
   const dispatch = useAppDispatch();
   const [isInputEnabled, setIsInputEnabled] = useState(true);
   const lang = useAppSelector((state) => state.programs.currentProgramLang);
-  const text = useAppSelector((state) => state.testing.currentText);
   const [saveTestResult] = useSaveTestResultMutation();
   const errorAnimControls = useRef<TypingTextRef>(null);
   const { layoutOptions, handleSelect, selectedIndex } =
     useProgramSelectOptions();
+
+  const text = useAppSelector((state) => state.testing.currentText);
+  const normalizedText = useMemo(() => {
+    return normalizeText(text);
+  }, [text]);
 
   const resultPopupRef = useRef(null);
   const handleClose = useCallback(() => handleResetRef.current?.(), []);
@@ -71,7 +75,7 @@ function TestingSection({ programId }: TestingSectionProps) {
     reset,
     error,
   } = useTypingTracker({
-    text,
+    text: normalizedText,
     timeMs: 60000,
     isInputEnabled,
     onType: handleTypo,
