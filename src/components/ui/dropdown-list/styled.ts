@@ -125,4 +125,5 @@ export const DropdownArrowWrapper = styled.div<{
   height: auto;
   ${({ $isOpen }) => $isOpen && 'transform: rotate(90deg)'};
   transition: transform 0.2s ease-out;
+  pointer-events: none;
 `;

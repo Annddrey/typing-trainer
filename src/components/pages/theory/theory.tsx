@@ -154,9 +154,7 @@ function Theory() {
               <strong>L</strong> (Д), Мизинец — <strong>;</strong> (Ж).
             </StyledLi>
             <StyledLi>
-              <strong>Большие пальцы:</strong> Лежат на клавише Пробела. Пробел
-              нажимается тем пальцем, рука которого была свободна от печати
-              предыдущего символа.
+              <strong>Большие пальцы:</strong> Лежат на клавише Пробела.
             </StyledLi>
           </StyledUl>
         </StyledSection>
