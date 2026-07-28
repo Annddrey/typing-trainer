@@ -14,6 +14,6 @@
     },
     "types": ["react", "react-dom", "node"]
   },
-  "include": ["src/**/*", "types/**/*.d.ts"],
+  "include": ["src/**/*", "server/**/*", "types/**/*.d.ts"],
   "exclude": ["node_modules", "dist", "build"]
 }

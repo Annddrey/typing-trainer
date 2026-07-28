@@ -1,5 +1,5 @@
 import SectionWrapper from '@/components/layout/section-wrapper/section-wrapper';
-import { useAppSelector } from '@/components/app/hooks';
+import { useAppSelector } from '@/app/hooks';
 import { selectCurrentProgram } from '@/features/programs/program-selectors';
 import { ProgramList, StyledSection } from './styled';
 import ProgramSection from './program-section';

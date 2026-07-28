@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import InputField from '@/components/ui/input-field/input-field';
 import Button from '@/components/ui/button/button';
 import { AppRoute } from '@/consts';
-import { useAppDispatch, useAppSelector } from '@/components/app/hooks';
+import { useAppDispatch, useAppSelector } from '@/app/hooks';
 import { handleBlur } from '@/utils/helpers';
 import SectionWrapper from '@/components/layout/section-wrapper/section-wrapper';
 import { loginUser, resetError } from '@/features/user/user-slice';

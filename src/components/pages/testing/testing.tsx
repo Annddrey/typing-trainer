@@ -1,5 +1,5 @@
 import SectionWrapper from '@/components/layout/section-wrapper/section-wrapper';
-import { useAppSelector } from '@/components/app/hooks';
+import { useAppSelector } from '@/app/hooks';
 import { useGetTestResultsQuery } from '@/features/test-results/test-results-api';
 import TestingSection from './testing-section';
 import {

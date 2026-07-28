@@ -2,7 +2,7 @@ import { useTheme } from 'styled-components';
 import { ButtonsWrapper, Form } from './styled';
 import Button from '@/components/ui/button/button';
 import Title from '@/components/ui/title/title';
-import { useAppDispatch } from '@/components/app/hooks';
+import { useAppDispatch } from '@/app/hooks';
 import { deleteAccount } from '@/features/user/user-slice';
 import { useNavigate } from 'react-router-dom';
 import { AppRoute } from '@/consts';

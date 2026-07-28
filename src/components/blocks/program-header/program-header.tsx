@@ -2,7 +2,7 @@ import SectionWrapper from '@/components/layout/section-wrapper/section-wrapper'
 import RingLoading from '@/components/ui/ring-loading/ring-loading';
 import Select from '@/components/ui/select/select';
 import { useProgramSelectOptions } from '@/utils/hooks';
-import { useAppSelector } from '@/components/app/hooks';
+import { useAppSelector } from '@/app/hooks';
 import { selectCurrentProgram } from '@/features/programs/program-selectors';
 import { selectProgramProgress } from '@/features/progress/progress-selectors';
 import {
@@ -12,6 +12,7 @@ import {
   SelectWrapper,
   StyledPageTitle,
 } from './styled';
+import { useEffect, useState } from 'react';
 
 function ProgramHeader() {
   const { layoutOptions, handleSelect, selectedIndex } =
@@ -22,11 +23,19 @@ function ProgramHeader() {
     selectProgramProgress(state, currentProgram?.id)
   );
 
+  const [animatedProgress, setAnimatedProgress] = useState(0);
+
+  useEffect(() => {
+    requestAnimationFrame(() => {
+      setAnimatedProgress(programProgress);
+    });
+  }, [programProgress]);
+
   return (
     <SectionWrapper>
       <SectionInner>
         <RingWrapper>
-          <RingLoading progress={programProgress / 100}>
+          <RingLoading progress={animatedProgress / 100}>
             <StyledPageTitle
               title={
                 selectedIndex !== undefined

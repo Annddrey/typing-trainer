@@ -1,6 +1,6 @@
 import { useTheme } from 'styled-components';
 import { DropdownListSubsection } from './styled';
-import { useAppSelector } from '@/components/app/hooks';
+import { useAppSelector } from '@/app/hooks';
 import { selectSubsectionProgress } from '@/features/progress/progress-selectors';
 import ProgramItem from './program-item';
 import { Li } from '@/components/styled';

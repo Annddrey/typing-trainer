@@ -1,4 +1,4 @@
-import { useAppDispatch, useAppSelector } from '@/components/app/hooks';
+import { useAppDispatch, useAppSelector } from '@/app/hooks';
 import {
   selectAllPrograms,
   selectCurrentProgram,

@@ -1,7 +1,7 @@
 import { Li } from '@/components/styled';
 import { DropdownListSection } from './styled';
 import ProgramSubsection from './program-subsection';
-import { useAppSelector } from '@/components/app/hooks';
+import { useAppSelector } from '@/app/hooks';
 import { selectSectionProgress } from '@/features/progress/progress-selectors';
 
 interface ProgramSectionProps {

@@ -1,4 +1,4 @@
-import { RootState } from '@/components/app/store';
+import { RootState } from '@/app/store';
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 
 export const EXCLUDE_TEXT_IDS = 'exclude_test_text_ids';
@@ -37,7 +37,7 @@ export const fetchNewText = createAsyncThunk<
   }
 });
 
-const loadLocalExcludeIds = (): TextIds => {
+export const loadLocalExcludeIds = (): TextIds => {
   const saved = localStorage.getItem(EXCLUDE_TEXT_IDS);
   return saved ? JSON.parse(saved) : {};
 };
@@ -50,7 +50,7 @@ interface TestingState {
 }
 
 const initialState: TestingState = {
-  excludeIds: loadLocalExcludeIds(),
+  excludeIds: {},
   currentText: '',
   isLoading: false,
   error: null,
@@ -61,6 +61,10 @@ const testingSlice = createSlice({
   initialState: initialState,
 
   reducers: {
+    setLocalExcludeIds: (state, action: PayloadAction<TextIds>) => {
+      state.excludeIds = action.payload;
+    },
+
     cleanupOldIds: (state, action: PayloadAction<number>) => {
       const maxLifetime = action.payload;
 
@@ -69,6 +73,7 @@ const testingSlice = createSlice({
           delete state.excludeIds[id];
       }
     },
+
     resetError: (state) => {
       state.error = null;
     },
@@ -91,5 +96,6 @@ const testingSlice = createSlice({
   },
 });
 
-export const { cleanupOldIds, resetError } = testingSlice.actions;
+export const { setLocalExcludeIds, cleanupOldIds, resetError } =
+  testingSlice.actions;
 export default testingSlice.reducer;

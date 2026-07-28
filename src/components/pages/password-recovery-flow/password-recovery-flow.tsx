@@ -5,7 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import { AppRoute } from '@/consts';
 import ForgotPasswordStep1 from './forgot-password-step1';
 import ForgotPasswordStep2 from './forgot-password-step2';
-import { useAppDispatch, useAppSelector } from '@/components/app/hooks';
+import { useAppDispatch, useAppSelector } from '@/app/hooks';
 import { resetError } from '@/features/user/user-slice';
 import SEO from '@/components/SEO';
 

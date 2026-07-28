@@ -8,7 +8,7 @@ import {
   useTypingTracker,
 } from '@/utils/hooks';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useAppDispatch, useAppSelector } from '@/components/app/hooks';
+import { useAppDispatch, useAppSelector } from '@/app/hooks';
 import { activeElementBlur, normalizeText } from '@/utils/helpers';
 import { useSaveTestResultMutation } from '@/features/test-results/test-results-api';
 import { fetchNewText } from '@/features/testing/testing-slice';

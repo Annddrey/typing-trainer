@@ -1,4 +1,4 @@
-import { useAppSelector } from '@/components/app/hooks';
+import { useAppSelector } from '@/app/hooks';
 import { selectAllPrograms } from '@/features/programs/program-selectors';
 import ProgressItem from './progress-item';
 import { selectAllProgressData } from '@/features/progress/progress-selectors';

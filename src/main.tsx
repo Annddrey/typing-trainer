@@ -1,18 +1,15 @@
-import { HelmetProvider } from 'react-helmet-async';
 import { createRoot } from 'react-dom/client';
-import { ThemeProvider } from 'styled-components';
-import { theme } from '@/themes';
-import App from '@/components/app/app';
-import { Provider } from 'react-redux';
-import { store } from './components/app/store';
+import App from '@/app/app';
+import { store } from '@/app/store';
+import AppProviders from '@/app/app-providers';
+import { BrowserRouter } from 'react-router-dom';
 
 const rootElement = createRoot(document.getElementById('root')!);
+
 rootElement.render(
-  <ThemeProvider theme={theme}>
-    <Provider store={store}>
-      <HelmetProvider>
-        <App />
-      </HelmetProvider>
-    </Provider>
-  </ThemeProvider>
+  <BrowserRouter>
+    <AppProviders store={store}>
+      <App />
+    </AppProviders>
+  </BrowserRouter>
 );

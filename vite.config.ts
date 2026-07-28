@@ -12,7 +12,7 @@ export default defineConfig({
             'babel-plugin-styled-components',
             {
               displayName: true,
-              ssr: false,
+              ssr: true,
               preprocess: false,
             },
           ],

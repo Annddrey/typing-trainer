@@ -3,7 +3,7 @@ import SectionWrapper from '@/components/layout/section-wrapper/section-wrapper'
 import InputField from '@/components/ui/input-field/input-field';
 import Button from '@/components/ui/button/button';
 import Alert from '@/components/ui/alert/alert';
-import { useAppDispatch, useAppSelector } from '@/components/app/hooks';
+import { useAppDispatch, useAppSelector } from '@/app/hooks';
 import { validationForm } from './utils';
 import { useNavigate } from 'react-router-dom';
 import { AppRoute } from '@/consts';

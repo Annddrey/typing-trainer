@@ -19,7 +19,7 @@ import {
 } from './styled';
 import { useState } from 'react';
 import NavButton from '@/components/ui/nav-button/nav-button';
-import { useAppDispatch, useAppSelector } from '@/components/app/hooks';
+import { useAppDispatch, useAppSelector } from '@/app/hooks';
 import ProfileButton from '@/components/ui/profile-button/profile-button';
 import Dropdown, { MenuItem } from '@/components/ui/dropdown/dropdown';
 import { logoutUser } from '@/features/user/user-slice';

@@ -2,7 +2,7 @@ import StarImg from '@/assets/star.svg';
 import LightningImg from '@/assets/lightning.svg';
 import { VisuallyHiddenText } from '@/components/styled';
 import { useGetBestResultsQuery } from '@/features/test-results/test-results-api';
-import { useAppSelector } from '@/components/app/hooks';
+import { useAppSelector } from '@/app/hooks';
 import { selectAllPrograms } from '@/features/programs/program-selectors';
 import {
   GridCell,

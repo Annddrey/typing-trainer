@@ -1,6 +1,6 @@
 import { createSelector } from '@reduxjs/toolkit';
 import { progressApi } from './progress-api';
-import { RootState } from '@/components/app/store';
+import { RootState } from '@/app/store';
 import { calculatingUnitProgress } from './utils';
 
 const INIT_PROGRESS = {

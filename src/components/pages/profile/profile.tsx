@@ -3,7 +3,7 @@ import { VisuallyHiddenText } from '@/components/styled';
 import ProfileHeader from '@/components/blocks/profile-header/profile-header';
 import ProgramProgress from '@/components/blocks/program-progress/program-progress';
 import SkillTable from '@/components/blocks/skill-table/skill-table';
-import { useAppSelector } from '@/components/app/hooks';
+import { useAppSelector } from '@/app/hooks';
 import {
   PageInner,
   PageHeaderWrapper,

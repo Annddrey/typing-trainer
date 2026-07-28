@@ -1,4 +1,4 @@
-import { useAppSelector } from '@/components/app/hooks';
+import { useAppSelector } from '@/app/hooks';
 import { DefaultLink } from '@/components/styled';
 import AchievementRings from '@/components/ui/achievement-rings/achievement-rings';
 import { AppRoute } from '@/consts';

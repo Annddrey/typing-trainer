@@ -2,7 +2,7 @@ import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 
 export const GUEST_STORAGE_KEY = 'typing_trainer_guest_progress';
 
-const loadLocalProgress = (): ProgramProgress[] => {
+export const loadLocalProgress = (): ProgramProgress[] => {
   try {
     const saved = localStorage.getItem(GUEST_STORAGE_KEY);
     return saved ? JSON.parse(saved) : [];
@@ -12,10 +12,22 @@ const loadLocalProgress = (): ProgramProgress[] => {
   }
 };
 
+interface ProgressState {
+  localItems: ProgramProgress[];
+}
+
+const initialState: ProgressState = {
+  localItems: [],
+};
+
 const progressSlice = createSlice({
   name: 'progress',
-  initialState: { localItems: loadLocalProgress() },
+  initialState,
   reducers: {
+    setLocalProgress: (state, action: PayloadAction<ProgramProgress[]>) => {
+      state.localItems = action.payload;
+    },
+
     updateExerciseProgress: (
       state,
       action: PayloadAction<{
@@ -35,12 +47,13 @@ const progressSlice = createSlice({
 
       program.exercises[exerciseId] = results;
     },
+
     clearLocalProgress: (state) => {
       state.localItems = [];
     },
   },
 });
 
-export const { updateExerciseProgress, clearLocalProgress } =
+export const { setLocalProgress, updateExerciseProgress, clearLocalProgress } =
   progressSlice.actions;
 export default progressSlice.reducer;

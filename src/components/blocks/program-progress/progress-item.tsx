@@ -1,6 +1,6 @@
 import LoadingLine from '@/components/ui/loading-line/loading-line';
 import { LayoutName, PercentText, ProgressBarWrapper } from './styled';
-import { useAppDispatch, useAppSelector } from '@/components/app/hooks';
+import { useAppDispatch, useAppSelector } from '@/app/hooks';
 import { selectProgramProgress } from '@/features/progress/progress-selectors';
 import { selectProgram } from '@/features/programs/program-slice';
 import { AppRoute } from '@/consts';

@@ -1,4 +1,4 @@
-import { useAppDispatch, useAppSelector } from '@/components/app/hooks';
+import { useAppDispatch, useAppSelector } from '@/app/hooks';
 import { AuthForm } from '@/components/styled';
 import Button from '@/components/ui/button/button';
 import InputField from '@/components/ui/input-field/input-field';

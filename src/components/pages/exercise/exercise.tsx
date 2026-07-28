@@ -13,7 +13,7 @@ import { useNavigate } from 'react-router-dom';
 import { AppRoute } from '@/consts';
 import { RotatingWrapper, VisuallyHiddenText } from '@/components/styled';
 import { nextExercise } from '@/features/programs/program-slice';
-import { useAppDispatch, useAppSelector } from '@/components/app/hooks';
+import { useAppDispatch, useAppSelector } from '@/app/hooks';
 import { activeElementBlur, calculateResults } from '@/utils/helpers';
 import {
   useOnscreenKeyboardSettings,

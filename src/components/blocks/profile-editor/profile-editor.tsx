@@ -4,7 +4,7 @@ import InputField from '@/components/ui/input-field/input-field';
 import { useEffect, useMemo, useState } from 'react';
 import { handleBlur } from '@/utils/helpers';
 import Button from '@/components/ui/button/button';
-import { useAppDispatch } from '@/components/app/hooks';
+import { useAppDispatch } from '@/app/hooks';
 import { useTheme } from 'styled-components';
 import DeletionConfirmationStep from './deletion-сonfirmation-step';
 import { updateUsername } from '@/features/user/user-slice';

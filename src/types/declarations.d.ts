@@ -180,3 +180,8 @@ type ConfirmationResponse = {
 type TypingResult = ExerciseResault & {
   accuracy: number;
 };
+
+type RenderResult = {
+  html: string;
+  styles: string;
+};

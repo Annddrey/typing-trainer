@@ -1,13 +1,4 @@
-import styled, { keyframes } from 'styled-components';
-
-const fillProgress = keyframes`
-  from {
-    stroke-dashoffset: 283;
-  }
-  to {
-    stroke-dashoffset: ${({ $progress }: { $progress: number }) => 283 * (1 - $progress)};
-  }
-`;
+import styled from 'styled-components';
 
 export const RingLoadingWrapper = styled.div`
   position: relative;
@@ -36,6 +27,6 @@ export const ProgressCircle = styled.circle<{ $progress: number }>`
   transform: rotate(90deg);
   transform-origin: 50% 50%;
   stroke: ${({ theme }) => theme.colors.primary};
-  animation: ${fillProgress} 1.5s ease-in-out forwards;
+  transition: stroke-dashoffset 1.5s ease;
   stroke-dashoffset: ${({ $progress }) => 283 * (1 - $progress)};
 `;
