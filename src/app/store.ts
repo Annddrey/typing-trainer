@@ -57,24 +57,43 @@ listenerMiddleware.startListening({
   },
 });
 
-export const store = configureStore({
-  reducer: {
-    user: userReducer,
-    programs: programReducer,
-    progress: progressReducer,
-    testing: testingReducer,
-    [progressApi.reducerPath]: progressApi.reducer,
-    [testResultsApi.reducerPath]: testResultsApi.reducer,
-  },
+const rootReducer = {
+  user: userReducer,
+  programs: programReducer,
+  progress: progressReducer,
+  testing: testingReducer,
+  [progressApi.reducerPath]: progressApi.reducer,
+  [testResultsApi.reducerPath]: testResultsApi.reducer,
+};
 
-  middleware: (getDefaultMiddleware) =>
-    getDefaultMiddleware()
-      .prepend(listenerMiddleware.middleware)
-      .concat(progressApi.middleware)
-      .concat(testResultsApi.middleware)
-      .concat(progressMiddleware),
-});
+type CreateAppStoreOptions = {
+  apiBaseUrl?: string;
+  preloadedState?: RootState;
+};
 
-export type AppStore = typeof store;
-export type RootState = ReturnType<typeof store.getState>;
-export type AppDispatch = typeof store.dispatch;
+export function createAppStore(options: CreateAppStoreOptions = {}) {
+  return configureStore({
+    reducer: rootReducer,
+
+    preloadedState: options.preloadedState,
+
+    middleware: (getDefaultMiddleware) =>
+      getDefaultMiddleware({
+        thunk: {
+          extraArgument: {
+            apiBaseUrl: options.apiBaseUrl,
+          },
+        },
+      })
+        .prepend(listenerMiddleware.middleware)
+        .concat(progressApi.middleware)
+        .concat(testResultsApi.middleware)
+        .concat(progressMiddleware),
+  });
+}
+
+export type RootState = {
+  [K in keyof typeof rootReducer]: ReturnType<(typeof rootReducer)[K]>;
+};
+export type AppStore = ReturnType<typeof createAppStore>;
+export type AppDispatch = AppStore['dispatch'];

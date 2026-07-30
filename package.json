@@ -5,6 +5,7 @@
   "description": "Typing trainer application",
   "dependencies": {
     "@reduxjs/toolkit": "^2.11.2",
+    "dotenv": "^17.4.2",
     "express": "^5.2.1",
     "motion": "^12.27.5",
     "react": "18.2.0",

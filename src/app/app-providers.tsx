@@ -6,14 +6,15 @@ import { AppStore } from '@/app/store';
 
 interface AppProvidersProps {
   store: AppStore;
+  helmetContext?: {};
   children: React.ReactNode;
 }
 
-function AppProviders({ store, children }: AppProvidersProps) {
+function AppProviders({ store, helmetContext, children }: AppProvidersProps) {
   return (
     <ThemeProvider theme={theme}>
       <Provider store={store}>
-        <HelmetProvider>{children}</HelmetProvider>
+        <HelmetProvider context={helmetContext}>{children}</HelmetProvider>
       </Provider>
     </ThemeProvider>
   );

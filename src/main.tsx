@@ -1,12 +1,13 @@
-import { createRoot } from 'react-dom/client';
+import { hydrateRoot } from 'react-dom/client';
 import App from '@/app/app';
-import { store } from '@/app/store';
 import AppProviders from '@/app/app-providers';
 import { BrowserRouter } from 'react-router-dom';
+import { createAppStore } from './app/store';
 
-const rootElement = createRoot(document.getElementById('root')!);
+const store = createAppStore({ preloadedState: window.__PRELOADED_STATE__ });
 
-rootElement.render(
+hydrateRoot(
+  document.getElementById('root')!,
   <BrowserRouter>
     <AppProviders store={store}>
       <App />

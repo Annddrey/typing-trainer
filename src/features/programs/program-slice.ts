@@ -1,16 +1,26 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { getAllExercises, getNextExerciseId } from './utils';
+import { apiFetch } from '@/shared/api/api-fetch';
 
 export const fetchPrograms = createAsyncThunk<
   TypingProgram[],
   void,
-  { rejectValue: string }
->('programs/fetchPrograms', async (_, { rejectWithValue }) => {
+  {
+    rejectValue: string;
+    extra: {
+      apiBaseUrl: string;
+    };
+  }
+>('programs/fetchPrograms', async (_, { rejectWithValue, extra }) => {
   try {
-    const response = await fetch('/api/programs', {
-      method: 'GET',
-      headers: { 'Content-Type': 'application/json' },
-    });
+    const response = await apiFetch(
+      '/api/programs',
+      {
+        method: 'GET',
+        headers: { 'Content-Type': 'application/json' },
+      },
+      extra.apiBaseUrl
+    );
 
     if (!response.ok) throw new Error('Server Error');
 
