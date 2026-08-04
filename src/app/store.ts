@@ -67,11 +67,13 @@ const rootReducer = {
 };
 
 type CreateAppStoreOptions = {
-  apiBaseUrl?: string;
+  apiBaseUrl: string;
   preloadedState?: RootState;
 };
 
-export function createAppStore(options: CreateAppStoreOptions = {}) {
+export function createAppStore(
+  options: CreateAppStoreOptions = { apiBaseUrl: '' }
+) {
   return configureStore({
     reducer: rootReducer,
 

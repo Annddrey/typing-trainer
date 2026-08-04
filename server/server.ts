@@ -1,42 +1,48 @@
 import express from 'express';
 import { promises as fs } from 'node:fs';
-import { createServer } from 'vite';
 import { config } from './env';
-import { HelmetServerState } from 'react-helmet-async';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { ViteDevServer } from 'vite';
 
 const app = express();
 
-const vite = await createServer({
-  server: {
-    middlewareMode: true,
-  },
-  appType: 'custom',
-});
+const isProduction = process.env.NODE_ENV === 'production';
 
-app.use(vite.middlewares);
+let template: string;
+let renderPage: typeof import('../src/app/render-page').renderPage;
+let vite: ViteDevServer | undefined;
+
+if (!isProduction) {
+  const { createServer } = await import('vite');
+  template = await fs.readFile('index.html', 'utf-8');
+  vite = await createServer({
+    server: {
+      middlewareMode: true,
+    },
+    appType: 'custom',
+  });
+  app.use(vite.middlewares);
+
+  const loadMod = await vite.ssrLoadModule('/src/app/render-page.ts');
+  renderPage = loadMod.renderPage as typeof renderPage;
+} else {
+  template = await fs.readFile('dist/client/index.html', 'utf-8');
+
+  app.use(express.static(resolve('dist/client')));
+
+  const serverEntry = pathToFileURL(resolve('dist/server/render-page.js')).href;
+
+  const loadMod = await import(serverEntry);
+
+  renderPage = loadMod.renderPage;
+}
 
 app.get('/{*splat}', async (req, res) => {
-  const indexHtml = await fs.readFile('index.html', 'utf-8');
-  const transformIndex = await vite.transformIndexHtml(
-    req.originalUrl,
-    indexHtml
+  const { helmet, html, styles, store } = await renderPage(
+    config.apiUrl,
+    req.originalUrl
   );
-
-  const { render } = await vite.ssrLoadModule('/src/app/entry-server.tsx');
-  const { createAppStore } = await vite.ssrLoadModule('/src/app/store.ts');
-  const { fetchPrograms } = await vite.ssrLoadModule(
-    '/src/features/programs/program-slice.ts'
-  );
-
-  const store = createAppStore({ apiBaseUrl: config.apiUrl });
-  await store.dispatch(fetchPrograms());
-  const helmetContext: { helmet: HelmetServerState } = {} as {
-    helmet: HelmetServerState;
-  };
-
-  const { html, styles } = render(req.originalUrl, helmetContext, store);
-
-  const { helmet } = helmetContext;
 
   const serializedState = JSON.stringify(store.getState()).replace(
     /</g,
@@ -55,7 +61,11 @@ app.get('/{*splat}', async (req, res) => {
     helmet.noscript.toString(),
   ].join('');
 
-  const page = transformIndex
+  const currentTemplate = isProduction
+    ? template
+    : await vite!.transformIndexHtml(req.originalUrl, template);
+
+  const page = currentTemplate
     .replace('<!--app-head-->', head)
     .replace('<!--app-html-->', html)
     .replace(
