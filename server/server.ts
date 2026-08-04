@@ -29,7 +29,7 @@ if (!isProduction) {
 } else {
   template = await fs.readFile('dist/client/index.html', 'utf-8');
 
-  app.use(express.static(resolve('dist/client')));
+  app.use(express.static(resolve('dist/client'), { index: false }));
 
   const serverEntry = pathToFileURL(resolve('dist/server/render-page.js')).href;
 
