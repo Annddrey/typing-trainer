@@ -4,6 +4,7 @@ import { HelmetServerState } from 'react-helmet-async';
 import { render } from './entry-server';
 
 export async function renderPage(apiBaseUrl: string, pageUrl: string) {
+  console.log('apiBaseUrl: ', apiBaseUrl);
   const store = createAppStore({ apiBaseUrl });
   await store.dispatch(fetchPrograms());
 

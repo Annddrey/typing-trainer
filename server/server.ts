@@ -39,6 +39,7 @@ if (!isProduction) {
 }
 
 app.get('/{*splat}', async (req, res) => {
+  console.log('config.apiUrl: ', config.apiUrl);
   const { helmet, html, styles, store } = await renderPage(
     config.apiUrl,
     req.originalUrl

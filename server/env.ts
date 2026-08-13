@@ -7,5 +7,5 @@ if (!isProduction) {
 
 export const config = {
   port: Number(process.env.SSR_PORT || process.env.PORT || 3000),
-  apiUrl: process.env.API_URL || '',
+  apiUrl: process.env.SSR_API_BASE_URL || '',
 };
