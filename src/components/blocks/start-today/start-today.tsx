@@ -4,8 +4,10 @@ import Button from '@/components/ui/button/button';
 import { DefaultLink } from '@/components/styled';
 import { AppRoute } from '@/consts';
 import SectionWrapper from '@/components/layout/section-wrapper/section-wrapper';
+import { useAppSelector } from '@/app/hooks';
 
 function StartToday() {
+  const user = useAppSelector((state) => state.user.user);
   return (
     <SectionWrapper>
       <SectionInner>
@@ -15,7 +17,7 @@ function StartToday() {
         <Text>Регистрация бесплатна, никаких ограничений.</Text>
         <Button
           as={DefaultLink}
-          to={AppRoute.REGISTRATION}
+          to={user === null ? AppRoute.REGISTRATION : AppRoute.PROFILE}
           buttonStyle="primary"
         >
           Зарегистрироваться
