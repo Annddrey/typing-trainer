@@ -31,11 +31,11 @@ export const StyledUl = styled(Ul)`
 
   @media (min-width: ${Breakpoints.Tablet}) {
     grid-template-columns: 1fr 1fr 1fr;
-    gap: 20px;
+    gap: 50px;
   }
 
   @media (min-width: ${Breakpoints.Desktop}) {
-    gap: 40px;
+    gap: 64px;
   }
 `;
 

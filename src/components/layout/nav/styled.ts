@@ -50,7 +50,7 @@ export const NavLink = styled(DefaultLink)<{ $isCurrentPage?: boolean }>`
   display: block;
   padding: 1rem;
   line-height: 1;
-  font-weight: 500;
+  font-weight: 600;
   outline-offset: -0.125rem;
 
   @media (min-width: ${Breakpoints.Tablet}) {

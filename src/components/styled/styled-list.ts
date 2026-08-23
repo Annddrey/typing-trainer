@@ -23,10 +23,16 @@ export const StyledUl = styled(Ul)`
   }
 `;
 
+export const StyledOl = styled.ol`
+  & > li {
+    list-style-type: symbosl;
+  }
+`;
+
 export const StyledLi = styled(Li)`
   margin-bottom: 0.75rem;
 
   &:last-child {
-    margin-bottom: 0;
+    margin-bottom: 1.25rem;
   }
 `;

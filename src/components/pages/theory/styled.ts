@@ -3,10 +3,15 @@ import { Breakpoints } from '@/consts';
 
 export const StyledHeader = styled.header`
   padding: 5rem 0 2.5rem;
+  max-width: 55rem;
 `;
 
 export const TitleWrapper = styled.div`
   margin-bottom: 1.5rem;
+`;
+
+export const SubTitleWrapper = styled.div`
+  margin-bottom: 1.25rem;
 `;
 
 export const KeyBoardShowCase = styled.div`
@@ -21,11 +26,23 @@ export const KeyBoardShowCase = styled.div`
   }
 `;
 
-export const StyledImg = styled.img`
-  display: block;
+export const StyledFigure = styled.figure`
   margin: 3rem auto;
-  width: 70%;
+  width: 90%;
   height: auto;
+
+  @media (min-width: ${Breakpoints.Tablet}) {
+    width: 70%;
+  }
+`;
+
+export const StyledFigcaption = styled.figcaption`
+  font-size: 0.875rem;
+  color: ${({ theme }) => theme.colors.textSecondary};
+`;
+
+export const StyledImg = styled.img`
+  width: 100%;
 `;
 
 export const Key = styled.div`
@@ -94,7 +111,7 @@ export const KeyBump = styled(Key)`
 
 export const ImportantBox = styled.div`
   background-color: ${({ theme }) => theme.colors.surface};
-  border-left: 0.375rem solid ${({ theme }) => theme.colors.error};
+  border-left: 0.375rem solid ${({ theme }) => theme.colors.primary};
   padding: 1.25rem;
   margin: 3rem 0;
   border-bottom-right-radius: 1.25rem;
