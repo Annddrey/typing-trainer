@@ -4,7 +4,10 @@ import AppProviders from '@/app/app-providers';
 import { BrowserRouter } from 'react-router-dom';
 import { createAppStore } from './app/store';
 
-const store = createAppStore({ preloadedState: window.__PRELOADED_STATE__ });
+const store = createAppStore({
+  apiBaseUrl: '',
+  preloadedState: window.__PRELOADED_STATE__,
+});
 
 hydrateRoot(
   document.getElementById('root')!,
