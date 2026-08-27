@@ -123,7 +123,7 @@ export const DropdownArrowWrapper = styled.div<{
   width: ${({ theme, $height }) =>
     (($height ?? defaultHeight) * 0.15) / theme.oneRem}rem;
   height: auto;
-  ${({ $isOpen }) => $isOpen && 'transform: rotate(90deg)'};
+  transform: rotate(${({ $isOpen }) => ($isOpen ? '90deg' : '0')});
   transition: transform 0.2s ease-out;
   pointer-events: none;
 `;

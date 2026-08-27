@@ -228,7 +228,7 @@ function Theory() {
             </StyledLi>
             <StyledLi>Средний: I (Ш), K (Л), «,» (Б), 8</StyledLi>
             <StyledLi>Безымянный: O (Щ), L (Д), «.» (Ю), 9</StyledLi>
-            <StyledLi>Мизинец: P З, «;» (Ж), «/» (.), 0, -, =</StyledLi>
+            <StyledLi>Мизинец: P (З), «;» (Ж), «/» (.), 0, -, =</StyledLi>
           </StyledUl>
 
           <ImportantBox>
