@@ -9,12 +9,16 @@ interface ProgramSubsectionProps {
   subsection: ProgramSubsection;
   programId: number;
   sectionId: number;
+  isOpen: boolean;
+  onOpenChange: () => void;
 }
 
 function ProgramSubsection({
   subsection,
   programId,
   sectionId,
+  isOpen = false,
+  onOpenChange,
 }: ProgramSubsectionProps) {
   const progress = useAppSelector((state) =>
     selectSubsectionProgress(state, programId, sectionId, subsection.id)
@@ -24,6 +28,8 @@ function ProgramSubsection({
 
   return (
     <DropdownListSubsection
+      isOpen={isOpen}
+      onOpenChange={onOpenChange}
       titleLevel={3}
       title={subsection.name}
       height={40}

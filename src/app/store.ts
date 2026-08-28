@@ -15,6 +15,7 @@ import testingReducer, {
   EXCLUDE_TEXT_IDS,
   fetchNewText,
 } from '@/features/testing/testing-slice';
+import { persistedKeyboardSettingsReducer } from '@/features/settings/keyboard/keyboard-settings-persist';
 import { progressApi } from '@/features/progress/progress-api';
 import { testResultsApi } from '@/features/test-results/test-results-api';
 
@@ -62,6 +63,7 @@ const rootReducer = {
   programs: programReducer,
   progress: progressReducer,
   testing: testingReducer,
+  keyboardSettings: persistedKeyboardSettingsReducer,
   [progressApi.reducerPath]: progressApi.reducer,
   [testResultsApi.reducerPath]: testResultsApi.reducer,
 };
@@ -85,6 +87,17 @@ export function createAppStore(
           extraArgument: {
             apiBaseUrl: options.apiBaseUrl,
           },
+        },
+
+        serializableCheck: {
+          ignoredActions: [
+            'persist/PERSIST',
+            'persist/REHYDRATE',
+            'persist/PAUSE',
+            'persist/PURGE',
+            'persist/REGISTER',
+            'persist/FLUSH',
+          ],
         },
       })
         .prepend(listenerMiddleware.middleware)

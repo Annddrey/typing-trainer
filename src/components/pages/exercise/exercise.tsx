@@ -16,7 +16,7 @@ import { nextExercise } from '@/features/programs/program-slice';
 import { useAppDispatch, useAppSelector } from '@/app/hooks';
 import { activeElementBlur, calculateResults } from '@/utils/helpers';
 import {
-  useOnscreenKeyboardSettings,
+  useScreenKeyboardSettings,
   usePopupController,
   useTypingTracker,
 } from '@/utils/hooks';
@@ -67,11 +67,11 @@ function Exercise() {
   }, [isLoading, currentExercise, navigate]);
 
   const {
-    keyboardSettings,
+    currentSetttings,
     changeSettingHandler,
     saveSettingHandler,
     cancelSettingHandler,
-  } = useOnscreenKeyboardSettings();
+  } = useScreenKeyboardSettings();
 
   const escPopupResultHandler = useCallback(
     () => setIsInputEnabled(true),
@@ -249,7 +249,7 @@ function Exercise() {
 
                 <KeyboardWrapper>
                   <Keyboard
-                    {...keyboardSettings}
+                    {...currentSetttings}
                     currentKey={remainingText[0]}
                     layout={currentProgram?.layoutName}
                   />
@@ -260,7 +260,7 @@ function Exercise() {
 
           <Popup isActive={isActiveSettingsPopup} ref={settingsPopupRef}>
             <KeyboardSettins
-              newKeyboardSettings={keyboardSettings}
+              keyboardSettings={currentSetttings}
               onChangeSettings={changeSettingHandler}
               onSave={() => {
                 saveSettingHandler();

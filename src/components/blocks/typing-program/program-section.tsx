@@ -7,14 +7,27 @@ import { selectSectionProgress } from '@/features/progress/progress-selectors';
 interface ProgramSectionProps {
   section: ProgramSection;
   programId: number;
+  isOpen: boolean;
+  onOpenChange: () => void;
+  toggle: (is: string) => void;
+  getIsOpen: (id: string) => boolean;
 }
 
-function ProgramSection({ section, programId }: ProgramSectionProps) {
+function ProgramSection({
+  section,
+  programId,
+  isOpen,
+  onOpenChange,
+  toggle,
+  getIsOpen,
+}: ProgramSectionProps) {
   const progress = useAppSelector((state) =>
     selectSectionProgress(state, programId, section.id)
   );
   return (
     <DropdownListSection
+      isOpen={isOpen}
+      onOpenChange={onOpenChange}
       titleLevel={2}
       title={section.name}
       height={65}
@@ -22,17 +35,22 @@ function ProgramSection({ section, programId }: ProgramSectionProps) {
       progress={progress}
     >
       {section.subsections &&
-        section.subsections.map((subsection) => (
-          <Li key={subsection.id}>
-            {
-              <ProgramSubsection
-                subsection={subsection}
-                programId={programId}
-                sectionId={section.id}
-              />
-            }
-          </Li>
-        ))}
+        section.subsections.map((subsection) => {
+          const subsectionId = `section-${programId}-${section.id}-${subsection.id}`;
+          return (
+            <Li key={subsection.id}>
+              {
+                <ProgramSubsection
+                  subsection={subsection}
+                  programId={programId}
+                  sectionId={section.id}
+                  isOpen={getIsOpen(subsectionId)}
+                  onOpenChange={() => toggle(subsectionId)}
+                />
+              }
+            </Li>
+          );
+        })}
     </DropdownListSection>
   );
 }

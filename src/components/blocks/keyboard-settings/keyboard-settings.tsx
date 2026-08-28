@@ -4,14 +4,14 @@ import Checkbox from '@/components/ui/checkbox/checkbox';
 import { VisuallyHiddenText } from '@/components/styled';
 
 interface KeyboardSettinsProps {
-  newKeyboardSettings: KeyboardSettings;
+  keyboardSettings: KeyboardSettings;
   onChangeSettings: (_newSettings: KeyboardSettings) => void;
   onSave: () => void;
   onCancel: () => void;
 }
 
 function KeyboardSettins({
-  newKeyboardSettings,
+  keyboardSettings,
   onChangeSettings,
   onSave,
   onCancel,
@@ -24,33 +24,33 @@ function KeyboardSettins({
         <Checkbox
           label="Показать клавиатуру"
           name="showKeyboard"
-          checked={newKeyboardSettings.isShowKeyboard}
+          checked={keyboardSettings.isShowKeyboard}
           onChange={() =>
             onChangeSettings({
-              ...newKeyboardSettings,
-              isShowKeyboard: !newKeyboardSettings.isShowKeyboard,
+              ...keyboardSettings,
+              isShowKeyboard: !keyboardSettings.isShowKeyboard,
             })
           }
         />
         <Checkbox
           label="Показывать зоны пальцев"
           name="showFingers"
-          checked={newKeyboardSettings.isFingerColoring}
+          checked={keyboardSettings.isFingerColoring}
           onChange={() =>
             onChangeSettings({
-              ...newKeyboardSettings,
-              isFingerColoring: !newKeyboardSettings.isFingerColoring,
+              ...keyboardSettings,
+              isFingerColoring: !keyboardSettings.isFingerColoring,
             })
           }
         />
         <Checkbox
           label="Показывать текущую клавишу"
           name="showCurrentKey"
-          checked={newKeyboardSettings.isShowCurrentKey}
+          checked={keyboardSettings.isShowCurrentKey}
           onChange={() =>
             onChangeSettings({
-              ...newKeyboardSettings,
-              isShowCurrentKey: !newKeyboardSettings.isShowCurrentKey,
+              ...keyboardSettings,
+              isShowCurrentKey: !keyboardSettings.isShowCurrentKey,
             })
           }
         />

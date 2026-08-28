@@ -19,6 +19,8 @@ interface DropdownListProps {
   className?: string;
   isShadow?: boolean;
   progress?: number;
+  isOpen: boolean;
+  onOpenChange: (isOpen: boolean) => void;
 }
 
 const DropdownContext = React.createContext(true);
@@ -32,9 +34,10 @@ function DropdownList({
   children,
   className,
   progress = 0.01,
+  isOpen = false,
+  onOpenChange,
 }: DropdownListProps) {
   const parentOpen = useContext(DropdownContext);
-  const [isOpen, SetIsOpen] = useState(false);
 
   const isVisible = parentOpen && isOpen;
 
@@ -64,7 +67,7 @@ function DropdownList({
           </Title>
 
           <DropdownButton
-            onClick={() => SetIsOpen(!isOpen)}
+            onClick={() => onOpenChange(!isOpen)}
             aria-expanded={isOpen}
             aria-controls={contentId}
             aria-label={`${isOpen ? 'Свернуть' : 'Развернуть'} ${title}`}

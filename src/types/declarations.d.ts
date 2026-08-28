@@ -185,3 +185,5 @@ type RenderResult = {
   html: string;
   styles: string;
 };
+
+type DropdownStates = Record<string, boolean>;
