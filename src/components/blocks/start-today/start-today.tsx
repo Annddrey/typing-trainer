@@ -1,5 +1,11 @@
 import Title from '@/components/ui/title/title';
-import { ButtonsWrapper, SectionInner, Text } from './styled';
+import {
+  ButtonDescription,
+  ButtonsWrapper,
+  ForkWrapper,
+  SectionInner,
+  Text,
+} from './styled';
 import Button from '@/components/ui/button/button';
 import { DefaultLink } from '@/components/styled';
 import { AppRoute } from '@/consts';
@@ -14,24 +20,31 @@ function StartToday() {
         <Title level={2} size="medium">
           Начните сегодня!
         </Title>
+
         <Text>Регистрация бесплатна, никаких ограничений.</Text>
-
         <ButtonsWrapper>
-          <Button
-            as={DefaultLink}
-            to={user === null ? AppRoute.REGISTRATION : AppRoute.PROFILE}
-            buttonStyle="primary"
-          >
-            Зарегистрироваться
-          </Button>
+          <ForkWrapper>
+            <Button
+              as={DefaultLink}
+              to={user === null ? AppRoute.REGISTRATION : AppRoute.PROFILE}
+              buttonStyle="primary"
+            >
+              Зарегистрироваться
+            </Button>
+          </ForkWrapper>
 
-          <Button
-            as={DefaultLink}
-            to={user === null ? AppRoute.PROGRAM : AppRoute.PROFILE}
-            buttonStyle="secondary"
-          >
-            Начать без регистрации
-          </Button>
+          <ForkWrapper>
+            <Button
+              as={DefaultLink}
+              to={AppRoute.PROGRAM}
+              buttonStyle="secondary"
+            >
+              Начать без регистрации
+            </Button>
+            <ButtonDescription>
+              Прогресс сохранится на этом устройстве
+            </ButtonDescription>
+          </ForkWrapper>
         </ButtonsWrapper>
       </SectionInner>
     </SectionWrapper>
