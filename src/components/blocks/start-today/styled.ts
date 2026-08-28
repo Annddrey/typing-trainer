@@ -21,3 +21,11 @@ export const Text = styled(P)`
   text-align: center;
   color: ${({ theme }) => theme.colors.textSecondary};
 `;
+
+export const ButtonsWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+`;
