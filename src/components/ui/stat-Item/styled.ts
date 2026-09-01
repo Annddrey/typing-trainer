@@ -8,6 +8,7 @@ export const StatItemStyled = styled.div`
   gap: 1rem;
   padding: 0.375rem 0.75rem;
   font-size: 1.25rem;
+  font-weight: 500;
   line-height: 1;
   border-radius: 1.75rem;
   color: ${({ theme }) => theme.colors.textSecondary};

@@ -9,14 +9,16 @@ import { Li } from '@/components/styled';
 import StatItem from '@/components/ui/stat-Item/stat-Item';
 
 interface TestingResultProps {
-  accuracy?: string;
-  speed?: string;
+  numberTypos: number;
+  speed: number | null;
+  accuracy: number;
   onClickAgain: () => void;
 }
 
 function TestingResult({
-  accuracy = '0',
-  speed = '0с/м',
+  numberTypos,
+  speed,
+  accuracy,
   onClickAgain,
 }: TestingResultProps) {
   return (
@@ -24,11 +26,19 @@ function TestingResult({
       <TestingResultTitle>Результат</TestingResultTitle>
       <ResultList>
         <Li>
-          <StatItem label="Точность" value={`${accuracy}%`} />
+          <StatItem label="Ошибок" value={numberTypos.toString()} />
         </Li>
-
         <Li>
-          <StatItem label="Скорость" value={speed.toString()} />
+          <StatItem
+            label="Скорость"
+            value={`${speed !== null ? speed : '-'}с/м`}
+          />
+        </Li>
+        <Li>
+          <StatItem
+            label="Точность"
+            value={`${accuracy !== null ? accuracy : '-'}%`}
+          />
         </Li>
       </ResultList>
 

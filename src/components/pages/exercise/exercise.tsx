@@ -150,8 +150,9 @@ function Exercise() {
     completedText,
     remainingText,
     numberTypos,
-    isPressedKey,
+    accuracy,
     cpm,
+    isPressedKey,
     reset,
     error,
   } = useTypingTracker({
@@ -284,9 +285,10 @@ function Exercise() {
               Результаты
             </VisuallyHiddenText>
             <ExerciseResult
-              cpm={cpm}
+              speed={cpm}
               numberTypos={numberTypos}
               achievements={achievements}
+              accuracy={accuracy}
               goals={{
                 numberTypos: currentExercise.goals.minMistakes,
                 noTypos: 'без ошибок',

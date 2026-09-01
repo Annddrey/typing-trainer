@@ -10,13 +10,18 @@ import {
   AchievementsListItem,
   AchievementText,
   ButtonsWrapper,
+  Message,
+  MessageTitle,
   ResultList,
+  StyledP,
   StyledResult,
 } from './styled';
+import Title from '@/components/ui/title/title';
 
 interface ExerciseResultProps {
-  cpm: number | null;
   numberTypos: number;
+  speed: number | null;
+  accuracy: number;
   achievements: ExerciseProgress;
   goals: TypingAchievements;
   OnClickReturn: () => void;
@@ -24,8 +29,9 @@ interface ExerciseResultProps {
 }
 
 function ExerciseResult({
-  cpm,
   numberTypos,
+  speed,
+  accuracy,
   achievements,
   goals,
   OnClickReturn,
@@ -60,7 +66,16 @@ function ExerciseResult({
           <StatItem label="Ошибок" value={numberTypos.toString()} />
         </Li>
         <Li>
-          <StatItem label="Скорость" value={`${cpm !== null ? cpm : ''}с/м`} />
+          <StatItem
+            label="Скорость"
+            value={`${speed !== null ? speed : '-'}с/м`}
+          />
+        </Li>
+        <Li>
+          <StatItem
+            label="Точность"
+            value={`${accuracy !== null ? accuracy : '-'}%`}
+          />
         </Li>
       </ResultList>
 

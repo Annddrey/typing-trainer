@@ -72,6 +72,7 @@ function TestingSection({ programId }: TestingSectionProps) {
     isPressedKey,
     cpm,
     accuracy,
+    numberTypos,
     reset,
     error,
   } = useTypingTracker({
@@ -141,8 +142,9 @@ function TestingSection({ programId }: TestingSectionProps) {
         onClickClose={handleReset}
       >
         <TestingResult
-          accuracy={accuracy.toString()}
-          speed={`${cpm}с/м`}
+          numberTypos={numberTypos}
+          accuracy={accuracy}
+          speed={cpm}
           onClickAgain={handleReset}
         />
       </Popup>

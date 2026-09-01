@@ -78,6 +78,19 @@ export const ResultList = styled(Ul)`
   width: 100%;
 `;
 
+export const MessageTitle = styled.h2`
+  font-size: 1.25rem;
+`;
+export const Message = styled.aside`
+  max-width: 40rem;
+`;
+
+export const StyledP = styled(P)`
+  font-weight: 500;
+  margin-bottom: 1rem;
+  color: ${({ theme }) => theme.colors.textSecondary};
+`;
+
 export const ButtonsWrapper = styled.div`
   display: flex;
   justify-content: space-between;
