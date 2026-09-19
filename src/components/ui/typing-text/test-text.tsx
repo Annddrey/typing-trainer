@@ -16,10 +16,11 @@ interface TextFieldProps {
   completedText: string;
   remainingText: string;
   isCursorBlinks?: boolean;
+  isLoading?: boolean;
 }
 
 const TestText = forwardRef<TypingTextRef, TextFieldProps>(function TestText(
-  { completedText, remainingText, isCursorBlinks = false },
+  { completedText, remainingText, isCursorBlinks = false, isLoading = false },
   ref
 ) {
   const currentSymbolRef = useRef<HTMLSpanElement>(null);
@@ -53,24 +54,26 @@ const TestText = forwardRef<TypingTextRef, TextFieldProps>(function TestText(
   return (
     <TestTextField>
       <ScrollArea ref={containerRef}>
-        <StyledTestText ref={scope}>
-          <CompletedText>{completedText}</CompletedText>
-          <TargetSymbol ref={currentSymbolRef} className="symbol">
-            <TextCursor
-              layoutId="cursor"
-              transition={{
-                type: 'spring',
-                stiffness: 800,
-                damping: 35,
-                mass: 0.5,
-              }}
-              $isBlink={isCursorBlinks}
-            />
-            <ErrorHighlight className="error-highlight" />
-            {targetSymbol}
-          </TargetSymbol>
-          {remainingT}
-        </StyledTestText>
+        {isLoading ? null : (
+          <StyledTestText ref={scope}>
+            <CompletedText>{completedText}</CompletedText>
+            <TargetSymbol ref={currentSymbolRef} className="symbol">
+              <TextCursor
+                layoutId="cursor"
+                transition={{
+                  type: 'spring',
+                  stiffness: 800,
+                  damping: 35,
+                  mass: 0.5,
+                }}
+                $isBlink={isCursorBlinks}
+              />
+              <ErrorHighlight className="error-highlight" />
+              {targetSymbol}
+            </TargetSymbol>
+            {remainingT}
+          </StyledTestText>
+        )}
       </ScrollArea>
     </TestTextField>
   );

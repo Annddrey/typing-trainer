@@ -36,7 +36,7 @@ function TestingSection({ programId }: TestingSectionProps) {
   const errorAnimControls = useRef<TypingTextRef>(null);
   const { layoutOptions, handleSelect, selectedIndex } =
     useProgramSelectOptions();
-
+  const isTextLoading = useAppSelector((state) => state.testing.isLoading);
   const text = useAppSelector((state) => state.testing.currentText);
   const normalizedText = useMemo(() => {
     return normalizeText(text);
@@ -132,6 +132,7 @@ function TestingSection({ programId }: TestingSectionProps) {
           completedText={completedText}
           remainingText={remainingText}
           isCursorBlinks={!isPressedKey && isInputEnabled}
+          isLoading={isTextLoading}
         />
       </TestingSectionStyled>
 
