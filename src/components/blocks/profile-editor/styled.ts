@@ -1,3 +1,4 @@
+import { P } from '@/components/styled';
 import { Breakpoints } from '@/consts';
 import styled from 'styled-components';
 
@@ -22,5 +23,13 @@ export const ButtonsWrapper = styled.div`
 
   @media (min-width: ${Breakpoints.Desktop}) {
     gap: 1rem;
+  }
+`;
+
+export const DeleteWrapper = styled.div`
+  max-width: 18.75rem;
+
+  @media (min-width: ${Breakpoints.Tablet}) {
+    max-width: 32rem;
   }
 `;

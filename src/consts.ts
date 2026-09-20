@@ -19,4 +19,15 @@ export const Breakpoints = {
   OnlyMobile: '767px',
 } as const;
 
+export const LEGAL_DOCUMENTS = {
+  userAgreement: {
+    version: 'v1',
+    updatedAt: '20.09.2026',
+  },
+  personalDataConsent: {
+    version: 'v1',
+    updatedAt: '25.09.2026',
+  },
+} as const;
+
 export const BASE_URL = 'https://flikky.ru';

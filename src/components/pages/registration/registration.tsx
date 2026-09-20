@@ -41,7 +41,6 @@ function Registration() {
   const [isSaveProgress, setIsSaveProgress] = useState(false);
   const [isSending, setIsSending] = useState(false);
   const [isSendingAllow, setIsSendingAllow] = useState(true);
-  const alertTimerRef = useRef<ReturnType<typeof setTimeout>>(null);
   const [formFields, setFormFields] = useState({
     username: '',
     email: '',
