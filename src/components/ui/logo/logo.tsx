@@ -1,9 +1,13 @@
-import React from 'react';
+import LogoImg from '@/assets/logo.png';
 import { AppRoute } from '@/consts';
-import { StyledLink } from './styled';
+import { StyledImg, StyledLink } from './styled';
 
 function Logo() {
-  return <StyledLink to={AppRoute.MAIN}>Flikky</StyledLink>;
+  return (
+    <StyledLink to={AppRoute.MAIN}>
+      <StyledImg src={LogoImg} />
+    </StyledLink>
+  );
 }
 
 export default Logo;
