@@ -33,19 +33,12 @@ export const checkAuth = createAsyncThunk(
 
 export const requestVerification = createAsyncThunk(
   'user/requestVerification',
-  async (
-    userData: { username: string; email: string; passwordOne: string },
-    { rejectWithValue }
-  ) => {
+  async (userData: RegistrationVerificationRequest, { rejectWithValue }) => {
     try {
       const response = await fetch('/api/auth/register/verification', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          username: userData.username,
-          email: userData.email,
-          password: userData.passwordOne,
-        }),
+        body: JSON.stringify(userData),
       });
 
       let data: unknown;

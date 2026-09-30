@@ -6,7 +6,7 @@ import Alert from '@/components/ui/alert/alert';
 import { useAppDispatch, useAppSelector } from '@/app/hooks';
 import { validationForm } from './utils';
 import { useNavigate } from 'react-router-dom';
-import { AppRoute } from '@/consts';
+import { AppRoute, LEGAL_DOCUMENTS } from '@/consts';
 import { selectLocalProgress } from '@/features/progress/progress-selectors';
 import { handleBlur, setTimedState } from '@/utils/helpers';
 import Checkbox from '@/components/ui/checkbox/checkbox';
@@ -47,7 +47,8 @@ function Registration() {
     password: '',
     repeatPassword: '',
     code: '',
-    isAgreement: false,
+    userAgreementAccepted: false,
+    personalDataConsentAccepted: false,
   });
 
   const [touched, setTouched] = useState({
@@ -55,7 +56,8 @@ function Registration() {
     email: false,
     password: false,
     repeatPassword: false,
-    isAgreement: false,
+    userAgreementAccepted: false,
+    personalDataConsentAccepted: false,
   });
 
   const navigate = useNavigate();
@@ -68,6 +70,12 @@ function Registration() {
     return Object.values(validateForm).every((value) => value === '');
   }, [validateForm]);
 
+  const selectProgressPopupRef = useRef(null);
+
+  const [isSelectProgressPopup, setIsSelectProgressPopup] = usePopupController({
+    popup: selectProgressPopupRef.current,
+  });
+
   const handleSendCode = async () => {
     setIsSending(true);
     try {
@@ -75,7 +83,12 @@ function Registration() {
         requestVerification({
           username: formFields.username,
           email: formFields.email,
-          passwordOne: formFields.password,
+          password: formFields.password,
+          userAgreementAccepted: formFields.userAgreementAccepted,
+          userAgreementVersion: LEGAL_DOCUMENTS.userAgreement.version,
+          personalDataConsentAccepted: formFields.personalDataConsentAccepted,
+          personalDataConsentVersion:
+            LEGAL_DOCUMENTS.personalDataConsent.version,
         })
       ).unwrap();
 
@@ -90,12 +103,6 @@ function Registration() {
       setIsSending(false);
     }
   };
-
-  const selectProgressPopupRef = useRef(null);
-
-  const [isSelectProgressPopup, setIsSelectProgressPopup] = usePopupController({
-    popup: selectProgressPopupRef.current,
-  });
 
   const handleConfirm = async () => {
     const data = {
@@ -170,8 +177,10 @@ function Registration() {
             <AuthForm
               onSubmit={(evt) => {
                 evt.preventDefault();
-                if (isValidForm && formFields.isAgreement && isVerificationSent)
+
+                if (isValidForm && isVerificationSent && !isSending) {
                   handleConfirm();
+                }
               }}
             >
               <InputField
@@ -280,40 +289,51 @@ function Registration() {
               ) : null}
 
               <ErrorWrapper>
-                {touched.isAgreement && validateForm.isAgreement ? (
-                  <ErrorText>{validateForm.isAgreement}</ErrorText>
+                {touched.userAgreementAccepted &&
+                validateForm.userAgreementAccepted ? (
+                  <ErrorText>{validateForm.userAgreementAccepted}</ErrorText>
                 ) : null}
+
                 <Checkbox
-                  label={
-                    <>
-                      Я принимаю условия{' '}
-                      <StyledLink
-                        target="_blank"
-                        rel="noopener"
-                        to={AppRoute.USER_AGREEMENT}
-                      >
-                        Пользовательского соглашения
-                      </StyledLink>{' '}
-                      и{' '}
-                      <StyledLink
-                        target="_blank"
-                        rel="noopener"
-                        to={AppRoute.PRIVACY_POLICY}
-                      >
-                        Политики конфиденциальности
-                      </StyledLink>
-                    </>
-                  }
-                  name="agreement"
-                  checked={formFields.isAgreement}
+                  label="Я принимаю условия Пользовательского соглашения"
+                  name="userAgreementAccepted"
+                  checked={formFields.userAgreementAccepted}
                   onChange={() => {
-                    setFormFields({
-                      ...formFields,
-                      isAgreement: !formFields.isAgreement,
-                    });
+                    setFormFields((prev) => ({
+                      ...prev,
+                      userAgreementAccepted: !prev.userAgreementAccepted,
+                    }));
+
                     if (error) dispatch(resetError());
                   }}
-                  onBlur={() => handleBlur(setTouched, 'isAgreement')}
+                  onBlur={() => handleBlur(setTouched, 'userAgreementAccepted')}
+                />
+              </ErrorWrapper>
+
+              <ErrorWrapper>
+                {touched.personalDataConsentAccepted &&
+                validateForm.personalDataConsentAccepted ? (
+                  <ErrorText>
+                    {validateForm.personalDataConsentAccepted}
+                  </ErrorText>
+                ) : null}
+
+                <Checkbox
+                  label="Я даю согласие на обработку персональных данных"
+                  name="personalDataConsentAccepted"
+                  checked={formFields.personalDataConsentAccepted}
+                  onChange={() => {
+                    setFormFields((prev) => ({
+                      ...prev,
+                      personalDataConsentAccepted:
+                        !prev.personalDataConsentAccepted,
+                    }));
+
+                    if (error) dispatch(resetError());
+                  }}
+                  onBlur={() =>
+                    handleBlur(setTouched, 'personalDataConsentAccepted')
+                  }
                 />
               </ErrorWrapper>
 
@@ -328,13 +348,13 @@ function Registration() {
                   )}
                   <Button
                     onClick={() => {
-                      if (isValidForm) handleSendCode();
+                      if (isValidForm && isSendingAllow && !isSending) {
+                        handleSendCode();
+                      }
                     }}
                     type="button"
                     buttonStyle="secondary"
-                    disabled={
-                      !isValidForm || !isSendingAllow || !formFields.isAgreement
-                    }
+                    disabled={!isValidForm || !isSendingAllow}
                   >
                     {!isSending ? 'Отправить код' : 'Отправка...'}
                   </Button>
@@ -343,7 +363,7 @@ function Registration() {
                 <Button
                   type="submit"
                   buttonStyle="primary"
-                  disabled={!isVerificationSent || !formFields.isAgreement}
+                  disabled={!isVerificationSent || !isValidForm}
                 >
                   Зарегистрироваться
                 </Button>

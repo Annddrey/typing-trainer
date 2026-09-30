@@ -42,7 +42,7 @@ export const ErrorWrapper = styled.div`
   position: relative;
   display: flex;
   flex-direction: column;
-  padding-top: 1.25rem;
+  padding-top: 1.5rem;
 `;
 
 export const ErrorText = styled.span`
@@ -50,5 +50,6 @@ export const ErrorText = styled.span`
   top: 0;
   left: 0;
   font-size: 0.75rem;
+  line-height: 0.9;
   color: ${({ theme }) => theme.colors.error};
 `;

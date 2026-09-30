@@ -3,14 +3,16 @@ export const validationForm = (formFields: {
   email: string;
   password: string;
   repeatPassword: string;
-  isAgreement: boolean;
+  userAgreementAccepted: boolean;
+  personalDataConsentAccepted: boolean;
 }) => {
   const newErrors = {
     username: '',
     email: '',
     password: '',
     repeatPassword: '',
-    isAgreement: '',
+    userAgreementAccepted: '',
+    personalDataConsentAccepted: '',
   };
 
   if (formFields.username.length === 0) {
@@ -27,7 +29,7 @@ export const validationForm = (formFields: {
     newErrors.email = 'Email обязателен';
   } else if (formFields.email.length > 320) {
     newErrors.email = 'Email слишком длинный (максимум 320 символов)';
-  } else if (!/\S+@\S+\.\S+/.test(formFields.email)) {
+  } else if (!/^\S+@\S+\.\S+$/.test(formFields.email)) {
     newErrors.email = 'Некорректный email';
   }
 
@@ -41,13 +43,18 @@ export const validationForm = (formFields: {
     newErrors.password = 'Пароль содержит недопустимые невидимые символы';
   }
 
-  if (formFields.password !== formFields.repeatPassword) {
-    newErrors.repeatPassword = 'Пароли должны совпадать';
-  }
+  newErrors.repeatPassword =
+    formFields.password === formFields.repeatPassword
+      ? ''
+      : 'Пароли должны совпадать';
 
-  if (!formFields.isAgreement) {
-    newErrors.isAgreement = 'Пожалуйста, примите условия соглашения';
-  }
+  newErrors.userAgreementAccepted = formFields.userAgreementAccepted
+    ? ''
+    : 'Примите условия Пользовательского соглашения';
+
+  newErrors.personalDataConsentAccepted = formFields.personalDataConsentAccepted
+    ? ''
+    : 'Подтвердите согласие на обработку персональных данных';
 
   return newErrors;
 };

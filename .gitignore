@@ -13,3 +13,4 @@ tsconfig.tsbuildinfo
 .DS_Store
 Thumbs.db
 npm-debug.log*
+typing-trainer.iml

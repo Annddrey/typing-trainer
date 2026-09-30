@@ -187,3 +187,13 @@ type RenderResult = {
 };
 
 type DropdownStates = Record<string, boolean>;
+
+type RegistrationVerificationRequest = {
+  username: string;
+  email: string;
+  password: string;
+  userAgreementAccepted: boolean;
+  userAgreementVersion: string;
+  personalDataConsentAccepted: boolean;
+  personalDataConsentVersion: string;
+};
