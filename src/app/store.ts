@@ -1,7 +1,7 @@
 import {
   configureStore,
-  Middleware,
   createListenerMiddleware,
+  Middleware,
 } from '@reduxjs/toolkit';
 import userReducer from '@/features/user/user-slice';
 import programReducer from '@/features/programs/program-slice';
@@ -15,9 +15,12 @@ import testingReducer, {
   EXCLUDE_TEXT_IDS,
   fetchNewText,
 } from '@/features/testing/testing-slice';
+import legalReducer from '@/features/legal/legal-slice';
 import { persistedKeyboardSettingsReducer } from '@/features/settings/keyboard/keyboard-settings-persist';
 import { progressApi } from '@/features/progress/progress-api';
 import { testResultsApi } from '@/features/test-results/test-results-api';
+import { legalApi } from '@/features/legal/legal-api';
+import { legalAcceptanceMiddleware } from '@/features/legal/legal-middleware';
 
 const listenerMiddleware = createListenerMiddleware();
 
@@ -63,9 +66,11 @@ const rootReducer = {
   programs: programReducer,
   progress: progressReducer,
   testing: testingReducer,
+  legal: legalReducer,
   keyboardSettings: persistedKeyboardSettingsReducer,
   [progressApi.reducerPath]: progressApi.reducer,
   [testResultsApi.reducerPath]: testResultsApi.reducer,
+  [legalApi.reducerPath]: legalApi.reducer,
 };
 
 type CreateAppStoreOptions = {
@@ -103,6 +108,8 @@ export function createAppStore(
         .prepend(listenerMiddleware.middleware)
         .concat(progressApi.middleware)
         .concat(testResultsApi.middleware)
+        .concat(legalApi.middleware)
+        .concat(legalAcceptanceMiddleware)
         .concat(progressMiddleware),
   });
 }

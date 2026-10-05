@@ -9,6 +9,9 @@ import {
 import { progressApi } from '@/features/progress/progress-api';
 import { testResultsApi } from '@/features/test-results/test-results-api';
 import { clearLocalProgress } from '@/features/progress/progress-slice';
+import { legalApi } from '@/features/legal/legal-api';
+import { closeLegalAcceptancePopup } from '@/features/legal/legal-slice';
+import { ApiError, getApiErrorMessage } from '@/shared/api/api-error';
 
 export const checkAuth = createAsyncThunk(
   'user/checkAuth',
@@ -149,32 +152,43 @@ export const logoutUser = createAsyncThunk<null, void>(
     dispatch(userSlice.actions.setUser(null));
     dispatch(progressApi.util.resetApiState());
     dispatch(testResultsApi.util.resetApiState());
+    dispatch(legalApi.util.resetApiState());
+    dispatch(closeLegalAcceptancePopup());
 
     return null;
   }
 );
 
-export const updateUsername = createAsyncThunk(
-  'user/updateUsername',
-  async (credentials: { username: string }, { rejectWithValue }) => {
-    try {
-      const response = await fetch('/api/users/me/username', {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(credentials),
+export const updateUsername = createAsyncThunk<
+  User,
+  { username: string },
+  { rejectValue: string | ApiError }
+>('user/updateUsername', async (credentials, { rejectWithValue }) => {
+  try {
+    const response = await fetch('/api/users/me/username', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(credentials),
+    });
+
+    if (!response.ok) {
+      const data: unknown = await response.json().catch(() => ({
+        message: 'Update username error',
+      }));
+
+      return rejectWithValue({
+        status: response.status,
+        data,
       });
-
-      if (!response.ok) throw new Error('Update username error');
-
-      return (await response.json()) as User;
-    } catch (error) {
-      if (error instanceof Error) {
-        return rejectWithValue(error.message);
-      }
-      return rejectWithValue('An unknown error occurred');
     }
+
+    return (await response.json()) as User;
+  } catch (error) {
+    return rejectWithValue(
+      error instanceof Error ? error.message : 'An unknown error occurred'
+    );
   }
-);
+});
 
 export const deleteAccount = createAsyncThunk(
   'user/deleteAccount',
@@ -189,6 +203,8 @@ export const deleteAccount = createAsyncThunk(
       dispatch(userSlice.actions.setUser(null));
       dispatch(progressApi.util.resetApiState());
       dispatch(testResultsApi.util.resetApiState());
+      dispatch(legalApi.util.resetApiState());
+      dispatch(closeLegalAcceptancePopup());
       return null;
     } catch (error) {
       if (error instanceof Error) {
@@ -365,10 +381,10 @@ const userSlice = createSlice({
           resetPassword
         ),
         (state, action) => {
-          state.error =
-            (action.payload as string) ||
-            action.error.message ||
-            'An error has occurred';
+          state.error = getApiErrorMessage(
+            action.payload,
+            action.error.message || 'An error has occurred'
+          );
           state.isLoading = false;
         }
       );

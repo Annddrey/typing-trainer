@@ -10,6 +10,7 @@ export const AppRoute = {
   PASSWORD: '/password',
   PRIVACY_POLICY: '/privacy-policy',
   USER_AGREEMENT: '/user-agreement',
+  LEGAL_ACCEPTANCE: '/legal-acceptance',
 } as const;
 
 export const Breakpoints = {

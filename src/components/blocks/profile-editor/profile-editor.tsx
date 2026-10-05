@@ -58,7 +58,7 @@ function ProfileEditor({
     };
 
     try {
-      dispatch(updateUsername(dataRequest)).unwrap();
+      await dispatch(updateUsername(dataRequest)).unwrap();
       onUpdateUsername?.();
     } catch {
       console.error('username change error');
@@ -94,6 +94,7 @@ function ProfileEditor({
 
           <ButtonsWrapper>
             <Button
+              type={'button'}
               style={{
                 backgroundColor: theme.colors.error,
               }}
