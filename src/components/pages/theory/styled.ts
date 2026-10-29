@@ -43,6 +43,7 @@ export const StyledFigcaption = styled.figcaption`
 
 export const StyledImg = styled.img`
   width: 100%;
+  height: auto;
 `;
 
 export const Key = styled.div`
