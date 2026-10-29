@@ -1,10 +1,6 @@
 import styled, { css } from 'styled-components';
 import { Breakpoints } from '@/consts';
 
-interface Props {
-  $isClosed: boolean;
-}
-
 const BurgerStyles = css`
   &::before {
     content: '';
@@ -14,10 +10,10 @@ const BurgerStyles = css`
     right: 0.3125rem;
     height: 0.125rem;
     border-radius: 0.125rem;
-    background-color: ${(props) => props.theme.colors.textPrimary};
+    background-color: ${({ theme }) => theme.colors.textPrimary};
     box-shadow:
-      0 0.5rem 0 ${(props) => props.theme.colors.textPrimary},
-      0 1rem 0 ${(props) => props.theme.colors.textPrimary};
+      0 0.5rem 0 ${({ theme }) => theme.colors.textPrimary},
+      0 1rem 0 ${({ theme }) => theme.colors.textPrimary};
   }
 `;
 const XStyles = css`
@@ -30,7 +26,7 @@ const XStyles = css`
     height: 0.125rem;
     border-radius: 0.125rem;
     transform: rotate(45deg);
-    background-color: ${(props) => props.theme.colors.textPrimary};
+    background-color: ${({ theme }) => theme.colors.textPrimary};
   }
 
   &::after {
@@ -42,11 +38,13 @@ const XStyles = css`
     height: 0.125rem;
     border-radius: 0.125rem;
     transform: rotate(-45deg);
-    background-color: ${(props) => props.theme.colors.textPrimary};
+    background-color: ${({ theme }) => theme.colors.textPrimary};
   }
 `;
 
-export const StyledNavButton = styled.button<Props>`
+export const StyledNavButton = styled.button<{
+  $isOpen: boolean;
+}>`
   position: relative;
   display: none;
   width: 1.5rem;
@@ -57,7 +55,7 @@ export const StyledNavButton = styled.button<Props>`
   box-sizing: content-box;
   background-color: #ffffff00;
 
-  ${(props) => (props.$isClosed ? BurgerStyles : XStyles)}
+  ${({ $isOpen }) => ($isOpen ? XStyles : BurgerStyles)}
 
   @media (max-width: ${Breakpoints.OnlyMobile}) {
     display: block;

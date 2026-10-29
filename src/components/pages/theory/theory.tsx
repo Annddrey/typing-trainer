@@ -195,6 +195,8 @@ function Theory() {
             <StyledImg
               src={KeyboardImg}
               alt="Цветовая схема клавиатуры с зонами ответственности каждого пальца"
+              width={270}
+              height={91}
             />
             <StyledFigcaption>
               Распределение клавиш между пальцами
@@ -274,6 +276,8 @@ function Theory() {
                 <StyledImg
                   src={ProgramPage2}
                   alt="Страница программы упражнений со свернутыми разделами"
+                  width={234}
+                  height={132}
                 />
                 <StyledFigcaption>Программа упражнений</StyledFigcaption>
               </StyledFigure>
@@ -281,6 +285,8 @@ function Theory() {
                 <StyledImg
                   src={ProgramPage1}
                   alt="Страница программы упражнений с открытыми разделами"
+                  width={234}
+                  height={132}
                 />
                 <StyledFigcaption>
                   Подсекции программы упражнений
@@ -298,6 +304,8 @@ function Theory() {
                 <StyledImg
                   src={TypingResults}
                   alt="Достижения по выполненному упражнению"
+                  width={234}
+                  height={132}
                 />
                 <StyledFigcaption>Цели упражнения</StyledFigcaption>
               </StyledFigure>

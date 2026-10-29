@@ -20,7 +20,7 @@ function Promo() {
           </TitleDescription>
         </TitleWrapper>
 
-        <StyledImg src={HeroImg} />
+        <StyledImg src={HeroImg} width={300} height={163} />
       </SectionInner>
     </SectionWrapper>
   );
