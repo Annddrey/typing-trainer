@@ -22,6 +22,7 @@ export const ImgWrapper = styled.div`
   width: 100%;
   background-color: ${({ theme }) => theme.colors.surface};
   border-radius: 1.25rem;
+  overflow: hidden;
 
   &::before {
     content: '';
@@ -35,18 +36,18 @@ export const ImgWrapper = styled.div`
 `;
 
 export const StyledImg = styled.img`
+  position: relative;
   margin-bottom: 0.625rem;
-  width: 2.8125rem;
+  width: 100%;
   height: auto;
   font-size: 0.5rem;
+  z-index: 1;
 
   @media (min-width: ${Breakpoints.Tablet}) {
     margin-bottom: 1rem;
-    width: 3.4375rem;
   }
 
   @media (min-width: ${Breakpoints.Desktop}) {
-    width: 4rem;
     margin-bottom: 1.375rem;
   }
 `;
