@@ -410,7 +410,7 @@ function Theory() {
         <StyledSection>
           <SectionTitleWrapper>
             <Title level={2} size="medium">
-              9. Заключение
+              7. Заключение
             </Title>
           </SectionTitleWrapper>
 
