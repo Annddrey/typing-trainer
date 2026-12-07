@@ -1,5 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { setDelayedState, setTimedState } from '@/utils/helpers';
+import {
+  setDelayedState,
+  setTimedState,
+  typingAccuracy,
+} from '@/utils/helpers';
 
 interface TypingTrackerProps {
   text: string;
@@ -75,24 +79,27 @@ function useTypingTracker({
   });
 
   useEffect(() => {
-    const typedCount = completedText.length;
-
-    let accuracy = 0;
-    if (typedCount !== 0)
-      accuracy = (typedCount / (typedCount + numberTypos)) * 100;
-
-    accuracy = Math.round(accuracy * 100) / 100;
+    const accuracy = typingAccuracy(completedText.length, numberTypos);
     setAccuracy(accuracy);
 
-    if (isTimeOut) {
+    if (isTimeOut && !isCompleted) {
       const end = performance.now();
       const seconds = (end - startTime) / 1000;
       const newCpm = Math.round((completedText.length / seconds) * 60);
+
       setCpm(newCpm);
-      onComplete?.({ mistakes: numberTypos, speed: newCpm, accuracy });
+      onComplete({ mistakes: numberTypos, speed: newCpm, accuracy });
       setIsCompleted(true);
     }
-  }, [completedText.length, isTimeOut, numberTypos, onComplete, startTime]);
+  }, [
+    completedText.length,
+    isCompleted,
+    isTimeOut,
+    isCompleted,
+    numberTypos,
+    onComplete,
+    startTime,
+  ]);
 
   useEffect(() => {
     const handleCaptureKeydown = (evt: KeyboardEvent) => {
@@ -158,6 +165,7 @@ function useTypingTracker({
         setRemainingText(newRemainingText);
 
         if (newRemainingText === '') {
+          setIsCompleted(true);
           const end = performance.now();
           const seconds = (end - current.startTime) / 1000;
           const newCpm = Math.round((newCompleted.length / seconds) * 60);
@@ -165,7 +173,7 @@ function useTypingTracker({
           onComplete({
             mistakes: current.numberTypos,
             speed: newCpm,
-            accuracy: current.accuracy,
+            accuracy: typingAccuracy(newCompleted.length, current.numberTypos),
           });
         }
       } else if (current.remainingText !== '' && current.completedText !== '') {
