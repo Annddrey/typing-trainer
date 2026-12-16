@@ -29,8 +29,8 @@ function useTypingTracker({
   const [numberTypos, setNumberTypos] = useState(0);
   const [isPressedKey, setIsPressedKey] = useState(false);
   const [cpm, setCpm] = useState<number | null>(null);
-  const [startTime, setStartTime] = useState(0);
   const [error, setError] = useState('');
+  const startTimeRef = useRef<number>(0);
   const typingTimerRef = useRef<ReturnType<typeof setTimeout>>(null);
   const pressKeyTimerRef = useRef<ReturnType<typeof setTimeout>>(null);
   const errorTimerRef = useRef<ReturnType<typeof setTimeout>>(null);
@@ -42,11 +42,16 @@ function useTypingTracker({
     setNumberTypos(0);
     setCpm(null);
     setAccuracy(0);
-    setStartTime(0);
+    setIsTimeOut(false);
+    startTimeRef.current = 0;
 
-    if (pressKeyTimerRef.current) {
+    if (pressKeyTimerRef.current !== null) {
       clearTimeout(pressKeyTimerRef.current);
       pressKeyTimerRef.current = null;
+    }
+    if (typingTimerRef.current !== null) {
+      clearTimeout(typingTimerRef.current);
+      typingTimerRef.current = null;
     }
   }, [text]);
 
@@ -60,7 +65,6 @@ function useTypingTracker({
     isTimeOut,
     isPressedKey,
     cpm,
-    startTime,
   });
 
   useEffect(() => {
@@ -74,7 +78,6 @@ function useTypingTracker({
       isTimeOut,
       isPressedKey,
       cpm,
-      startTime,
     };
   });
 
@@ -82,10 +85,8 @@ function useTypingTracker({
     const accuracy = typingAccuracy(completedText.length, numberTypos);
     setAccuracy(accuracy);
 
-    if (isTimeOut && !isCompleted) {
-      const end = performance.now();
-      const seconds = (end - startTime) / 1000;
-      const newCpm = Math.round((completedText.length / seconds) * 60);
+    if (isTimeOut && !isCompleted && timeMs) {
+      const newCpm = Math.round((completedText.length / timeMs) * 60000);
 
       setCpm(newCpm);
       onComplete({ mistakes: numberTypos, speed: newCpm, accuracy });
@@ -95,10 +96,9 @@ function useTypingTracker({
     completedText.length,
     isCompleted,
     isTimeOut,
-    isCompleted,
     numberTypos,
     onComplete,
-    startTime,
+    timeMs,
   ]);
 
   useEffect(() => {
@@ -119,6 +119,7 @@ function useTypingTracker({
       const current = statesRef.current;
       const pressedKey = evt.key;
       const expectedChar = current.remainingText[0];
+
       if (!current.isInputEnabled) return;
 
       if (pressedKey === ' ') evt.preventDefault();
@@ -139,6 +140,20 @@ function useTypingTracker({
           return;
         }
 
+        if (current.completedText === '') {
+          startTimeRef.current = evt.timeStamp;
+          if (timeMs) {
+            typingTimerRef.current = setDelayedState<boolean>(
+              setIsTimeOut,
+              true,
+              timeMs - (performance.now() - startTimeRef.current),
+              typingTimerRef.current
+            );
+          }
+        }
+
+        if (timeMs && evt.timeStamp - startTimeRef.current >= timeMs) return;
+
         pressKeyTimerRef.current = setTimedState(
           setIsPressedKey,
           true,
@@ -147,18 +162,6 @@ function useTypingTracker({
           pressKeyTimerRef.current
         );
 
-        if (current.completedText === '') {
-          setStartTime(performance.now());
-          if (timeMs) {
-            typingTimerRef.current = setDelayedState<boolean>(
-              setIsTimeOut,
-              true,
-              timeMs,
-              typingTimerRef.current
-            );
-          }
-        }
-
         const newCompleted = current.completedText + expectedChar;
         const newRemainingText = current.remainingText.slice(1);
         setCompletedText(newCompleted);
@@ -166,8 +169,8 @@ function useTypingTracker({
 
         if (newRemainingText === '') {
           setIsCompleted(true);
-          const end = performance.now();
-          const seconds = (end - current.startTime) / 1000;
+          const end = evt.timeStamp;
+          const seconds = (end - startTimeRef.current) / 1000;
           const newCpm = Math.round((newCompleted.length / seconds) * 60);
           setCpm(newCpm);
           onComplete({
@@ -177,6 +180,7 @@ function useTypingTracker({
           });
         }
       } else if (current.remainingText !== '' && current.completedText !== '') {
+        if (timeMs && evt.timeStamp - startTimeRef.current >= timeMs) return;
         setNumberTypos(current.numberTypos + 1);
         onType();
       } else if (current.remainingText !== '') {
@@ -194,6 +198,7 @@ function useTypingTracker({
     setAccuracy(0);
     setNumberTypos(0);
     setCpm(null);
+    startTimeRef.current = 0;
 
     if (typingTimerRef.current) {
       clearTimeout(typingTimerRef.current);
